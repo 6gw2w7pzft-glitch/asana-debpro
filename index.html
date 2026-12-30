@@ -2278,6 +2278,215 @@ body.as-col-resizing * {
   transform: translateX(14px);
 }
 
+/* ==========================================================================
+   AUTHENTIC ASANA HOVER-CLEAR "×" ("Retirer") & HOVER QUICK-ACTION SYSTEM
+   Zero clutter at rest — instant 1-click clear & quick presets on hover!
+   ========================================================================== */
+.as-hover-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  transition: box-shadow 0.12s ease, background 0.12s ease;
+}
+.as-task-row > .as-hover-cell:hover {
+  box-shadow: inset 0 0 0 1px var(--stage-border);
+  background: var(--stage-bg);
+}
+
+.as-cell-clear {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--stage-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+.as-hover-cell:hover > .as-cell-clear,
+.as-hover-cell:focus-within > .as-cell-clear,
+.as-hover-group:hover .as-cell-clear,
+.as-hover-group:focus-within .as-cell-clear,
+.as-prop-row:hover .as-cell-clear,
+.as-prop-row:focus-within .as-cell-clear,
+.as-kanban-card:hover .as-cell-clear.always-card-hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+.as-cell-clear:hover {
+  background: rgba(120, 120, 128, 0.16);
+  color: var(--stage-ink);
+  transform: scale(1.06);
+}
+.as-cell-clear.danger:hover {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+
+/* Micro Hover Quick-Set Chips ("Auj.", "Moi", "30m", "1h") — invisible until hovered */
+.as-cell-quick-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  transform: translateX(3px);
+  flex-shrink: 0;
+}
+.as-hover-cell:hover .as-cell-quick-wrap,
+.as-hover-group:hover .as-cell-quick-wrap,
+.as-prop-row:hover .as-cell-quick-wrap {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+.as-cell-quick {
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid var(--stage-border);
+  background: var(--stage-card);
+  color: var(--stage-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+.as-cell-quick:hover {
+  border-color: var(--asana-blue);
+  background: var(--stage-selected);
+  color: var(--asana-blue);
+}
+
+/* Inline Tiny "×" Inside Colored Badges / Pills (Projects, Kanban Dates, Priority) */
+.as-chip-clear {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 1px;
+  transition: opacity 0.12s ease, background 0.12s ease;
+}
+.as-hover-chip:hover .as-chip-clear {
+  opacity: 0.78;
+  pointer-events: auto;
+}
+.as-chip-clear:hover {
+  opacity: 1 !important;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Floating Hover Action Bar on Kanban Cards & Home/Subtask Rows */
+.as-kanban-card {
+  position: relative;
+}
+.as-kanban-hover-bar {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 3px;
+  border-radius: 7px;
+  background: var(--stage-card);
+  border: 1px solid var(--stage-border);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-2px);
+  transition: opacity 0.13s ease, transform 0.13s ease;
+}
+.as-kanban-card:hover .as-kanban-hover-bar,
+.as-kanban-card:focus-within .as-kanban-hover-bar {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.as-sub-hover-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.as-hover-row:hover .as-sub-hover-acts,
+.as-hover-row:focus-within .as-sub-hover-acts {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Authentic Asana Instant Dark Floating Tooltip (Exact "Retirer" pill from screenshot) */
+#as-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #1e1f21;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translate(-50%, -100%) translateY(-4px) scale(0.96);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+#as-tooltip.visible {
+  opacity: 1;
+  transform: translate(-50%, -100%) translateY(-8px) scale(1);
+}
+#as-tooltip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1e1f21;
+}
+#as-tooltip.below {
+  transform: translate(-50%, 0) translateY(4px) scale(0.96);
+}
+#as-tooltip.below.visible {
+  opacity: 1;
+  transform: translate(-50%, 0) translateY(8px) scale(1);
+}
+#as-tooltip.below::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #1e1f21;
+}
+
 /* Responsive Mobile Support */
 @media (max-width: 860px) {
   .as-rail { display: none; }
@@ -5043,16 +5252,21 @@ function renderHomeView(state, ui) {
                 const df = formatAsanaDate(t.dueDate, t.completed);
                 const pLink = (t.projectLinks || [])[0] ? state.projects.find(p => p.id === t.projectLinks[0].projectId) : null;
                 return `
-                  <div data-open-task="${esc(t.id)}" class="py-2 flex items-center justify-between gap-2 hover:bg-[var(--stage-subtle)] px-1.5 rounded-lg cursor-pointer transition">
+                  <div data-open-task="${esc(t.id)}" class="as-hover-row py-2 flex items-center justify-between gap-2 hover:bg-[var(--stage-subtle)] px-1.5 rounded-lg cursor-pointer transition">
                     <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                      <button class="as-check ${t.completed ? 'done' : ''}" data-toggle-task="${esc(t.id)}">
+                      <button class="as-check ${t.completed ? 'done' : ''}" data-toggle-task="${esc(t.id)}" data-tip="${t.completed ? 'Rouvrir' : 'Terminer'}">
                         ${uiIcon('check', 10)}
                       </button>
                       <span class="text-[13px] truncate ${t.completed ? 'line-through text-[var(--stage-muted)]' : 'text-[var(--stage-ink)]'}">${esc(getTaskFirstLine(t.title))}</span>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                      ${pLink ? `<span data-stop-open="1" data-open-project="${esc(pLink.id)}" class="hidden sm:inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-ink)] hover:border-[var(--asana-blue)] max-w-[96px] truncate"><span class="w-1.5 h-1.5 rounded-sm shrink-0" style="background:${getProjColor(pLink.color).bg};"></span>${esc(pLink.name)}</span>` : ''}
-                      ${!df.isEmpty ? `<span class="text-[11.5px] font-medium px-1.5 py-0.5 rounded ${df.cls === 'is-overdue' ? 'text-[#dc2626] bg-[#fef2f2]' : df.cls === 'is-today' ? 'text-[#15803d] bg-[#ecfdf5]' : 'text-[var(--stage-muted)]'}">${esc(df.text)}</span>` : ''}
+                    <div class="flex items-center gap-1.5 shrink-0" data-stop-open="1">
+                      <div class="as-sub-hover-acts">
+                        ${!t.dueDate ? `<button type="button" class="as-cell-quick" data-quick-set-today="${esc(t.id)}" data-tip="Planifier aujourd'hui">Auj.</button>` : ''}
+                        <button type="button" class="as-row-act-btn" data-open-focus="${esc(t.id)}" data-tip="Mode Focus">${uiIcon('focus', 12)}</button>
+                        <button type="button" class="as-row-act-btn danger" data-quick-del-task="${esc(t.id)}" data-tip="Supprimer">${uiIcon('trash', 12)}</button>
+                      </div>
+                      ${pLink ? `<span data-open-project="${esc(pLink.id)}" class="hidden sm:inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-ink)] hover:border-[var(--asana-blue)] max-w-[96px] truncate cursor-pointer"><span class="w-1.5 h-1.5 rounded-sm shrink-0" style="background:${getProjColor(pLink.color).bg};"></span>${esc(pLink.name)}</span>` : ''}
+                      ${!df.isEmpty ? `<span class="as-hover-chip inline-flex items-center gap-1 text-[11.5px] font-medium px-1.5 py-0.5 rounded ${df.cls === 'is-overdue' ? 'text-[#dc2626] bg-[#fef2f2]' : df.cls === 'is-today' ? 'text-[#15803d] bg-[#ecfdf5]' : 'text-[var(--stage-muted)] bg-[var(--stage-subtle)]'}"><span>${esc(df.text)}</span><button type="button" class="as-chip-clear" data-quick-clear-field="dueDate" data-task-id="${esc(t.id)}" data-tip="Retirer">${uiIcon('close', 9)}</button></span>` : ''}
                     </div>
                   </div>
                 `;
@@ -5231,21 +5445,21 @@ function renderInboxView(state, ui) {
             <div class="text-[12.5px] font-semibold text-[var(--stage-muted)] px-1">Plus tôt</div>
             <div class="as-card divide-y divide-[var(--stage-grid)] overflow-hidden">
               ${items.map(item => `
-                <div class="py-3.5 px-4 flex items-start gap-3 hover:bg-[var(--stage-subtle)] cursor-pointer transition" data-inbox-open="${esc(item.id)}">
+                <div class="as-hover-row py-3.5 px-4 flex items-start gap-3 hover:bg-[var(--stage-subtle)] cursor-pointer transition" data-inbox-open="${esc(item.id)}">
                   <div class="pt-0.5">${avatarHtml(getUser(state, item.authorId), 30)}</div>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
                       <div class="text-[13.5px] font-semibold text-[var(--stage-ink)] flex items-center gap-2">
                         <span>${esc(item.title)}</span>
-                        ${item.unread ? `<span class="w-2 h-2 rounded-full bg-[var(--asana-blue)] shrink-0"></span>` : ''}
+                        ${item.unread ? `<span class="w-2 h-2 rounded-full bg-[var(--asana-blue)] shrink-0" data-tip="Non lu"></span>` : ''}
                       </div>
                       <span class="text-[12px] text-[var(--stage-muted)] whitespace-nowrap">${esc(item.createdAt)}</span>
                     </div>
                     <p class="text-[12.5px] text-[var(--stage-muted)] mt-1">${esc(item.preview)}</p>
                   </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <button class="as-btn-ghost !px-1.5" style="color:${item.bookmarked ? '#4573d2' : 'var(--stage-muted)'};" data-inbox-star="${esc(item.id)}" title="Favori">${item.bookmarked ? uiIcon('starFilled', 13) : uiIcon('star', 13)}</button>
-                    <button class="as-btn-ghost !px-1.5" data-inbox-archive="${esc(item.id)}" title="${item.archived ? 'Restaurer' : 'Archiver'}">${item.archived ? uiIcon('restore', 13) : uiIcon('check', 13)}</button>
+                  <div class="flex items-center gap-1 shrink-0" data-stop-open="1">
+                    <button class="as-btn-ghost !px-1.5" style="color:${item.bookmarked ? '#4573d2' : 'var(--stage-muted)'};" data-inbox-star="${esc(item.id)}" data-tip="${item.bookmarked ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${item.bookmarked ? uiIcon('starFilled', 13) : uiIcon('star', 13)}</button>
+                    <button class="as-btn-ghost !px-1.5" data-inbox-archive="${esc(item.id)}" data-tip="${item.archived ? 'Restaurer' : 'Archiver'}">${item.archived ? uiIcon('restore', 13) : uiIcon('archive', 13)}</button>
                   </div>
                 </div>
               `).join('')}
@@ -5272,45 +5486,71 @@ function renderInboxView(state, ui) {
    3. SHARED ASANA SPREADSHEET ROWS (Hover Quick-Actions + French Dates + Bulk)
    ========================================================================== */
 function renderStandardColCell(state, ui, task, colKey, projBadges) {
+  const tid = esc(task.id);
   if (colKey === 'due') {
+    const hasDate = !!task.dueDate;
     return `
-      <div class="gap-1" data-stop-open="1">
-        ${datePillHtml(task.dueDate, task.completed, `data-open-date-menu="${esc(task.id)}" data-date-field="dueDate"`)}
-        ${task.recurrence && task.recurrence !== 'none' ? `<span title="Tâche récurrente" class="text-[var(--stage-muted)] shrink-0">${uiIcon('repeat', 12)}</span>` : ''}
+      <div class="as-hover-cell" data-stop-open="1">
+        <div class="flex items-center gap-1 min-w-0 flex-1 overflow-hidden">
+          ${datePillHtml(task.dueDate, task.completed, `data-open-date-menu="${tid}" data-date-field="dueDate"`)}
+          ${task.recurrence && task.recurrence !== 'none' ? `<span data-tip="Tâche récurrente" class="text-[var(--stage-muted)] shrink-0">${uiIcon('repeat', 12)}</span>` : ''}
+        </div>
+        ${hasDate
+          ? `<button type="button" class="as-cell-clear" data-quick-clear-field="dueDate" data-task-id="${tid}" data-tip="Retirer" aria-label="Retirer l'échéance">${uiIcon('close', 12)}</button>`
+          : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-quick-set-today="${tid}" data-tip="Planifier aujourd'hui">Auj.</button></span>`}
       </div>`;
   }
   if (colKey === 'priority') {
     const prio = getPrio(task.priority);
+    const hasPrio = prio.id !== 'none';
     return `
-      <div class="relative" data-stop-open="1">
-        <button class="as-prio ${prio.cls}" data-open-prio-menu="${esc(task.id)}" title="Choisir une priorité" aria-haspopup="listbox" aria-expanded="${ui.prioPopover?.taskId === task.id ? 'true' : 'false'}">
-          <span>${esc(prio.label)}</span>
+      <div class="as-hover-cell relative" data-stop-open="1">
+        <button class="as-prio ${prio.cls} min-w-0" data-open-prio-menu="${tid}" data-tip="Changer la priorité" aria-haspopup="listbox" aria-expanded="${ui.prioPopover?.taskId === task.id ? 'true' : 'false'}">
+          <span class="truncate">${esc(prio.label)}</span>
           <span class="ml-1 text-[10px] opacity-80 shrink-0">▾</span>
         </button>
+        ${hasPrio ? `<button type="button" class="as-cell-clear" data-quick-clear-field="priority" data-task-id="${tid}" data-tip="Retirer" aria-label="Retirer la priorité">${uiIcon('close', 12)}</button>` : ''}
       </div>`;
   }
   if (colKey === 'assignee') {
     const assignee = getUser(state, task.assigneeId);
+    const hasAssignee = !!assignee;
     return `
-      <div class="gap-1.5" data-stop-open="1">
-        ${avatarHtml(assignee, 22)}
-        <select data-inline-assignee="${esc(task.id)}" class="as-inline-select truncate flex-1 min-w-0">
-          <option value="">—</option>
-          ${state.users.map(u => `<option value="${esc(u.id)}" ${task.assigneeId === u.id ? 'selected' : ''}>${esc(u.name.split(' ')[0])}</option>`).join('')}
-        </select>
+      <div class="as-hover-cell" data-stop-open="1">
+        <div class="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
+          ${avatarHtml(assignee, 22)}
+          <select data-inline-assignee="${tid}" class="as-inline-select truncate flex-1 min-w-0">
+            <option value="">—</option>
+            ${state.users.map(u => `<option value="${esc(u.id)}" ${task.assigneeId === u.id ? 'selected' : ''}>${esc(u.name.split(' ')[0])}</option>`).join('')}
+          </select>
+        </div>
+        ${hasAssignee
+          ? `<button type="button" class="as-cell-clear" data-quick-clear-field="assigneeId" data-task-id="${tid}" data-tip="Retirer" aria-label="Retirer le responsable">${uiIcon('close', 12)}</button>`
+          : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-quick-assign-me="${tid}" data-tip="M'assigner">Moi</button></span>`}
       </div>`;
   }
   if (colKey === 'duration') {
+    const hasDur = !!(task.duration || '').trim();
     return `
-      <div data-stop-open="1">
-        <input type="text" value="${esc(task.duration || '')}" placeholder="—" data-inline-duration="${esc(task.id)}"
-               class="bg-transparent border border-transparent hover:border-[var(--stage-border)] focus:border-[var(--asana-blue)] rounded px-1.5 py-0.5 text-[12px] text-[var(--stage-ink)] placeholder-[var(--stage-placeholder)] w-full outline-none" />
+      <div class="as-hover-cell" data-stop-open="1">
+        <input type="text" value="${esc(task.duration || '')}" placeholder="—" data-inline-duration="${tid}"
+               class="bg-transparent border border-transparent hover:border-[var(--stage-border)] focus:border-[var(--asana-blue)] rounded px-1 py-0.5 text-[12px] text-[var(--stage-ink)] placeholder-[var(--stage-placeholder)] flex-1 min-w-0 w-full outline-none" />
+        ${hasDur
+          ? `<button type="button" class="as-cell-clear" data-quick-clear-field="duration" data-task-id="${tid}" data-tip="Retirer" aria-label="Effacer la durée">${uiIcon('close', 12)}</button>`
+          : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-quick-set-duration="30m" data-task-id="${tid}" data-tip="Définir 30 min">30m</button><button type="button" class="as-cell-quick" data-quick-set-duration="1 h" data-task-id="${tid}" data-tip="Définir 1 heure">1h</button></span>`}
       </div>`;
   }
   if (colKey === 'projects') {
     return `
-      <div class="gap-1 overflow-hidden" data-stop-open="1">
-        ${projBadges.map(p => `<button type="button" data-open-project="${esc(p.id)}" class="inline-flex items-center gap-1.5 text-[11.5px] px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] hover:border-[var(--asana-blue)] text-[var(--stage-ink)] truncate cursor-pointer transition"><span class="w-2 h-2 rounded-sm shrink-0" style="background:${getProjColor(p.color).bg};"></span><span class="truncate">${esc(p.name)}</span></button>`).join('')}
+      <div class="as-hover-cell overflow-hidden" data-stop-open="1">
+        <div class="flex items-center gap-1 min-w-0 flex-1 overflow-hidden">
+          ${projBadges.map(p => `
+            <span class="as-hover-chip inline-flex items-center gap-1 text-[11.5px] pl-2 pr-1 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] hover:border-[var(--asana-blue)] text-[var(--stage-ink)] max-w-full transition">
+              <span class="w-2 h-2 rounded-sm shrink-0" style="background:${getProjColor(p.color).bg};"></span>
+              <button type="button" data-open-project="${esc(p.id)}" class="truncate cursor-pointer bg-transparent border-none p-0 text-inherit">${esc(p.name)}</button>
+              <button type="button" class="as-chip-clear" data-quick-unlink-proj="${esc(p.id)}" data-task-id="${tid}" data-tip="Retirer du projet">${uiIcon('close', 9)}</button>
+            </span>`).join('')}
+        </div>
       </div>`;
   }
   return '<div></div>';
@@ -5340,29 +5580,30 @@ function renderTaskRowsForSection(state, ui, tasks, context) {
           <div class="as-row-idx-wrap">
             <span class="as-row-num">${index + 1}</span>
             <div class="as-row-hover-tools">
-              <span class="as-row-grip" title="Maintenir et glisser pour déplacer la tâche">${uiIcon('grip', 13)}</span>
-              <input type="checkbox" class="as-row-sel-box" data-bulk-toggle="${esc(task.id)}" ${isBulk ? 'checked' : ''} title="Sélectionner pour action groupée" />
+              <span class="as-row-grip" data-tip="Glisser pour déplacer">${uiIcon('grip', 13)}</span>
+              <input type="checkbox" class="as-row-sel-box" data-bulk-toggle="${esc(task.id)}" ${isBulk ? 'checked' : ''} data-tip="Sélection groupée" />
             </div>
           </div>
         </div>
 
         <!-- Nom + Hover Quick-Action Pill -->
         <div class="gap-1.5">
-          ${subCount > 0 ? `<button class="as-btn-ghost !h-5 !px-1 text-[11px] shrink-0" data-expand-task="${esc(task.id)}" title="Déplier sous-tâches">${isExpanded ? '▾' : '▸'}</button>` : `<span class="w-4 shrink-0"></span>`}
+          ${subCount > 0 ? `<button class="as-btn-ghost !h-5 !px-1 text-[11px] shrink-0" data-expand-task="${esc(task.id)}" data-tip="Déplier les sous-tâches">${isExpanded ? '▾' : '▸'}</button>` : `<span class="w-4 shrink-0"></span>`}
           ${task.isMilestone
-            ? `<button class="as-milestone ${task.completed ? 'done' : ''}" data-toggle-task="${esc(task.id)}" title="Jalon"></button>`
+            ? `<button class="as-milestone ${task.completed ? 'done' : ''}" data-toggle-task="${esc(task.id)}" data-tip="Valider ce jalon"></button>`
             : task.isApproval
-              ? `<button class="as-approval ${appState !== 'pending' ? appState : ''}" data-toggle-task="${esc(task.id)}" title="Approbation (${appState === 'approved' ? 'Approuvée' : appState === 'changes' ? 'Modifs demandées' : appState === 'rejected' ? 'Rejetée' : 'En attente'})">${uiIcon('shieldCheck', 11)}</button>`
-              : `<button class="as-check ${task.completed ? 'done' : ''}" data-toggle-task="${esc(task.id)}" title="Marquer comme terminée">${uiIcon('check', 10)}</button>`}
+              ? `<button class="as-approval ${appState !== 'pending' ? appState : ''}" data-toggle-task="${esc(task.id)}" data-tip="Approbation (${appState === 'approved' ? 'Approuvée' : appState === 'changes' ? 'Modifs demandées' : appState === 'rejected' ? 'Rejetée' : 'En attente'})">${uiIcon('shieldCheck', 11)}</button>`
+              : `<button class="as-check ${task.completed ? 'done' : ''}" data-toggle-task="${esc(task.id)}" data-tip="${task.completed ? 'Rouvrir la tâche' : 'Terminer la tâche'}">${uiIcon('check', 10)}</button>`}
           <span class="truncate text-[13.5px] ml-0.5 flex-1 min-w-0 ${task.completed ? 'line-through text-[var(--stage-muted)]' : 'text-[var(--stage-ink)]'}">${esc(getTaskFirstLine(task.title))}</span>
           ${task.isApproval ? `<span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${appState === 'approved' ? 'bg-[#dcfce7] text-[#15803d]' : appState === 'changes' ? 'bg-[#ffedd5] text-[#c2410c]' : appState === 'rejected' ? 'bg-[#fee2e2] text-[#dc2626]' : 'bg-[#fef3c7] text-[#b45309]'}">${appState === 'approved' ? 'Approuvé' : appState === 'changes' ? 'À ajuster' : appState === 'rejected' ? 'Rejeté' : 'Approbation'}</span>` : ''}
-          ${subCount > 0 ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--stage-muted)] tabular-nums shrink-0 px-1.5 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)]" title="${subDone}/${subCount} sous-tâches validées"><span>${subDone}/${subCount}</span><span class="w-5 h-1 rounded-full bg-[var(--stage-border)] overflow-hidden hidden sm:inline-block"><span class="block h-full bg-[#1ea672]" style="width:${subPct}%;"></span></span></span>` : ''}
-          ${(task.attachments || []).length > 0 ? `<span class="inline-flex items-center gap-0.5 text-[11px] text-[var(--stage-muted)] shrink-0 ml-0.5">${uiIcon('paperclip', 11)}${task.attachments.length}</span>` : ''}
+          ${subCount > 0 ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--stage-muted)] tabular-nums shrink-0 px-1.5 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)]" data-tip="${subDone}/${subCount} sous-tâches validées"><span>${subDone}/${subCount}</span><span class="w-5 h-1 rounded-full bg-[var(--stage-border)] overflow-hidden hidden sm:inline-block"><span class="block h-full bg-[#1ea672]" style="width:${subPct}%;"></span></span></span>` : ''}
+          ${(task.attachments || []).length > 0 ? `<span class="inline-flex items-center gap-0.5 text-[11px] text-[var(--stage-muted)] shrink-0 ml-0.5" data-tip="${task.attachments.length} pièce(s) jointe(s)">${uiIcon('paperclip', 11)}${task.attachments.length}</span>` : ''}
           <div class="as-row-actions" data-stop-open="1">
-            <button type="button" class="as-row-act-btn" data-open-focus="${esc(task.id)}" title="Mode Focus">${uiIcon('focus', 12)}</button>
-            <button type="button" class="as-row-act-btn" data-quick-open-sub="${esc(task.id)}" title="Ajouter une sous-tâche">${uiIcon('subtask', 12)}</button>
-            <button type="button" class="as-row-act-btn" data-quick-dup-task="${esc(task.id)}" title="Dupliquer la tâche">${uiIcon('copy', 12)}</button>
-            <button type="button" class="as-row-act-btn danger" data-quick-del-task="${esc(task.id)}" title="Supprimer la tâche">${uiIcon('trash', 12)}</button>
+            ${!task.dueDate ? `<button type="button" class="as-row-act-btn" data-quick-set-today="${esc(task.id)}" data-tip="Planifier aujourd'hui">${uiIcon('calendar', 12)}</button>` : ''}
+            <button type="button" class="as-row-act-btn" data-open-focus="${esc(task.id)}" data-tip="Mode Focus">${uiIcon('focus', 12)}</button>
+            <button type="button" class="as-row-act-btn" data-quick-open-sub="${esc(task.id)}" data-tip="Ajouter une sous-tâche">${uiIcon('subtask', 12)}</button>
+            <button type="button" class="as-row-act-btn" data-quick-dup-task="${esc(task.id)}" data-tip="Dupliquer">${uiIcon('copy', 12)}</button>
+            <button type="button" class="as-row-act-btn danger" data-quick-del-task="${esc(task.id)}" data-tip="Supprimer">${uiIcon('trash', 12)}</button>
           </div>
         </div>
 
@@ -5372,7 +5613,7 @@ function renderTaskRowsForSection(state, ui, tasks, context) {
           : renderStandardColCell(state, ui, task, col.key, projBadges)
         ).join('')}
 
-        <div><button class="as-btn-ghost !h-6 !px-1 text-xs" data-open-task="${esc(task.id)}" title="Détails">${uiIcon('chevronRight', 13)}</button></div>
+        <div><button class="as-btn-ghost !h-6 !px-1 text-xs" data-open-task="${esc(task.id)}" data-tip="Ouvrir les détails">${uiIcon('chevronRight', 13)}</button></div>
       </div>`;
 
     const expandedHtml = (isExpanded && subCount > 0) ? `
@@ -5380,13 +5621,25 @@ function renderTaskRowsForSection(state, ui, tasks, context) {
         ${task.subtasks.map(sub => {
           const sdf = formatAsanaDate(sub.dueDate, sub.completed);
           return `
-          <div class="flex items-center justify-between gap-3 py-1.5 pl-14 pr-5 hover:bg-[var(--stage-hover)] cursor-pointer border-t border-[var(--stage-grid)] transition"
+          <div class="as-hover-row flex items-center justify-between gap-3 py-1.5 pl-14 pr-5 hover:bg-[var(--stage-hover)] cursor-pointer border-t border-[var(--stage-grid)] transition"
                data-open-subtask-parent="${esc(task.id)}" data-open-subtask-id="${esc(sub.id)}">
             <div class="flex items-center gap-2 min-w-0 flex-1">
-              <button class="as-check ${sub.completed ? 'done' : ''}" data-toggle-subtask-parent="${esc(task.id)}" data-toggle-subtask-id="${esc(sub.id)}">${uiIcon('check', 9)}</button>
+              <button class="as-check ${sub.completed ? 'done' : ''}" data-toggle-subtask-parent="${esc(task.id)}" data-toggle-subtask-id="${esc(sub.id)}" data-tip="${sub.completed ? 'Rouvrir' : 'Valider'}">${uiIcon('check', 9)}</button>
               <span class="text-[12.5px] truncate ${sub.completed ? 'line-through text-[var(--stage-muted)]' : 'text-[var(--stage-ink)]'}">${esc(getTaskFirstLine(sub.title))}</span>
             </div>
-            <div class="flex items-center gap-3 shrink-0 text-[12px] text-[var(--stage-muted)]">${!sdf.isEmpty ? `<span class="${sdf.cls === 'is-overdue' ? 'text-[#dc2626] font-medium' : sdf.cls === 'is-today' ? 'text-[#15803d] font-medium' : ''}">${esc(sdf.text)}</span>` : ''}${avatarHtml(getUser(state, sub.assigneeId), 20)}<span class="inline-flex items-center gap-0.5">Détails ${uiIcon('chevronRight', 11)}</span></div>
+            <div class="flex items-center gap-2 shrink-0 text-[12px] text-[var(--stage-muted)]" data-stop-open="1">
+              ${!sdf.isEmpty
+                ? `<span class="as-hover-chip inline-flex items-center gap-1 px-1.5 py-0.5 rounded ${sdf.cls === 'is-overdue' ? 'text-[#dc2626] font-medium bg-[#fef2f2]' : sdf.cls === 'is-today' ? 'text-[#15803d] font-medium bg-[#ecfdf5]' : 'bg-[var(--stage-bg)]'}">
+                    <span>${esc(sdf.text)}</span>
+                    <button type="button" class="as-chip-clear" data-quick-clear-field="dueDate" data-task-id="${esc(task.id)}" data-subtask-id="${esc(sub.id)}" data-tip="Retirer">${uiIcon('close', 9)}</button>
+                  </span>`
+                : `<span class="as-sub-hover-acts"><button type="button" class="as-cell-quick" data-quick-set-today="${esc(task.id)}" data-subtask-id="${esc(sub.id)}" data-tip="Planifier aujourd'hui">Auj.</button></span>`}
+              ${avatarHtml(getUser(state, sub.assigneeId), 20)}
+              <div class="as-sub-hover-acts">
+                <button type="button" class="as-row-act-btn danger" data-quick-del-subtask="${esc(sub.id)}" data-parent-task="${esc(task.id)}" data-tip="Supprimer la sous-tâche">${uiIcon('trash', 11)}</button>
+              </div>
+              <button type="button" class="inline-flex items-center gap-0.5 hover:text-[var(--stage-ink)] cursor-pointer bg-transparent border-none p-0 text-inherit" data-open-subtask-parent="${esc(task.id)}" data-open-subtask-id="${esc(sub.id)}">Détails ${uiIcon('chevronRight', 11)}</button>
+            </div>
           </div>`;
         }).join('')}
       </div>` : '';
@@ -5455,26 +5708,33 @@ function renderKanbanView(state, ui, sections, getSectionTasks, context) {
                   const coverImg = (t.attachments || []).map(a => resolveAttachmentThumb(a)).find(Boolean) || null;
                   return `
                     <div class="as-kanban-card ${ui.justCompletedId === t.id ? 'just-completed' : ''}" draggable="true" data-drag-task="${esc(t.id)}" data-open-task="${esc(t.id)}">
+                      <div class="as-kanban-hover-bar" data-stop-open="1">
+                        ${!t.dueDate ? `<button type="button" class="as-row-act-btn" data-quick-set-today="${esc(t.id)}" data-tip="Planifier aujourd'hui">${uiIcon('calendar', 12)}</button>` : ''}
+                        <button type="button" class="as-row-act-btn" data-open-focus="${esc(t.id)}" data-tip="Mode Focus">${uiIcon('focus', 12)}</button>
+                        <button type="button" class="as-row-act-btn" data-quick-dup-task="${esc(t.id)}" data-tip="Dupliquer">${uiIcon('copy', 12)}</button>
+                        <button type="button" class="as-row-act-btn danger" data-quick-del-task="${esc(t.id)}" data-tip="Supprimer">${uiIcon('trash', 12)}</button>
+                      </div>
                       ${coverImg ? `<div class="mb-2.5 -mx-1 -mt-1 rounded-lg overflow-hidden h-28 bg-[var(--stage-subtle)] border border-[var(--stage-grid)]"><img src="${esc(coverImg)}" alt="" class="w-full h-full object-cover" /></div>` : ''}
                       <div class="flex items-start gap-2">
-                        <span class="as-drag-grip mt-0.5 -ml-1 shrink-0" title="Glisser pour déplacer">${uiIcon('grip', 13)}</span>
-                        <button class="as-check mt-0.5 ${t.completed ? 'done' : ''}" data-toggle-task="${esc(t.id)}">${uiIcon('check', 10)}</button>
+                        <span class="as-drag-grip mt-0.5 -ml-1 shrink-0" data-tip="Glisser pour déplacer">${uiIcon('grip', 13)}</span>
+                        <button class="as-check mt-0.5 ${t.completed ? 'done' : ''}" data-toggle-task="${esc(t.id)}" data-tip="${t.completed ? 'Rouvrir' : 'Terminer'}">${uiIcon('check', 10)}</button>
                         <div class="text-[13px] leading-snug font-medium min-w-0 flex-1 ${t.completed ? 'line-through text-[var(--stage-muted)]' : 'text-[var(--stage-ink)]'}">${esc(getTaskFirstLine(t.title))}</div>
                       </div>
-                      <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
-                        ${prio.id !== 'none' ? `<span class="as-prio ${prio.cls} !h-[21px] !text-[11px] !px-2.5">${esc(prio.short)}</span>` : ''}
-                        ${t.duration ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-muted)]">${esc(t.duration)}</span>` : ''}
+                      <div class="flex flex-wrap items-center gap-1.5 mt-2.5" data-stop-open="1">
+                        ${prio.id !== 'none' ? `<span class="as-hover-chip as-prio ${prio.cls} !h-[21px] !text-[11px] !pl-2.5 !pr-1.5" data-open-prio-menu="${esc(t.id)}"><span>${esc(prio.short)}</span><button type="button" class="as-chip-clear" data-quick-clear-field="priority" data-task-id="${esc(t.id)}" data-tip="Retirer">${uiIcon('close', 9)}</button></span>` : ''}
+                        ${t.duration ? `<span class="as-hover-chip inline-flex items-center gap-0.5 text-[11px] pl-1.5 pr-1 py-0.5 rounded bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-muted)]"><span>${esc(t.duration)}</span><button type="button" class="as-chip-clear" data-quick-clear-field="duration" data-task-id="${esc(t.id)}" data-tip="Retirer">${uiIcon('close', 9)}</button></span>` : ''}
                         ${t.isMilestone ? `<span class="text-[11px] px-1.5 py-0.5 rounded font-semibold" style="background:#e6f7f5;color:#0f766e;">◇ Jalon</span>` : ''}
                       </div>
                       <div class="flex items-center justify-between gap-2 mt-3 pt-2 border-t border-[var(--stage-grid)]">
-                        <div class="flex items-center gap-2 min-w-0">${avatarHtml(u, 22)}${!df.isEmpty ? `<span class="text-[11.5px] font-medium truncate ${df.cls === 'is-overdue' ? 'text-[#dc2626]' : df.cls === 'is-today' ? 'text-[#15803d]' : 'text-[var(--stage-muted)]'}">${esc(df.text)}</span>` : ''}</div>
+                        <div class="flex items-center gap-2 min-w-0" data-stop-open="1">
+                          ${avatarHtml(u, 22)}
+                          ${!df.isEmpty
+                            ? `<span class="as-hover-chip inline-flex items-center gap-0.5 text-[11.5px] font-medium px-1.5 py-0.5 rounded truncate ${df.cls === 'is-overdue' ? 'text-[#dc2626] bg-[#fef2f2]' : df.cls === 'is-today' ? 'text-[#15803d] bg-[#ecfdf5]' : 'text-[var(--stage-muted)] hover:bg-[var(--stage-subtle)]'}"><button type="button" data-open-date-menu="${esc(t.id)}" data-date-field="dueDate" class="cursor-pointer bg-transparent border-none p-0 text-inherit truncate">${esc(df.text)}</button><button type="button" class="as-chip-clear" data-quick-clear-field="dueDate" data-task-id="${esc(t.id)}" data-tip="Retirer">${uiIcon('close', 9)}</button></span>`
+                            : `<button type="button" data-open-date-menu="${esc(t.id)}" data-date-field="dueDate" class="opacity-0 hover:opacity-100 as-cell-quick transition" data-tip="Ajouter une date">${uiIcon('calendar', 10)} Date</button>`}
+                        </div>
                         <div class="flex items-center gap-1.5 text-[11.5px] text-[var(--stage-muted)] tabular-nums shrink-0">
-                          ${subC > 0 ? `<span class="inline-flex items-center gap-0.5">${subD}/${subC} ${uiIcon('subtask', 11)}</span>` : ''}
-                          ${(t.attachments || []).length ? `<span class="inline-flex items-center gap-0.5">${uiIcon('paperclip', 11)}${t.attachments.length}</span>` : ''}
-                          <div class="as-card-actions" data-stop-open="1">
-                            <button type="button" class="as-row-act-btn" data-quick-dup-task="${esc(t.id)}" title="Dupliquer">${uiIcon('copy', 12)}</button>
-                            <button type="button" class="as-row-act-btn danger" data-quick-del-task="${esc(t.id)}" title="Supprimer">${uiIcon('trash', 12)}</button>
-                          </div>
+                          ${subC > 0 ? `<span class="inline-flex items-center gap-0.5" data-tip="${subD}/${subC} sous-tâches">${subD}/${subC} ${uiIcon('subtask', 11)}</span>` : ''}
+                          ${(t.attachments || []).length ? `<span class="inline-flex items-center gap-0.5" data-tip="${t.attachments.length} fichier(s)">${uiIcon('paperclip', 11)}${t.attachments.length}</span>` : ''}
                         </div>
                       </div>
                     </div>`;
@@ -6852,115 +7112,127 @@ function renderCustomFieldCell(state, ui, task, cf, allFields, scope = 'project'
   const val = (task.customValues || {})[cf.id];
   const cid = esc(cf.id), tid = esc(task.id);
 
-  // 1. CHOIX UNIQUE — Rich Vivid Asana Colored Pill + Interactive Picker Popover
+  // 1. CHOIX UNIQUE — Rich Vivid Asana Colored Pill + Hover Clear "×" (Retirer)
   if (cf.type === 'select') {
     const tone = val ? tagToneFor(val, cf) : null;
     return `
-      <div class="overflow-hidden" data-stop-open="1">
+      <div class="as-hover-cell overflow-hidden" data-stop-open="1">
         ${val && tone ? `
           <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}"
-                  class="as-cf-pill group"
+                  class="as-cf-pill group min-w-0"
                   style="background:${tone.bg};color:${tone.color};border-color:${tone.border};"
-                  title="${esc(cf.name)} : ${esc(val)} (cliquer pour modifier)">
+                  data-tip="${esc(cf.name)} : ${esc(val)}">
             <span class="w-2 h-2 rounded-full shrink-0" style="background:${tone.dot};"></span>
             <span class="truncate">${esc(val)}</span>
             <span class="opacity-55 group-hover:opacity-100 shrink-0">${uiIcon('chevronDown', 10)}</span>
           </button>
+          <button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer" aria-label="Retirer ${esc(cf.name)}">${uiIcon('close', 11)}</button>
         ` : `
-          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-empty" title="Choisir une option pour ${esc(cf.name)}">
+          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-empty" data-tip="Choisir pour ${esc(cf.name)}">
             <span>+ Choisir</span>
           </button>
         `}
       </div>`;
   }
 
-  // 2. CHOIX MULTIPLE — Vivid Colored Tag Pills with Inline "×" Delete + Picker Popover
+  // 2. CHOIX MULTIPLE — Vivid Colored Tag Pills with Inline "×" Delete + Hover Add/Clear
   if (cf.type === 'multi_select') {
     const arr = Array.isArray(val) ? val : (val ? [val] : []);
     return `
-      <div class="gap-1 overflow-hidden flex-nowrap" data-stop-open="1">
+      <div class="as-hover-cell gap-1 overflow-hidden flex-nowrap" data-stop-open="1">
         ${arr.length ? `
           <div class="flex items-center gap-1 min-w-0 flex-1 overflow-hidden">
             ${arr.slice(0, 2).map(tag => {
               const t = tagToneFor(tag, cf);
               return `
-                <span class="as-cf-mtag" style="background:${t.bg};color:${t.color};border-color:${t.border};" title="${esc(tag)}">
+                <span class="as-cf-mtag" style="background:${t.bg};color:${t.color};border-color:${t.border};">
                   <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${t.dot};"></span>
                   <span class="truncate">${esc(tag)}</span>
-                  <button type="button" class="as-cf-mtag-x" data-remove-mtag="${esc(tag)}" data-mtag-task="${tid}" data-mtag-cf="${cid}" title="Retirer « ${esc(tag)} »">${uiIcon('close', 9)}</button>
+                  <button type="button" class="as-cf-mtag-x" data-remove-mtag="${esc(tag)}" data-mtag-task="${tid}" data-mtag-cf="${cid}" data-tip="Retirer">${uiIcon('close', 9)}</button>
                 </span>`;
             }).join('')}
-            ${arr.length > 2 ? `<button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="text-[10.5px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-border)] text-[var(--stage-ink)] cursor-pointer shrink-0">+${arr.length - 2}</button>` : ''}
+            ${arr.length > 2 ? `<button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="text-[10.5px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-border)] text-[var(--stage-ink)] cursor-pointer shrink-0" data-tip="Voir tous les tags">+${arr.length - 2}</button>` : ''}
           </div>
-          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="w-5 h-5 rounded-full hover:bg-[var(--stage-hover)] text-[var(--stage-muted)] hover:text-[var(--stage-ink)] inline-flex items-center justify-center cursor-pointer shrink-0" title="Ajouter / gérer les tags">${uiIcon('plus', 11)}</button>
+          <span class="as-cell-quick-wrap">
+            <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="w-5 h-5 rounded hover:bg-[var(--stage-hover)] text-[var(--stage-muted)] hover:text-[var(--stage-ink)] inline-flex items-center justify-center cursor-pointer shrink-0" data-tip="Ajouter un tag">${uiIcon('plus', 11)}</button>
+            <button type="button" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" class="w-5 h-5 rounded hover:bg-[var(--stage-hover)] text-[var(--stage-muted)] hover:text-[var(--stage-ink)] inline-flex items-center justify-center cursor-pointer shrink-0" data-tip="Tout retirer">${uiIcon('close', 11)}</button>
+          </span>
         ` : `
-          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-empty" title="Ajouter des tags pour ${esc(cf.name)}">
+          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-empty" data-tip="Ajouter des tags">
             <span>+ Tags</span>
           </button>
         `}
       </div>`;
   }
 
-  // 3. DATE — Official French Mini-Calendar Popover (ZERO raw <input type="date">)
+  // 3. DATE — Official French Mini-Calendar + Hover Clear "×" (Retirer) & 1-Click "Auj."
   if (cf.type === 'date') {
+    const hasD = !!val;
     return `
-      <div data-stop-open="1">
+      <div class="as-hover-cell" data-stop-open="1">
         ${datePillHtml(val || '', task.completed, `data-open-date-menu="${tid}" data-date-cf-id="${cid}"`, 'Date')}
+        ${hasD
+          ? `<button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer" aria-label="Retirer la date">${uiIcon('close', 11)}</button>`
+          : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-cf-set-today="${tid}" data-cf-set-id="${cid}" data-tip="Mettre aujourd'hui">Auj.</button></span>`}
       </div>`;
   }
 
-  // 4. UTILISATEURS — Avatar + Name Pill Opening Rich User Picker Popover
+  // 4. UTILISATEURS — Avatar + Name Pill + Hover Clear "×" (Retirer) & 1-Click "Moi"
   if (cf.type === 'user') {
     const usr = getUser(state, val);
     return `
-      <div class="overflow-hidden" data-stop-open="1">
+      <div class="as-hover-cell overflow-hidden" data-stop-open="1">
         ${usr ? `
           <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}"
-                  class="inline-flex items-center gap-1.5 max-w-full h-6 pl-0.5 pr-2 rounded-full hover:bg-[var(--stage-hover)] border border-transparent hover:border-[var(--stage-border)] cursor-pointer transition">
+                  class="inline-flex items-center gap-1.5 min-w-0 flex-1 h-6 pl-0.5 pr-1.5 rounded-full hover:bg-[var(--stage-hover)] border border-transparent cursor-pointer transition">
             ${avatarHtml(usr, 20)}
             <span class="text-[12px] font-medium text-[var(--stage-ink)] truncate">${esc(usr.name.split(' ')[0])}</span>
           </button>
+          <button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer" aria-label="Retirer le membre">${uiIcon('close', 11)}</button>
         ` : `
-          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-empty" title="Assigner un membre">
+          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-empty" data-tip="Assigner un membre">
             ${uiIcon('user', 11)}<span>Membre</span>
           </button>
+          <span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-cf-assign-me="${tid}" data-cf-assign-id="${cid}" data-tip="M'assigner">Moi</button></span>
         `}
       </div>`;
   }
 
-  // 5. RÉFÉRENCE — Clickable URL / Project / Task Chip with Quick Clear & 3-Tab Picker
+  // 5. RÉFÉRENCE — Clickable URL / Project / Task Chip with Hover Clear "×" & Edit
   if (cf.type === 'reference') {
     const ref = parseReferenceValue(val, state);
     return `
-      <div class="gap-1 overflow-hidden" data-stop-open="1">
+      <div class="as-hover-cell gap-1 overflow-hidden" data-stop-open="1">
         ${ref ? `
-          <span class="as-cf-ref-chip group">
+          <span class="as-cf-ref-chip min-w-0 flex-1">
             ${ref.kind === 'project'
-              ? `<span class="w-2 h-2 rounded-sm shrink-0" style="background:${ref.color};"></span><button type="button" class="truncate cursor-pointer" data-open-project="${esc(ref.id)}" title="Ouvrir le projet">${esc(ref.label)}</button>`
+              ? `<span class="w-2 h-2 rounded-sm shrink-0" style="background:${ref.color};"></span><button type="button" class="truncate cursor-pointer" data-open-project="${esc(ref.id)}" data-tip="Ouvrir le projet">${esc(ref.label)}</button>`
               : ref.kind === 'task'
-                ? `<span class="shrink-0">${uiIcon('check', 10)}</span><button type="button" class="truncate cursor-pointer" data-open-task="${esc(ref.id)}" title="Ouvrir la tâche">${esc(ref.label)}</button>`
+                ? `<span class="shrink-0">${uiIcon('check', 10)}</span><button type="button" class="truncate cursor-pointer" data-open-task="${esc(ref.id)}" data-tip="Ouvrir la tâche">${esc(ref.label)}</button>`
                 : ref.url
-                  ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 truncate" title="Ouvrir ${esc(ref.url)}">${uiIcon('link', 10)}<span class="truncate">${esc(ref.label)}</span></a>`
+                  ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 truncate" data-tip="Ouvrir le lien">${uiIcon('link', 10)}<span class="truncate">${esc(ref.label)}</span></a>`
                   : `<button type="button" class="truncate cursor-pointer" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}">${esc(ref.label)}</button>`}
-            <button type="button" class="as-cf-mtag-x" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" title="Effacer la référence">${uiIcon('close', 9)}</button>
           </span>
-          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="w-5 h-5 rounded hover:bg-[var(--stage-hover)] text-[var(--stage-muted)] inline-flex items-center justify-center cursor-pointer shrink-0" title="Modifier la référence">${uiIcon('edit', 10)}</button>
+          <span class="as-cell-quick-wrap">
+            <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="w-5 h-5 rounded hover:bg-[var(--stage-hover)] text-[var(--stage-muted)] hover:text-[var(--stage-ink)] inline-flex items-center justify-center cursor-pointer shrink-0" data-tip="Modifier">${uiIcon('edit', 10)}</button>
+            <button type="button" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" class="w-5 h-5 rounded hover:bg-[var(--stage-hover)] text-[var(--stage-muted)] hover:text-[var(--stage-ink)] inline-flex items-center justify-center cursor-pointer shrink-0" data-tip="Retirer">${uiIcon('close', 11)}</button>
+          </span>
         ` : `
-          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-empty" title="Lier une URL, un projet ou une tâche">
+          <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-empty" data-tip="Lier URL, projet ou tâche">
             ${uiIcon('link', 11)}<span>Référence</span>
           </button>
         `}
       </div>`;
   }
 
-  // 6. FORMULE (fx) — Vivid Purple Computed Chip (Click opens Field Editor to switch formula)
+  // 6. FORMULE (fx) — Vivid Purple Computed Chip (Click opens Field Editor)
   if (cf.type === 'formula') {
     const res = evaluateFormulaField(cf, task, allFields);
     const fm = ASANA_FORMULA_MODES.find(f => f.id === (cf.formula || 'days_left')) || ASANA_FORMULA_MODES[0];
     return `
-      <div data-stop-open="1">
+      <div class="as-hover-cell" data-stop-open="1">
         <button type="button" data-edit-cf="${cid}" data-edit-cf-scope="${esc(scope)}"
-                class="as-fx-chip cursor-pointer hover:brightness-95 transition" title="Formule : ${esc(fm.label)} (cliquer pour configurer)">
+                class="as-fx-chip cursor-pointer hover:brightness-95 transition" data-tip="Formule : ${esc(fm.label)}">
           ${fieldTypeIconSvg('fx', 11)}<span>${esc(res)}</span>
         </button>
       </div>`;
@@ -6971,24 +7243,26 @@ function renderCustomFieldCell(state, ui, task, cf, allFields, scope = 'project'
     const active = ui.activeTimerTaskId === task.id;
     const sec = task.trackedSeconds || 0;
     return `
-      <div class="gap-1 group/tm" data-stop-open="1">
+      <div class="as-hover-cell gap-1" data-stop-open="1">
         <button type="button" data-action="toggle-timer" data-timer-task="${tid}"
-                class="inline-flex items-center gap-1.5 h-6 px-2 rounded-full text-[11.5px] font-semibold tabular-nums cursor-pointer transition shrink-0 ${active ? 'bg-[#fee2e2] text-[#dc2626] border border-[#fca5a5]' : 'bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-ink)] hover:border-[var(--asana-blue)]'}">
+                class="inline-flex items-center gap-1.5 h-6 px-2 rounded-full text-[11.5px] font-semibold tabular-nums cursor-pointer transition shrink-0 ${active ? 'bg-[#fee2e2] text-[#dc2626] border border-[#fca5a5]' : 'bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-ink)] hover:border-[var(--asana-blue)]'}"
+                data-tip="${active ? 'Mettre en pause' : 'Démarrer le chrono'}">
           ${uiIcon(active ? 'pause' : 'play', 9)}
           <span>${formatDurationSeconds(sec)}${active ? ' ●' : ''}</span>
         </button>
-        <button type="button" data-timer-add="${tid}" data-timer-sec="900"
-                class="opacity-0 group-hover/tm:opacity-100 h-5 px-1.5 rounded bg-[var(--stage-subtle)] hover:bg-[#eef4fc] border border-[var(--stage-grid)] text-[10px] font-bold text-[var(--asana-blue)] cursor-pointer transition shrink-0" title="Ajouter 15 minutes">+15m</button>
-        ${sec > 0 ? `<button type="button" data-timer-reset="${tid}" class="opacity-0 group-hover/tm:opacity-100 w-5 h-5 rounded hover:bg-[#fef2f2] text-[var(--stage-muted)] hover:text-[#dc2626] inline-flex items-center justify-center cursor-pointer transition shrink-0" title="Remettre à 0">${uiIcon('restore', 10)}</button>` : ''}
+        <span class="as-cell-quick-wrap">
+          <button type="button" data-timer-add="${tid}" data-timer-sec="900" class="as-cell-quick" data-tip="Ajouter 15 min">+15m</button>
+          ${sec > 0 ? `<button type="button" data-timer-reset="${tid}" class="w-5 h-5 rounded hover:bg-[#fef2f2] text-[var(--stage-muted)] hover:text-[#dc2626] inline-flex items-center justify-center cursor-pointer" data-tip="Remettre à 0">${uiIcon('close', 11)}</button>` : ''}
+        </span>
       </div>`;
   }
 
-  // 8. CUMUL — Configurable Visual Rollup Bar / Pill (Click opens Field Editor)
+  // 8. CUMUL — Configurable Visual Rollup Bar / Pill
   if (cf.type === 'rollup') {
     const ru = evaluateRollupField(cf, task);
     const rm = ASANA_ROLLUP_MODES.find(r => r.id === ru.mode) || ASANA_ROLLUP_MODES[0];
     return `
-      <div class="gap-1.5 cursor-pointer" data-stop-open="1" data-edit-cf="${cid}" data-edit-cf-scope="${esc(scope)}" title="Cumul : ${esc(rm.label)} (cliquer pour configurer)">
+      <div class="as-hover-cell gap-1.5 cursor-pointer" data-stop-open="1" data-edit-cf="${cid}" data-edit-cf-scope="${esc(scope)}" data-tip="Cumul : ${esc(rm.label)}">
         ${ru.pill
           ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[11px] font-semibold tabular-nums text-[var(--stage-ink)]">${fieldTypeIconSvg('rollup', 10)}<span>${esc(ru.label)}</span></span>`
           : `<div class="flex-1 h-1.5 rounded-full bg-[var(--stage-grid)] overflow-hidden min-w-[36px]"><div class="h-full rounded-full bg-[#1ea672] transition-all" style="width:${ru.pct}%;"></div></div>
@@ -6996,24 +7270,28 @@ function renderCustomFieldCell(state, ui, task, cf, allFields, scope = 'project'
       </div>`;
   }
 
-  // 9. NOMBRES — Clean Numeric Input + Currency/Percent Unit Badge (€, $, %)
+  // 9. NOMBRES — Clean Numeric Input + Unit Badge + Hover Clear "×" (Retirer)
   if (cf.type === 'number') {
     const unitBadge = cf.format === 'eur' ? '€' : cf.format === 'usd' ? '$' : cf.format === 'pct' ? '%' : (cf.unit || '');
+    const hasNum = val !== undefined && val !== null && val !== '';
     return `
-      <div class="gap-0.5" data-stop-open="1">
-        ${cf.format === 'usd' ? `<span class="text-[11.5px] font-semibold text-[var(--stage-muted)] shrink-0">$</span>` : ''}
-        <input type="number" step="any" value="${esc(val ?? '')}" placeholder="0" data-inline-cf-task="${tid}" data-inline-cf-id="${cid}"
-               class="bg-transparent border border-transparent hover:border-[var(--stage-border)] focus:border-[var(--asana-blue)] focus:bg-[var(--stage-bg)] rounded px-1.5 py-0.5 text-[12px] font-medium text-[var(--stage-ink)] tabular-nums w-full outline-none min-w-0" />
-        ${unitBadge && cf.format !== 'usd' ? `<span class="text-[11px] font-semibold text-[var(--stage-muted)] shrink-0">${esc(unitBadge)}</span>` : ''}
+      <div class="as-hover-cell gap-0.5" data-stop-open="1">
+        <div class="flex items-center gap-0.5 min-w-0 flex-1">
+          ${cf.format === 'usd' ? `<span class="text-[11.5px] font-semibold text-[var(--stage-muted)] shrink-0">$</span>` : ''}
+          <input type="number" step="any" value="${esc(val ?? '')}" placeholder="0" data-inline-cf-task="${tid}" data-inline-cf-id="${cid}"
+                 class="bg-transparent border border-transparent hover:border-[var(--stage-border)] focus:border-[var(--asana-blue)] focus:bg-[var(--stage-bg)] rounded px-1.5 py-0.5 text-[12px] font-medium text-[var(--stage-ink)] tabular-nums w-full outline-none min-w-0" />
+          ${unitBadge && cf.format !== 'usd' ? `<span class="text-[11px] font-semibold text-[var(--stage-muted)] shrink-0">${esc(unitBadge)}</span>` : ''}
+        </div>
+        ${hasNum ? `<button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer" aria-label="Effacer le nombre">${uiIcon('close', 11)}</button>` : ''}
       </div>`;
   }
 
-  // 10. TEXTE — Clean Inline Editable Input + Hover Clear "×"
+  // 10. TEXTE — Clean Inline Editable Input + Hover Clear "×" (Retirer)
   return `
-    <div class="gap-0.5 group/tx" data-stop-open="1">
+    <div class="as-hover-cell gap-0.5" data-stop-open="1">
       <input type="text" value="${esc(val ?? '')}" placeholder="—" data-inline-cf-task="${tid}" data-inline-cf-id="${cid}"
-             class="bg-transparent border border-transparent hover:border-[var(--stage-border)] focus:border-[var(--asana-blue)] focus:bg-[var(--stage-bg)] rounded px-1.5 py-0.5 text-[12px] text-[var(--stage-ink)] w-full outline-none min-w-0" />
-      ${val ? `<button type="button" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" class="opacity-0 group-hover/tx:opacity-100 w-4 h-4 rounded hover:bg-[var(--stage-hover)] text-[var(--stage-muted)] inline-flex items-center justify-center cursor-pointer shrink-0" title="Effacer">${uiIcon('close', 9)}</button>` : ''}
+             class="bg-transparent border border-transparent hover:border-[var(--stage-border)] focus:border-[var(--asana-blue)] focus:bg-[var(--stage-bg)] rounded px-1.5 py-0.5 text-[12px] text-[var(--stage-ink)] flex-1 w-full outline-none min-w-0" />
+      ${val ? `<button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer" aria-label="Effacer le texte">${uiIcon('close', 11)}</button>` : ''}
     </div>`;
 }
 
@@ -10297,11 +10575,12 @@ function renderTaskDrawer(state, ui) {
             <!-- PRIORITÉ -->
             <div class="as-prop-row">
               <div class="as-prop-label">${uiIcon('flag', 14)}<span>Priorité</span></div>
-              <div>
+              <div class="flex items-center gap-1.5">
                 <button class="as-prio ${prio.cls} !h-[28px] !px-3.5 !text-[12.5px]" data-open-prio-menu="${esc(rootTask.id)}" data-prio-source="drawer" aria-haspopup="listbox" aria-expanded="${ui.prioPopover?.taskId === rootTask.id && ui.prioPopover?.source === 'drawer' ? 'true' : 'false'}">
                   <span>${esc(prio.label)}</span>
                   <span class="ml-1 text-[10px] opacity-85 shrink-0">▾</span>
                 </button>
+                ${prio.id !== 'none' ? `<button type="button" class="as-cell-clear" data-quick-clear-field="priority" data-task-id="${esc(rootTask.id)}" data-tip="Retirer">${uiIcon('close', 12)}</button>` : ''}
               </div>
             </div>
           ` : ''}
@@ -10315,14 +10594,20 @@ function renderTaskDrawer(state, ui) {
                 <option value="">Non assigné</option>
                 ${state.users.map(u => `<option value="${esc(u.id)}" ${target.assigneeId === u.id ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}
               </select>
+              ${target.assigneeId
+                ? `<button type="button" class="as-cell-clear" data-quick-clear-field="assigneeId" data-task-id="${esc(rootTask.id)}" ${isSubtask ? `data-subtask-id="${esc(target.id)}"` : ''} data-tip="Retirer">${uiIcon('close', 12)}</button>`
+                : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-quick-assign-me="${esc(rootTask.id)}" ${isSubtask ? `data-subtask-id="${esc(target.id)}"` : ''} data-tip="M'assigner">Moi</button></span>`}
             </div>
           </div>
 
-          <!-- ÉCHÉANCE & RÉCURRENCE (French Natural Date Popover!) -->
+          <!-- ÉCHÉANCE & RÉCURRENCE (French Natural Date Popover + Hover Clear "×"!) -->
           <div class="as-prop-row">
             <div class="as-prop-label">${uiIcon('calendar', 14)}<span>Échéance</span></div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
               ${datePillHtml(target.dueDate, target.completed, targetDateAttrs, 'Choisir une date')}
+              ${target.dueDate
+                ? `<button type="button" class="as-cell-clear" data-quick-clear-field="dueDate" data-task-id="${esc(rootTask.id)}" ${isSubtask ? `data-subtask-id="${esc(target.id)}"` : ''} data-tip="Retirer">${uiIcon('close', 12)}</button>`
+                : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-quick-set-today="${esc(rootTask.id)}" ${isSubtask ? `data-subtask-id="${esc(target.id)}"` : ''} data-tip="Planifier aujourd'hui">Auj.</button></span>`}
               ${overdue ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#fee2e2] text-[#dc2626]">En retard</span>` : ''}
               ${!isSubtask ? `
                 <select data-drawer-field="recurrence" class="as-input !py-1 !px-2 text-[12px] cursor-pointer flex-1 min-w-[138px]">
@@ -10336,9 +10621,13 @@ function renderTaskDrawer(state, ui) {
             <!-- DÉBUT & DURÉE -->
             <div class="as-prop-row">
               <div class="as-prop-label">${uiIcon('clock', 14)}<span>Début & Durée</span></div>
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
                 ${datePillHtml(rootTask.startDate, true, `data-open-date-menu="${esc(rootTask.id)}" data-date-field="startDate"`, 'Début')}
+                ${rootTask.startDate ? `<button type="button" class="as-cell-clear" data-quick-clear-field="startDate" data-task-id="${esc(rootTask.id)}" data-tip="Retirer la date de début">${uiIcon('close', 11)}</button>` : ''}
                 <input type="text" value="${esc(rootTask.duration || '')}" data-drawer-field="duration" placeholder="ex. 1 j, 2 h" class="as-input !py-1 !px-2.5 text-[12.5px] w-28" />
+                ${rootTask.duration
+                  ? `<button type="button" class="as-cell-clear" data-quick-clear-field="duration" data-task-id="${esc(rootTask.id)}" data-tip="Retirer la durée">${uiIcon('close', 11)}</button>`
+                  : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-quick-set-duration="30m" data-task-id="${esc(rootTask.id)}" data-tip="30 min">30m</button><button type="button" class="as-cell-quick" data-quick-set-duration="1 h" data-task-id="${esc(rootTask.id)}" data-tip="1 heure">1h</button></span>`}
               </div>
             </div>
 
@@ -10363,7 +10652,7 @@ function renderTaskDrawer(state, ui) {
                       <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${getProjColor(proj.color).bg};"></span>
                       <button type="button" class="font-semibold text-[var(--stage-ink)] hover:text-[var(--asana-blue)] cursor-pointer" data-open-project="${esc(proj.id)}">${esc(proj.name)}</button>
                       ${sec ? `<span class="text-[var(--stage-muted)] truncate max-w-[130px]">› ${esc(sec.title)}</span>` : ''}
-                      <button class="text-[var(--stage-muted)] hover:text-[#dc2626] ml-0.5 cursor-pointer" data-remove-proj-link="${esc(proj.id)}">${uiIcon('close', 11)}</button>
+                      <button class="text-[var(--stage-muted)] hover:text-[#dc2626] ml-0.5 cursor-pointer" data-remove-proj-link="${esc(proj.id)}" data-tip="Retirer">${uiIcon('close', 11)}</button>
                     </span>`;
                   }).join('')}
                   <select data-add-proj-link="1" class="as-input !py-1 !px-2 text-[12px] cursor-pointer">
@@ -10385,7 +10674,7 @@ function renderTaskDrawer(state, ui) {
                 ${deps.map(dt => `
                   <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--stage-bg)] border border-[var(--stage-border)] text-[12px]">
                     <span class="truncate cursor-pointer hover:text-[var(--asana-blue)] font-medium text-[var(--stage-ink)]" data-open-task="${esc(dt.id)}">Bloquée par : ${esc(getTaskFirstLine(dt.title))}</span>
-                    <button class="text-[var(--stage-muted)] hover:text-[#dc2626] cursor-pointer shrink-0" data-remove-dep="${esc(dt.id)}">${uiIcon('close', 12)}</button>
+                    <button class="text-[var(--stage-muted)] hover:text-[#dc2626] cursor-pointer shrink-0" data-remove-dep="${esc(dt.id)}" data-tip="Retirer">${uiIcon('close', 12)}</button>
                   </div>
                 `).join('')}
                 <select data-add-dep="1" class="as-input !py-1 !px-2.5 text-[12px] w-full cursor-pointer">
@@ -10403,26 +10692,36 @@ function renderTaskDrawer(state, ui) {
               if (cf.type === 'select') {
                 const tone = val ? tagToneFor(val, cf) : null;
                 ctrl = val && tone
-                  ? `<button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-pill !h-[28px] !px-3 !text-[12.5px]" style="background:${tone.bg};color:${tone.color};border-color:${tone.border};"><span class="w-2 h-2 rounded-full shrink-0" style="background:${tone.dot};"></span><span>${esc(val)}</span><span class="opacity-65 ml-0.5">${uiIcon('chevronDown', 11)}</span></button>`
+                  ? `<div class="flex items-center gap-1.5"><button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-cf-pill !h-[28px] !px-3 !text-[12.5px]" style="background:${tone.bg};color:${tone.color};border-color:${tone.border};"><span class="w-2 h-2 rounded-full shrink-0" style="background:${tone.dot};"></span><span>${esc(val)}</span><span class="opacity-65 ml-0.5">${uiIcon('chevronDown', 11)}</span></button><button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer">${uiIcon('close', 12)}</button></div>`
                   : `<button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-btn-outline !h-8 text-xs text-[var(--stage-muted)]">${uiIcon('plus', 11)}<span>Choisir une option</span></button>`;
               } else if (cf.type === 'multi_select') {
                 const arr = Array.isArray(val) ? val : (val ? [val] : []);
                 ctrl = `<div class="flex flex-wrap items-center gap-1.5">
                   ${arr.map(tg => {
                     const t = tagToneFor(tg, cf);
-                    return `<span class="as-cf-mtag !h-[25px] !text-[11.5px]" style="background:${t.bg};color:${t.color};border-color:${t.border};"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${t.dot};"></span><span>${esc(tg)}</span><button type="button" class="as-cf-mtag-x" data-remove-mtag="${esc(tg)}" data-mtag-task="${tid}" data-mtag-cf="${cid}" title="Retirer">${uiIcon('close', 10)}</button></span>`;
+                    return `<span class="as-cf-mtag !h-[25px] !text-[11.5px]" style="background:${t.bg};color:${t.color};border-color:${t.border};"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${t.dot};"></span><span>${esc(tg)}</span><button type="button" class="as-cf-mtag-x" data-remove-mtag="${esc(tg)}" data-mtag-task="${tid}" data-mtag-cf="${cid}" data-tip="Retirer">${uiIcon('close', 10)}</button></span>`;
                   }).join('')}
                   <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-btn-outline !h-[25px] !px-2 text-[11.5px]">${uiIcon('plus', 10)}<span>${arr.length ? 'Tag' : 'Ajouter des tags'}</span></button>
                 </div>`;
               } else if (cf.type === 'date') {
-                ctrl = datePillHtml(val || '', rootTask.completed, `data-open-date-menu="${tid}" data-date-cf-id="${cid}"`, 'Choisir une date');
+                ctrl = `<div class="flex items-center gap-1.5">
+                  ${datePillHtml(val || '', rootTask.completed, `data-open-date-menu="${tid}" data-date-cf-id="${cid}"`, 'Choisir une date')}
+                  ${val
+                    ? `<button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer">${uiIcon('close', 12)}</button>`
+                    : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-cf-set-today="${tid}" data-cf-set-id="${cid}" data-tip="Mettre aujourd'hui">Auj.</button></span>`}
+                </div>`;
               } else if (cf.type === 'user') {
                 const u = getUser(state, val);
-                ctrl = `<button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="inline-flex items-center gap-2 h-8 px-2.5 rounded-lg border border-[var(--stage-border)] hover:border-[var(--asana-blue)] bg-[var(--stage-bg)] cursor-pointer transition">
-                  ${avatarHtml(u, 22)}
-                  <span class="text-[12.5px] font-medium text-[var(--stage-ink)]">${esc(u ? u.name : 'Choisir un membre')}</span>
-                  <span class="text-[var(--stage-muted)] ml-1">${uiIcon('chevronDown', 11)}</span>
-                </button>`;
+                ctrl = `<div class="flex items-center gap-1.5">
+                  <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="inline-flex items-center gap-2 h-8 px-2.5 rounded-lg border border-[var(--stage-border)] hover:border-[var(--asana-blue)] bg-[var(--stage-bg)] cursor-pointer transition">
+                    ${avatarHtml(u, 22)}
+                    <span class="text-[12.5px] font-medium text-[var(--stage-ink)]">${esc(u ? u.name : 'Choisir un membre')}</span>
+                    <span class="text-[var(--stage-muted)] ml-1">${uiIcon('chevronDown', 11)}</span>
+                  </button>
+                  ${u
+                    ? `<button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer">${uiIcon('close', 12)}</button>`
+                    : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-cf-assign-me="${tid}" data-cf-assign-id="${cid}" data-tip="M'assigner">Moi</button></span>`}
+                </div>`;
               } else if (cf.type === 'reference') {
                 const ref = typeof parseReferenceValue === 'function' ? parseReferenceValue(val, state) : null;
                 ctrl = `<div class="flex items-center gap-1.5 flex-wrap">
@@ -10431,7 +10730,7 @@ function renderTaskDrawer(state, ui) {
                       : ref.kind === 'task' ? `${uiIcon('check', 11)}<button type="button" data-open-task="${esc(ref.id)}" class="cursor-pointer">${esc(ref.label)}</button>`
                       : ref.url ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1">${uiIcon('link', 11)}<span>${esc(ref.label)}</span></a>`
                       : `<span>${esc(ref.label)}</span>`}
-                    <button type="button" class="as-cf-mtag-x" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" title="Effacer">${uiIcon('close', 10)}</button>
+                    <button type="button" class="as-cf-mtag-x" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer">${uiIcon('close', 10)}</button>
                   </span>` : ''}
                   <button type="button" data-open-cf-picker="${tid}" data-cf-picker-id="${cid}" class="as-btn-outline !h-7 !px-2.5 text-xs">${uiIcon('link', 11)}<span>${ref ? 'Modifier' : 'Lier URL / Projet / Tâche'}</span></button>
                 </div>`;
@@ -10440,22 +10739,28 @@ function renderTaskDrawer(state, ui) {
               } else if (cf.type === 'timer') {
                 ctrl = `<div class="flex items-center gap-1.5">
                   <button type="button" data-action="toggle-timer" data-timer-task="${tid}" class="as-btn-outline !h-7 !px-2.5 text-xs tabular-nums">${uiIcon(isTimerActive ? 'pause' : 'play', 11)}<span>${formatDurationSeconds(rootTask.trackedSeconds || 0)}${isTimerActive ? ' ●' : ''}</span></button>
-                  <button type="button" data-timer-add="${tid}" data-timer-sec="900" class="as-btn-outline !h-7 !px-2 text-xs text-[var(--asana-blue)]">+15m</button>
+                  <button type="button" data-timer-add="${tid}" data-timer-sec="900" class="as-btn-outline !h-7 !px-2 text-xs text-[var(--asana-blue)]" data-tip="Ajouter 15 min">+15m</button>
+                  ${(rootTask.trackedSeconds || 0) > 0 ? `<button type="button" class="as-cell-clear" data-timer-reset="${tid}" data-tip="Remettre à 0">${uiIcon('close', 12)}</button>` : ''}
                 </div>`;
               } else if (cf.type === 'rollup') {
                 const ru = evaluateRollupField(cf, rootTask);
                 ctrl = `<div class="flex items-center gap-2 cursor-pointer" data-edit-cf="${cid}"><div class="flex-1 h-2 rounded-full bg-[var(--stage-grid)] overflow-hidden"><div class="h-full rounded-full bg-[#1ea672]" style="width:${ru.pct}%;"></div></div><span class="text-xs font-semibold tabular-nums text-[var(--stage-muted)]">${esc(ru.label)}</span></div>`;
               } else if (cf.type === 'number') {
                 const unitBadge = cf.format === 'eur' ? '€' : cf.format === 'usd' ? '$' : cf.format === 'pct' ? '%' : (cf.unit || '');
+                const hasNum = val !== undefined && val !== null && val !== '';
                 ctrl = `<div class="flex items-center gap-1.5">
                   <input type="number" step="any" value="${esc(val ?? '')}" data-drawer-cf="${cid}" placeholder="0" class="as-input !py-1.5 !px-2.5 text-[12.5px] tabular-nums w-36" />
                   ${unitBadge ? `<span class="text-xs font-semibold text-[var(--stage-muted)]">${esc(unitBadge)}</span>` : ''}
+                  ${hasNum ? `<button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer">${uiIcon('close', 12)}</button>` : ''}
                 </div>`;
               } else {
-                ctrl = `<input type="text" value="${esc(val ?? '')}" data-drawer-cf="${cid}" placeholder="—" class="as-input !py-1.5 !px-2.5 text-[12.5px] w-full" />`;
+                ctrl = `<div class="flex items-center gap-1.5">
+                  <input type="text" value="${esc(val ?? '')}" data-drawer-cf="${cid}" placeholder="—" class="as-input !py-1.5 !px-2.5 text-[12.5px] flex-1" />
+                  ${val ? `<button type="button" class="as-cell-clear" data-cf-clear-val="${tid}" data-cf-clear-id="${cid}" data-tip="Retirer">${uiIcon('close', 12)}</button>` : ''}
+                </div>`;
               }
               return `<div class="as-prop-row">
-                <button type="button" data-edit-cf="${cid}" class="as-prop-label hover:text-[var(--asana-blue)] cursor-pointer text-left transition" title="Configurer le champ « ${esc(cf.name)} »">${ftMeta ? fieldTypeIconSvg(ftMeta.icon, 14) : uiIcon('tag', 14)}<span class="truncate">${esc(cf.name)}</span></button>
+                <button type="button" data-edit-cf="${cid}" class="as-prop-label hover:text-[var(--asana-blue)] cursor-pointer text-left transition" data-tip="Configurer « ${esc(cf.name)} »">${ftMeta ? fieldTypeIconSvg(ftMeta.icon, 14) : uiIcon('tag', 14)}<span class="truncate">${esc(cf.name)}</span></button>
                 <div>${ctrl}</div>
               </div>`;
             }).join('')}
@@ -10480,7 +10785,7 @@ function renderTaskDrawer(state, ui) {
               <span class="text-[11.5px] font-semibold px-2 py-0.5 rounded-full tabular-nums ${subs.length && subsDone === subs.length ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[var(--stage-subtle)] text-[var(--stage-muted)] border border-[var(--stage-border)]'}">${subsDone} / ${subs.length}</span>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" data-ai-breakdown-task="${esc(rootTask.id)}" class="as-btn-outline !h-6 !px-2 text-[11px] !text-[var(--asana-blue)] !border-[#c8daf8] hover:!bg-[#eef4fc]" title="Générer automatiquement des sous-tâches concrètes avec l'IA">${uiIcon('sparkles', 11)}<span>IA : Découper</span></button>
+              <button type="button" data-ai-breakdown-task="${esc(rootTask.id)}" class="as-btn-outline !h-6 !px-2 text-[11px] !text-[var(--asana-blue)] !border-[#c8daf8] hover:!bg-[var(--stage-selected)]" data-tip="Générer des sous-tâches avec l'IA">${uiIcon('sparkles', 11)}<span>IA : Découper</span></button>
               ${subs.length ? `<span class="text-[12px] font-semibold tabular-nums text-[#16a34a]">${subPct}%</span>` : ''}
             </div>
           </div>
@@ -10497,24 +10802,27 @@ function renderTaskDrawer(state, ui) {
                 const subU = getUser(state, sub.assigneeId);
                 const lines = String(sub.title || '').split('\n');
                 return `
-                  <div class="as-subtask-item ${ui.justCompletedId === sub.id ? 'just-completed' : ''} py-2.5 px-3 flex items-start gap-2 bg-[var(--stage-bg)] hover:bg-[var(--stage-subtle)] transition"
+                  <div class="as-subtask-item as-hover-row as-hover-group ${ui.justCompletedId === sub.id ? 'just-completed' : ''} py-2.5 px-3 flex items-start gap-2 bg-[var(--stage-bg)] hover:bg-[var(--stage-subtle)] transition"
                        draggable="true" data-drag-subtask="${esc(sub.id)}">
-                    <span class="as-sub-grip" title="Maintenir et glisser pour réordonner">${uiIcon('grip', 13)}</span>
-                    <button class="as-check !w-[19px] !h-[19px] mt-0.5 ${sub.completed ? 'done' : ''}" data-drawer-toggle-sub="${esc(sub.id)}" title="${sub.completed ? 'Rouvrir' : 'Valider cette sous-tâche'}">
+                    <span class="as-sub-grip" data-tip="Glisser pour réordonner">${uiIcon('grip', 13)}</span>
+                    <button class="as-check !w-[19px] !h-[19px] mt-0.5 ${sub.completed ? 'done' : ''}" data-drawer-toggle-sub="${esc(sub.id)}" data-tip="${sub.completed ? 'Rouvrir' : 'Valider'}">
                       ${uiIcon('check', 10)}
                     </button>
                     <div class="min-w-0 flex-1">
                       <textarea data-drawer-edit-sub="${esc(sub.id)}" data-auto-resize="1" rows="${Math.max(1, lines.length)}"
                                 class="w-full bg-transparent text-[13px] font-medium leading-relaxed outline-none resize-none overflow-hidden ${sub.completed ? 'line-through text-[var(--stage-muted)]' : 'text-[var(--stage-ink)]'}">${esc(sub.title)}</textarea>
                       <div class="flex items-center justify-between gap-2 mt-1">
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-1.5">
                           ${datePillHtml(sub.dueDate, sub.completed, `data-open-date-menu="${esc(rootTask.id)}" data-date-sub-id="${esc(sub.id)}" data-date-field="dueDate"`)}
+                          ${sub.dueDate
+                            ? `<button type="button" class="as-cell-clear" data-quick-clear-field="dueDate" data-task-id="${esc(rootTask.id)}" data-subtask-id="${esc(sub.id)}" data-tip="Retirer">${uiIcon('close', 11)}</button>`
+                            : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-quick-set-today="${esc(rootTask.id)}" data-subtask-id="${esc(sub.id)}" data-tip="Planifier aujourd'hui">Auj.</button></span>`}
                           ${avatarHtml(subU, 19)}
                           ${(sub.subtasks || []).length > 0 ? `<span class="text-[11px] text-[var(--stage-muted)] inline-flex items-center gap-0.5">${sub.subtasks.length} ${uiIcon('subtask', 11)}</span>` : ''}
                         </div>
                         <div class="flex items-center gap-1">
-                          <button class="as-btn-ghost !h-6 !px-2 text-[11.5px] font-medium" data-drill-subtask="${esc(sub.id)}">Ouvrir ${uiIcon('chevronRight', 11)}</button>
-                          <button class="as-btn-ghost !h-6 !px-1.5 text-[var(--asana-danger)]" data-drawer-del-sub="${esc(sub.id)}" title="Supprimer">${uiIcon('trash', 12)}</button>
+                          <button class="as-btn-ghost !h-6 !px-2 text-[11.5px] font-medium" data-drill-subtask="${esc(sub.id)}" data-tip="Ouvrir cette sous-tâche">Ouvrir ${uiIcon('chevronRight', 11)}</button>
+                          <button class="as-btn-ghost !h-6 !px-1.5 text-[var(--asana-danger)]" data-drawer-del-sub="${esc(sub.id)}" data-tip="Supprimer">${uiIcon('trash', 12)}</button>
                         </div>
                       </div>
                     </div>
@@ -13474,10 +13782,176 @@ function renderAccountMenuPopover(state, ui) {
       const tid = clearCfValBtn.getAttribute('data-cf-clear-val');
       const cid = clearCfValBtn.getAttribute('data-cf-clear-id');
       const tk = state.tasks.find(x => x.id === tid);
-      if (tk && tk.customValues) {
+      if (tk && tk.customValues && Object.prototype.hasOwnProperty.call(tk.customValues, cid)) {
+        const prev = tk.customValues[cid];
         delete tk.customValues[cid];
         ui.cfPicker = null;
-        persist(); render();
+        persist();
+        showToast('Valeur retirée', {
+          onUndo: () => { tk.customValues = tk.customValues || {}; tk.customValues[cid] = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // 1-Click Hover Quick-Set on Custom Fields (Date = Aujourd'hui, User = Moi)
+    const cfTodayBtn = t.closest('[data-cf-set-today]');
+    if (cfTodayBtn) {
+      e.stopPropagation();
+      const tid = cfTodayBtn.getAttribute('data-cf-set-today');
+      const cid = cfTodayBtn.getAttribute('data-cf-set-id');
+      const tk = state.tasks.find(x => x.id === tid);
+      if (tk && cid) {
+        tk.customValues = tk.customValues || {};
+        tk.customValues[cid] = todayIsoStr();
+        persist(); showToast('Date définie à aujourd\'hui'); render();
+      }
+      return;
+    }
+    const cfAssignMeBtn = t.closest('[data-cf-assign-me]');
+    if (cfAssignMeBtn) {
+      e.stopPropagation();
+      const tid = cfAssignMeBtn.getAttribute('data-cf-assign-me');
+      const cid = cfAssignMeBtn.getAttribute('data-cf-assign-id');
+      const tk = state.tasks.find(x => x.id === tid);
+      if (tk && cid) {
+        tk.customValues = tk.customValues || {};
+        tk.customValues[cid] = state.currentUserId;
+        persist(); showToast('Assigné à vous'); render();
+      }
+      return;
+    }
+
+    // Recursive Subtask Lookup Helper for 1-Click Hover Actions
+    function findSubRec(list, subId) {
+      for (const s of (list || [])) {
+        if (s.id === subId) return s;
+        const deep = findSubRec(s.subtasks, subId);
+        if (deep) return deep;
+      }
+      return null;
+    }
+
+    // Universal 1-Click Hover Clear "×" ("Retirer") for Échéance, Début, Priorité, Responsable, Durée (Tasks & Subtasks!)
+    const quickClearBtn = t.closest('[data-quick-clear-field]');
+    if (quickClearBtn) {
+      e.stopPropagation();
+      const field = quickClearBtn.getAttribute('data-quick-clear-field');
+      const tid = quickClearBtn.getAttribute('data-task-id');
+      const subId = quickClearBtn.getAttribute('data-subtask-id');
+      const tk = state.tasks.find(x => x.id === tid);
+      const tgt = tk ? (subId ? findSubRec(tk.subtasks, subId) : tk) : null;
+      if (tgt && field) {
+        const prev = tgt[field];
+        const labelMap = { dueDate: 'Échéance retirée', startDate: 'Date de début retirée', priority: 'Priorité retirée', assigneeId: 'Responsable retiré', duration: 'Durée effacée' };
+        if (field === 'priority') tgt.priority = 'none';
+        else if (field === 'assigneeId') tgt.assigneeId = null;
+        else tgt[field] = '';
+        persist();
+        showToast(labelMap[field] || 'Valeur retirée', {
+          onUndo: () => { tgt[field] = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // 1-Click Hover "Auj." (Set dueDate = Today on Task or Subtask)
+    const quickTodayBtn = t.closest('[data-quick-set-today]');
+    if (quickTodayBtn) {
+      e.stopPropagation();
+      const tid = quickTodayBtn.getAttribute('data-quick-set-today');
+      const subId = quickTodayBtn.getAttribute('data-subtask-id');
+      const tk = state.tasks.find(x => x.id === tid);
+      const tgt = tk ? (subId ? findSubRec(tk.subtasks, subId) : tk) : null;
+      if (tgt) {
+        const prev = tgt.dueDate;
+        tgt.dueDate = todayIsoStr();
+        persist();
+        showToast('Planifiée pour aujourd\'hui', {
+          onUndo: () => { tgt.dueDate = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // 1-Click Hover "Moi" (Assign Task or Subtask to Current User)
+    const quickAssignMeBtn = t.closest('[data-quick-assign-me]');
+    if (quickAssignMeBtn) {
+      e.stopPropagation();
+      const tid = quickAssignMeBtn.getAttribute('data-quick-assign-me');
+      const subId = quickAssignMeBtn.getAttribute('data-subtask-id');
+      const tk = state.tasks.find(x => x.id === tid);
+      const tgt = tk ? (subId ? findSubRec(tk.subtasks, subId) : tk) : null;
+      if (tgt) {
+        const prev = tgt.assigneeId;
+        tgt.assigneeId = state.currentUserId;
+        persist();
+        showToast('Tâche assignée à vous', {
+          onUndo: () => { tgt.assigneeId = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // 1-Click Hover Duration Quick-Presets ("30m", "1 h")
+    const quickDurBtn = t.closest('[data-quick-set-duration]');
+    if (quickDurBtn) {
+      e.stopPropagation();
+      const dur = quickDurBtn.getAttribute('data-quick-set-duration') || '';
+      const tid = quickDurBtn.getAttribute('data-task-id');
+      const tk = state.tasks.find(x => x.id === tid);
+      if (tk && dur) {
+        const prev = tk.duration;
+        tk.duration = dur;
+        persist();
+        showToast(`Durée définie : ${dur}`, {
+          onUndo: () => { tk.duration = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // 1-Click Hover Unlink Project Pill from Mes tâches
+    const quickUnlinkProj = t.closest('[data-quick-unlink-proj]');
+    if (quickUnlinkProj) {
+      e.stopPropagation();
+      const pid = quickUnlinkProj.getAttribute('data-quick-unlink-proj');
+      const tid = quickUnlinkProj.getAttribute('data-task-id');
+      const tk = state.tasks.find(x => x.id === tid);
+      if (tk && pid) {
+        const prevLinks = (tk.projectLinks || []).slice();
+        tk.projectLinks = prevLinks.filter(l => l.projectId !== pid);
+        persist();
+        showToast('Retirée du projet', {
+          onUndo: () => { tk.projectLinks = prevLinks; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // 1-Click Hover Delete Subtask Directly from Expanded List View
+    const quickDelSubBtn = t.closest('[data-quick-del-subtask]');
+    if (quickDelSubBtn) {
+      e.stopPropagation();
+      const subId = quickDelSubBtn.getAttribute('data-quick-del-subtask');
+      const parentId = quickDelSubBtn.getAttribute('data-parent-task');
+      const tk = state.tasks.find(x => x.id === parentId);
+      if (tk && Array.isArray(tk.subtasks)) {
+        const idx = tk.subtasks.findIndex(s => s.id === subId);
+        if (idx >= 0) {
+          const removed = tk.subtasks.splice(idx, 1)[0];
+          persist();
+          showToast('Sous-tâche supprimée', {
+            onUndo: () => { tk.subtasks.splice(idx, 0, removed); persist(); render(); }
+          });
+          render();
+        }
       }
       return;
     }
@@ -16073,6 +16547,70 @@ function renderAccountMenuPopover(state, ui) {
     if (migrated) persist();
     render();
   });
+
+  /* Authentic Asana Instant Dark Floating Tooltip ([data-tip="Retirer"]) — Zero Flicker, Never Clipped */
+  (function initAsanaTooltip() {
+    let tipEl = null;
+    let activeTarget = null;
+    let showTimer = null;
+
+    function getTipEl() {
+      if (!tipEl) {
+        tipEl = document.getElementById('as-tooltip');
+        if (!tipEl) {
+          tipEl = document.createElement('div');
+          tipEl.id = 'as-tooltip';
+          tipEl.setAttribute('role', 'tooltip');
+          document.body.appendChild(tipEl);
+        }
+      }
+      return tipEl;
+    }
+
+    function hideTip() {
+      clearTimeout(showTimer);
+      activeTarget = null;
+      if (tipEl) tipEl.classList.remove('visible');
+    }
+
+    function showTipFor(el) {
+      if (!el || !el.isConnected) return hideTip();
+      const text = el.getAttribute('data-tip');
+      if (!text) return hideTip();
+      const node = getTipEl();
+      node.textContent = text;
+      const r = el.getBoundingClientRect();
+      if (!r.width && !r.height) return hideTip();
+      const below = r.top < 38;
+      node.classList.toggle('below', below);
+      const rawLeft = r.left + r.width / 2;
+      const clampedLeft = Math.max(46, Math.min(window.innerWidth - 46, rawLeft));
+      node.style.left = `${clampedLeft}px`;
+      node.style.top = below ? `${r.bottom}px` : `${r.top}px`;
+      node.classList.add('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+      if (!target) { if (activeTarget) hideTip(); return; }
+      if (target === activeTarget) return;
+      activeTarget = target;
+      clearTimeout(showTimer);
+      showTimer = setTimeout(() => {
+        if (activeTarget === target) showTipFor(target);
+      }, 95);
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (!activeTarget) return;
+      const rel = e.relatedTarget;
+      if (!rel || !activeTarget.contains(rel)) hideTip();
+    });
+
+    document.addEventListener('mousedown', hideTip, true);
+    document.addEventListener('scroll', hideTip, true);
+    window.addEventListener('keydown', hideTip);
+  })();
 })();
 
 </script>
