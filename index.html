@@ -2136,6 +2136,148 @@ body.as-col-resizing * {
   html, body, #asana-root, .as-body, .as-main, .as-scroll { height: auto !important; overflow: visible !important; }
 }
 
+/* Authentic Asana Interactive Column Headers & Dropdown Menu (Matches real Asana CP Liste) */
+.as-grid-header > div.as-col-hdr {
+  padding: 0 4px 0 10px;
+  justify-content: space-between;
+  gap: 4px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.as-grid-header > div.as-col-hdr:hover {
+  background: var(--stage-hover);
+  color: var(--stage-ink);
+}
+.as-grid-header > div.as-col-hdr.menu-open {
+  background: var(--stage-selected);
+  color: var(--stage-ink);
+}
+.as-col-hdr-trigger {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.as-col-menu-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--stage-muted);
+  opacity: 0;
+  transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+  flex-shrink: 0;
+}
+.as-grid-header > div.as-col-hdr:hover .as-col-menu-btn,
+.as-grid-header > div.as-col-hdr.menu-open .as-col-menu-btn {
+  opacity: 1;
+}
+.as-grid-header > div.as-col-hdr.menu-open .as-col-menu-btn,
+.as-col-menu-btn:hover {
+  background: rgba(120, 120, 128, 0.16);
+  color: var(--stage-ink);
+}
+
+.as-col-menu {
+  position: fixed;
+  z-index: 120;
+  width: 296px;
+  background: var(--stage-card);
+  border: 1px solid var(--stage-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.08);
+  padding: 6px;
+  color: var(--stage-ink);
+}
+#asana-root.anim-popover .as-col-menu {
+  animation: asPopIn 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.as-col-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--stage-ink);
+  font-size: 13px;
+  font-weight: 450;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+.as-col-menu-item:hover {
+  background: var(--stage-hover);
+}
+.as-col-menu-item.active {
+  background: var(--stage-selected);
+  color: var(--asana-blue);
+  font-weight: 600;
+}
+.as-col-menu-item.danger {
+  color: #dc2626;
+}
+.as-col-menu-item.danger:hover {
+  background: rgba(220, 38, 38, 0.08);
+}
+.as-col-menu-div {
+  height: 1px;
+  background: var(--stage-grid);
+  margin: 5px 4px;
+}
+.as-col-menu-sub {
+  margin: 3px 6px 6px;
+  padding: 7px;
+  border-radius: 9px;
+  background: var(--stage-subtle);
+  border: 1px solid var(--stage-grid);
+}
+
+/* Crisp Toggle Switch inside Columns Manager */
+.as-mini-switch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--stage-border);
+  transition: background 0.16s ease;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.as-mini-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.as-mini-switch.on {
+  background: var(--asana-blue);
+}
+.as-mini-switch.on::after {
+  transform: translateX(14px);
+}
+
 /* Responsive Mobile Support */
 @media (max-width: 860px) {
   .as-rail { display: none; }
@@ -2716,9 +2858,11 @@ function createDefaultWorkspace() {
     dailyGoal: 5,
     columnWidths: {
       project: { name: 420, due: 126, priority: 228, assignee: 142, duration: 88 },
-      my_tasks: { name: 440, due: 128, priority: 228, projects: 196 },
+      my_tasks: { name: 440, due: 128, priority: 228, projects: 196, assignee: 142, duration: 88 },
       custom: {}
     },
+    myHiddenColumns: ['duration', 'assignee'],
+    myColumnOrder: null,
     myCustomFields: [],
     privateNotepad: 'Notes rapides du jour :\n• Vérifier les créas UGC avant 16h\n• Préparer le point fournisseurs Chine',
     celebrations: { effects: true, sound: true },
@@ -2728,9 +2872,25 @@ function createDefaultWorkspace() {
   };
 }
 
+const STANDARD_COLUMNS = {
+  project: [
+    { key: 'due', label: 'Échéance', icon: 'calendar', desc: 'Date limite & récurrence' },
+    { key: 'priority', label: 'Priorité', icon: 'flag', desc: 'Niveau d\'urgence coloré' },
+    { key: 'assignee', label: 'Responsable', icon: 'user', desc: 'Personne assignée à la tâche' },
+    { key: 'duration', label: 'Durée', icon: 'clock', desc: 'Estimation de temps (ex. 2 h)' }
+  ],
+  my_tasks: [
+    { key: 'due', label: 'Échéance', icon: 'calendar', desc: 'Date limite & récurrence' },
+    { key: 'priority', label: 'Priorité', icon: 'flag', desc: 'Niveau d\'urgence coloré' },
+    { key: 'projects', label: 'Projets', icon: 'folder', desc: 'Projets liés à cette tâche' },
+    { key: 'duration', label: 'Durée', icon: 'clock', desc: 'Estimation de temps (ex. 2 h)' },
+    { key: 'assignee', label: 'Responsable', icon: 'user', desc: 'Personne assignée à la tâche' }
+  ]
+};
+
 const DEFAULT_COL_WIDTHS = {
   project: { name: 420, due: 126, priority: 228, assignee: 142, duration: 88 },
-  my_tasks: { name: 440, due: 128, priority: 228, projects: 196 },
+  my_tasks: { name: 440, due: 128, priority: 228, projects: 196, assignee: 142, duration: 88 },
   custom: {}
 };
 const COL_WIDTH_BOUNDS = {
@@ -4174,12 +4334,98 @@ function getColWidth(state, scope, key) {
   return Number(bucket[key] || fallback);
 }
 
-function buildListGridTemplate(state, scope, customFields = []) {
-  const cfCols = (customFields || []).map(cf => `${getColWidth(state, scope, `cf:${cf.id}`)}px`).join(' ');
-  if (scope === 'project') {
-    return `48px ${getColWidth(state, 'project', 'name')}px ${getColWidth(state, 'project', 'due')}px ${getColWidth(state, 'project', 'priority')}px ${getColWidth(state, 'project', 'assignee')}px ${getColWidth(state, 'project', 'duration')}px ${cfCols} minmax(38px, 1fr)`;
-  }
-  return `48px ${getColWidth(state, 'my_tasks', 'name')}px ${getColWidth(state, 'my_tasks', 'due')}px ${getColWidth(state, 'my_tasks', 'priority')}px ${getColWidth(state, 'my_tasks', 'projects')}px ${cfCols} minmax(38px, 1fr)`;
+/* Official Asana Per-View Configurable Columns (Show / Hide / Reorder ALL Standard & Custom Columns) */
+function getAllScopeColumns(state, scope, project = null) {
+  const stdDefs = (typeof STANDARD_COLUMNS !== 'undefined' && STANDARD_COLUMNS[scope]) || [];
+  const cfs = scope === 'project' ? (project?.customFields || []) : (state.myCustomFields || []);
+  const hiddenArr = scope === 'project'
+    ? (Array.isArray(project?.hiddenColumns) ? project.hiddenColumns : [])
+    : (Array.isArray(state.myHiddenColumns) ? state.myHiddenColumns : ['duration', 'assignee']);
+  const hiddenSet = new Set(hiddenArr);
+
+  const byKey = new Map();
+  stdDefs.forEach(s => {
+    byKey.set(s.key, {
+      key: s.key,
+      kind: 'builtin',
+      label: s.label,
+      icon: s.icon,
+      desc: s.desc || '',
+      hidden: hiddenSet.has(s.key)
+    });
+  });
+  cfs.forEach(cf => {
+    const key = `cf:${cf.id}`;
+    const ft = (typeof ASANA_FIELD_TYPES !== 'undefined' && ASANA_FIELD_TYPES.find(f => f.id === cf.type)) || null;
+    byKey.set(key, {
+      key,
+      kind: 'cf',
+      label: cf.name,
+      icon: ft ? ft.icon : 'text',
+      desc: ft ? ft.label : 'Champ personnalisé',
+      hidden: hiddenSet.has(key),
+      cf
+    });
+  });
+
+  const savedOrder = scope === 'project'
+    ? (Array.isArray(project?.columnOrder) ? project.columnOrder : [])
+    : (Array.isArray(state.myColumnOrder) ? state.myColumnOrder : []);
+
+  const ordered = [];
+  const seen = new Set();
+  savedOrder.forEach(k => {
+    if (byKey.has(k) && !seen.has(k)) {
+      ordered.push(byKey.get(k));
+      seen.add(k);
+    }
+  });
+  byKey.forEach((col, k) => {
+    if (!seen.has(k)) {
+      ordered.push(col);
+      seen.add(k);
+    }
+  });
+  return ordered;
+}
+
+function getVisibleScopeColumns(state, scope, project = null) {
+  return getAllScopeColumns(state, scope, project).filter(c => !c.hidden);
+}
+
+function buildListGridTemplate(state, scope, projectOrCfs = null) {
+  const project = scope === 'project' && projectOrCfs && !Array.isArray(projectOrCfs) ? projectOrCfs : null;
+  const visCols = getVisibleScopeColumns(state, scope, project);
+  const parts = ['48px', `${getColWidth(state, scope, 'name')}px`];
+  visCols.forEach(c => parts.push(`${getColWidth(state, scope, c.key)}px`));
+  parts.push('minmax(44px, 1fr)');
+  return parts.join(' ');
+}
+
+function renderColumnHeaderCell(state, ui, col, scope, projectId = '') {
+  const isMenuOpen = ui.colMenu && ui.colMenu.key === col.key && ui.colMenu.scope === scope && (ui.colMenu.projectId || '') === (projectId || '');
+  const sortKey = col.key === 'due' ? 'dueDate' : col.key;
+  const isSorted = ui.sort === sortKey;
+  const isFiltered = ui.colFilter && ui.colFilter.key === col.key;
+  const isGrouped = ui.groupBy === col.key;
+  const ft = col.kind === 'cf' && typeof ASANA_FIELD_TYPES !== 'undefined' ? ASANA_FIELD_TYPES.find(f => f.id === col.cf?.type) : null;
+  const projAttr = projectId ? `data-col-project="${esc(projectId)}"` : '';
+
+  return `
+    <div class="as-col-hdr ${isMenuOpen ? 'menu-open' : ''}" data-col-key="${esc(col.key)}">
+      <button type="button" class="as-col-hdr-trigger" data-open-col-menu="${esc(col.key)}" data-col-scope="${esc(scope)}" ${projAttr}
+              title="Options de la colonne « ${esc(col.label)} » (Trier, Filtrer, Déplacer, Masquer…)" aria-haspopup="menu" aria-expanded="${isMenuOpen ? 'true' : 'false'}">
+        <span class="flex items-center gap-1 min-w-0 truncate">
+          ${ft ? `<span class="opacity-70 shrink-0">${fieldTypeIconSvg(ft.icon, 12)}</span>` : ''}
+          <span class="truncate">${esc(col.label)}</span>
+          ${isSorted ? `<span class="text-[var(--asana-blue)] font-bold text-[11px] shrink-0" title="Tri actif">${ui.sortDir === 'desc' ? '↓' : '↑'}</span>` : ''}
+          ${isFiltered ? `<span class="w-1.5 h-1.5 rounded-full bg-[var(--asana-blue)] shrink-0" title="Filtre actif"></span>` : ''}
+          ${isGrouped ? `<span class="text-[9.5px] font-bold px-1 rounded bg-[var(--stage-selected)] text-[var(--asana-blue)] shrink-0" title="Groupement actif">G</span>` : ''}
+        </span>
+        <span class="as-col-menu-btn">${uiIcon('chevronDown', 12)}</span>
+      </button>
+      <span class="as-col-resizer" data-col-resize="${esc(col.key)}" data-col-scope="${esc(scope)}" ${projAttr} title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span>
+    </div>`;
 }
 
 /* Bespoke Generated 3D Studio Emoji Helpers */
@@ -4231,8 +4477,15 @@ function uiIcon(name, px = 14) {
     case 'grip': return `<svg width="${px}" height="${px}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>`;
     case 'chevronDown': return `<svg ${s} stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>`;
     case 'chevronRight': return `<svg ${s} stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>`;
+    case 'chevronLeft': return `<svg ${s} stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>`;
     case 'arrowUp': return `<svg ${s}><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
     case 'arrowDown': return `<svg ${s}><path d="M12 5v14M19 12l-7 7-7-7"/></svg>`;
+    case 'arrowUpDown': return `<svg ${s}><path d="M7 20V4M3 8l4-4 4 4"/><path d="M17 4v16M13 16l4 4 4-4"/></svg>`;
+    case 'filter': return `<svg ${s}><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>`;
+    case 'group': return `<svg ${s}><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>`;
+    case 'moveHoriz': return `<svg ${s}><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><line x1="3" y1="12" x2="21" y2="12"/></svg>`;
+    case 'eyeOff': return `<svg ${s}><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+    case 'eye': return `<svg ${s}><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
     case 'more': return `<svg width="${px}" height="${px}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>`;
     case 'smile': return `<svg ${s}><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
     case 'lock': return `<svg ${s}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
@@ -4382,7 +4635,41 @@ function getTaskFirstLine(title) {
   return String(title || '').split('\n')[0].trim() || 'Sans titre';
 }
 
-function applyTaskFiltersAndSort(tasks, ui) {
+function getTaskSortComparable(task, sortKey, state, allCfs = []) {
+  if (sortKey === 'dueDate' || sortKey === 'due') return task.dueDate || '9999-99-99';
+  if (sortKey === 'priority') return getPrio(task.priority).rank;
+  if (sortKey === 'title') return (task.title || '').toLowerCase();
+  if (sortKey === 'assignee') return (getUser(state, task.assigneeId)?.name || 'zzz').toLowerCase();
+  if (sortKey === 'duration') return (task.duration || 'zzz').toLowerCase();
+  if (sortKey === 'projects') {
+    const firstP = (task.projectLinks || []).map(l => state?.projects?.find(p => p.id === l.projectId)?.name).filter(Boolean)[0];
+    return (firstP || 'zzz').toLowerCase();
+  }
+  if (sortKey && sortKey.startsWith('cf:')) {
+    const cfId = sortKey.slice(3);
+    const cf = (allCfs || []).find(c => c.id === cfId);
+    const v = (task.customValues || {})[cfId];
+    if (cf?.type === 'number') return (v == null || v === '') ? Number.MAX_SAFE_INTEGER : Number(v);
+    if (cf?.type === 'timer') return Number(task.trackedSeconds || 0);
+    if (cf?.type === 'date') return v || '9999-99-99';
+    if (cf?.type === 'user') return (getUser(state, v)?.name || 'zzz').toLowerCase();
+    if (cf?.type === 'multi_select') return Array.isArray(v) ? v.join(', ').toLowerCase() : String(v || 'zzz').toLowerCase();
+    if (cf?.type === 'reference') {
+      const r = typeof parseReferenceValue === 'function' ? parseReferenceValue(v, state) : null;
+      return (r?.label || 'zzz').toLowerCase();
+    }
+    if (cf?.type === 'formula' && typeof computeFormulaValue === 'function') {
+      return String(computeFormulaValue(task, cf, allCfs) || 'zzz').toLowerCase();
+    }
+    if (cf?.type === 'rollup' && typeof computeRollupValue === 'function') {
+      return computeRollupValue(task, cf)?.pct ?? -1;
+    }
+    return String(v || 'zzz').toLowerCase();
+  }
+  return '';
+}
+
+function applyTaskFiltersAndSort(tasks, ui, state = null, allCfs = []) {
   let list = tasks.slice();
   if (ui.filter === 'incomplete') list = list.filter(t => !t.completed);
   else if (ui.filter === 'completed') list = list.filter(t => t.completed);
@@ -4390,6 +4677,45 @@ function applyTaskFiltersAndSort(tasks, ui) {
   else if (ui.filter === 'overdue') list = list.filter(t => isOverdue(t.dueDate, t.completed));
   else if (ui.filter === 'today') list = list.filter(t => isDueToday(t.dueDate, t.completed));
   else if (ui.filter === 'week') list = list.filter(t => isDueThisWeek(t.dueDate, t.completed));
+
+  // Column-specific filter (from Column Header Dropdown → Filtrer)
+  if (ui.colFilter && ui.colFilter.key) {
+    const cf = ui.colFilter;
+    list = list.filter(t => {
+      if (cf.key === 'due') {
+        if (cf.op === 'overdue') return isOverdue(t.dueDate, t.completed);
+        if (cf.op === 'today') return isDueToday(t.dueDate, t.completed);
+        if (cf.op === 'week') return isDueThisWeek(t.dueDate, t.completed);
+        if (cf.op === 'filled') return !!t.dueDate;
+        if (cf.op === 'empty') return !t.dueDate;
+      } else if (cf.key === 'priority') {
+        return (t.priority || 'none') === cf.value;
+      } else if (cf.key === 'assignee') {
+        return cf.op === 'empty' ? !t.assigneeId : t.assigneeId === cf.value;
+      } else if (cf.key === 'duration') {
+        return cf.op === 'empty' ? !(t.duration || '').trim() : !!(t.duration || '').trim();
+      } else if (cf.key === 'projects') {
+        if (cf.op === 'empty') return !(t.projectLinks || []).length;
+        return (t.projectLinks || []).some(l => l.projectId === cf.value);
+      } else if (cf.key.startsWith('cf:')) {
+        const cfId = cf.key.slice(3);
+        const val = (t.customValues || {})[cfId];
+        if (cf.op === 'empty') {
+          if (Array.isArray(val)) return val.length === 0;
+          return val == null || val === '';
+        }
+        if (cf.op === 'filled') {
+          if (Array.isArray(val)) return val.length > 0;
+          return val != null && val !== '';
+        }
+        if (cf.op === 'eq') {
+          if (Array.isArray(val)) return val.includes(cf.value);
+          return String(val || '') === String(cf.value || '');
+        }
+      }
+      return true;
+    });
+  }
 
   if (ui.localSearch && ui.localSearch.trim()) {
     const q = ui.localSearch.trim().toLowerCase();
@@ -4399,10 +4725,113 @@ function applyTaskFiltersAndSort(tasks, ui) {
       (t.subtasks || []).some(s => (s.title || '').toLowerCase().includes(q))
     );
   }
-  if (ui.sort === 'dueDate') list.sort((a, b) => (a.dueDate || '9999-99-99').localeCompare(b.dueDate || '9999-99-99'));
-  else if (ui.sort === 'priority') list.sort((a, b) => getPrio(a.priority).rank - getPrio(b.priority).rank);
-  else if (ui.sort === 'title') list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+  if (ui.sort && ui.sort !== 'manual') {
+    const dir = ui.sortDir === 'desc' ? -1 : 1;
+    list.sort((a, b) => {
+      const av = getTaskSortComparable(a, ui.sort, state, allCfs);
+      const bv = getTaskSortComparable(b, ui.sort, state, allCfs);
+      if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+      return String(av).localeCompare(String(bv), 'fr', { numeric: true }) * dir;
+    });
+  }
   return list;
+}
+
+/* Official Asana Dynamic Grouping Engine (Regrouper par Échéance / Priorité / Responsable / Champ perso) */
+function buildDynamicGroups(state, tasks, groupBy, scope, project = null) {
+  const allCols = getAllScopeColumns(state, scope, project);
+  const col = allCols.find(c => c.key === groupBy);
+  const groups = new Map();
+  const pushTo = (id, title, color, task) => {
+    if (!groups.has(id)) groups.set(id, { id, title, color, tasks: [] });
+    groups.get(id).tasks.push(task);
+  };
+
+  if (groupBy === 'due') {
+    const order = [
+      { id: 'overdue', title: 'En retard', color: '#dc2626' },
+      { id: 'today', title: 'Aujourd\'hui', color: '#15803d' },
+      { id: 'week', title: 'Cette semaine', color: '#2563eb' },
+      { id: 'later', title: 'Plus tard', color: '#6d6e6f' },
+      { id: 'none', title: 'Sans échéance', color: '#9ca3af' }
+    ];
+    order.forEach(o => groups.set(o.id, { ...o, tasks: [] }));
+    tasks.forEach(t => {
+      if (!t.dueDate) pushTo('none', 'Sans échéance', '#9ca3af', t);
+      else if (isOverdue(t.dueDate, t.completed)) pushTo('overdue', 'En retard', '#dc2626', t);
+      else if (isDueToday(t.dueDate, t.completed)) pushTo('today', 'Aujourd\'hui', '#15803d', t);
+      else if (isDueThisWeek(t.dueDate, t.completed)) pushTo('week', 'Cette semaine', '#2563eb', t);
+      else pushTo('later', 'Plus tard', '#6d6e6f', t);
+    });
+    return Array.from(groups.values()).filter(g => g.tasks.length > 0);
+  }
+
+  if (groupBy === 'priority') {
+    PRIORITIES.forEach(p => groups.set(p.id, { id: p.id, title: p.label, color: p.dot, tasks: [] }));
+    tasks.forEach(t => {
+      const p = getPrio(t.priority);
+      pushTo(p.id, p.label, p.dot, t);
+    });
+    return Array.from(groups.values()).filter(g => g.tasks.length > 0);
+  }
+
+  if (groupBy === 'assignee') {
+    tasks.forEach(t => {
+      const u = getUser(state, t.assigneeId);
+      if (u) pushTo(u.id, u.name, u.color || '#4573d2', t);
+      else pushTo('_none', 'Non assignée', '#9ca3af', t);
+    });
+    return Array.from(groups.values());
+  }
+
+  if (groupBy === 'duration') {
+    tasks.forEach(t => {
+      const d = (t.duration || '').trim();
+      if (d) pushTo(d, `Durée : ${d}`, '#4573d2', t);
+      else pushTo('_none', 'Sans durée', '#9ca3af', t);
+    });
+    return Array.from(groups.values());
+  }
+
+  if (groupBy === 'projects') {
+    tasks.forEach(t => {
+      const firstP = (t.projectLinks || []).map(l => state.projects.find(p => p.id === l.projectId)).filter(Boolean)[0];
+      if (firstP) pushTo(firstP.id, firstP.name, getProjColor(firstP.color).bg, t);
+      else pushTo('_none', 'Sans projet', '#9ca3af', t);
+    });
+    return Array.from(groups.values());
+  }
+
+  if (groupBy && groupBy.startsWith('cf:') && col?.cf) {
+    const cf = col.cf;
+    tasks.forEach(t => {
+      const v = (t.customValues || {})[cf.id];
+      if (cf.type === 'user') {
+        const u = getUser(state, v);
+        if (u) pushTo(u.id, u.name, u.color || '#4573d2', t);
+        else pushTo('_none', `Sans ${cf.name}`, '#9ca3af', t);
+      } else if (cf.type === 'multi_select') {
+        const firstTag = Array.isArray(v) && v.length ? v[0] : '';
+        if (firstTag) {
+          const tone = typeof tagToneFor === 'function' ? tagToneFor(firstTag, cf) : { dot: '#4573d2' };
+          pushTo(firstTag, firstTag, tone.dot, t);
+        } else pushTo('_none', `Sans ${cf.name}`, '#9ca3af', t);
+      } else if (cf.type === 'select') {
+        if (v) {
+          const tone = typeof tagToneFor === 'function' ? tagToneFor(v, cf) : { dot: '#4573d2' };
+          pushTo(String(v), String(v), tone.dot, t);
+        } else pushTo('_none', `Sans ${cf.name}`, '#9ca3af', t);
+      } else if (v != null && v !== '') {
+        const lbl = typeof v === 'object' ? (v.label || v.url || 'Référence') : String(v);
+        pushTo(lbl, lbl, '#4573d2', t);
+      } else {
+        pushTo('_none', `Sans ${cf.name}`, '#9ca3af', t);
+      }
+    });
+    return Array.from(groups.values());
+  }
+
+  return [{ id: 'all', title: 'Toutes les tâches', color: '#4573d2', tasks }];
 }
 
 /* ==========================================================================
@@ -4842,14 +5271,60 @@ function renderInboxView(state, ui) {
 /* ==========================================================================
    3. SHARED ASANA SPREADSHEET ROWS (Hover Quick-Actions + French Dates + Bulk)
    ========================================================================== */
+function renderStandardColCell(state, ui, task, colKey, projBadges) {
+  if (colKey === 'due') {
+    return `
+      <div class="gap-1" data-stop-open="1">
+        ${datePillHtml(task.dueDate, task.completed, `data-open-date-menu="${esc(task.id)}" data-date-field="dueDate"`)}
+        ${task.recurrence && task.recurrence !== 'none' ? `<span title="Tâche récurrente" class="text-[var(--stage-muted)] shrink-0">${uiIcon('repeat', 12)}</span>` : ''}
+      </div>`;
+  }
+  if (colKey === 'priority') {
+    const prio = getPrio(task.priority);
+    return `
+      <div class="relative" data-stop-open="1">
+        <button class="as-prio ${prio.cls}" data-open-prio-menu="${esc(task.id)}" title="Choisir une priorité" aria-haspopup="listbox" aria-expanded="${ui.prioPopover?.taskId === task.id ? 'true' : 'false'}">
+          <span>${esc(prio.label)}</span>
+          <span class="ml-1 text-[10px] opacity-80 shrink-0">▾</span>
+        </button>
+      </div>`;
+  }
+  if (colKey === 'assignee') {
+    const assignee = getUser(state, task.assigneeId);
+    return `
+      <div class="gap-1.5" data-stop-open="1">
+        ${avatarHtml(assignee, 22)}
+        <select data-inline-assignee="${esc(task.id)}" class="as-inline-select truncate flex-1 min-w-0">
+          <option value="">—</option>
+          ${state.users.map(u => `<option value="${esc(u.id)}" ${task.assigneeId === u.id ? 'selected' : ''}>${esc(u.name.split(' ')[0])}</option>`).join('')}
+        </select>
+      </div>`;
+  }
+  if (colKey === 'duration') {
+    return `
+      <div data-stop-open="1">
+        <input type="text" value="${esc(task.duration || '')}" placeholder="—" data-inline-duration="${esc(task.id)}"
+               class="bg-transparent border border-transparent hover:border-[var(--stage-border)] focus:border-[var(--asana-blue)] rounded px-1.5 py-0.5 text-[12px] text-[var(--stage-ink)] placeholder-[var(--stage-placeholder)] w-full outline-none" />
+      </div>`;
+  }
+  if (colKey === 'projects') {
+    return `
+      <div class="gap-1 overflow-hidden" data-stop-open="1">
+        ${projBadges.map(p => `<button type="button" data-open-project="${esc(p.id)}" class="inline-flex items-center gap-1.5 text-[11.5px] px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] hover:border-[var(--asana-blue)] text-[var(--stage-ink)] truncate cursor-pointer transition"><span class="w-2 h-2 rounded-sm shrink-0" style="background:${getProjColor(p.color).bg};"></span><span class="truncate">${esc(p.name)}</span></button>`).join('')}
+      </div>`;
+  }
+  return '<div></div>';
+}
+
 function renderTaskRowsForSection(state, ui, tasks, context) {
   const isProject = context.type === 'project';
-  const customFields = isProject ? (context.project.customFields || []) : (state.myCustomFields || []);
+  const scope = isProject ? 'project' : 'my_tasks';
+  const project = isProject ? context.project : null;
+  const customFields = isProject ? (project.customFields || []) : (state.myCustomFields || []);
+  const visCols = getVisibleScopeColumns(state, scope, project);
   const bulkSet = ui.bulkSelected || new Set();
 
   return tasks.map((task, index) => {
-    const prio = getPrio(task.priority);
-    const assignee = getUser(state, task.assigneeId);
     const subCount = (task.subtasks || []).length;
     const subDone = (task.subtasks || []).filter(s => s.completed).length;
     const subPct = subCount ? Math.round((subDone / subCount) * 100) : 0;
@@ -4891,44 +5366,11 @@ function renderTaskRowsForSection(state, ui, tasks, context) {
           </div>
         </div>
 
-        <!-- Échéance — Crisp French Date Pill + Mini-Calendar Popover -->
-        <div class="gap-1" data-stop-open="1">
-          ${datePillHtml(task.dueDate, task.completed, `data-open-date-menu="${esc(task.id)}" data-date-field="dueDate"`)}
-          ${task.recurrence && task.recurrence !== 'none' ? `<span title="Tâche récurrente" class="text-[var(--stage-muted)] shrink-0">${uiIcon('repeat', 12)}</span>` : ''}
-        </div>
-
-        <!-- Priorité Dropdown -->
-        <div class="relative" data-stop-open="1">
-          <button class="as-prio ${prio.cls}" data-open-prio-menu="${esc(task.id)}" title="Choisir une priorité" aria-haspopup="listbox" aria-expanded="${ui.prioPopover?.taskId === task.id ? 'true' : 'false'}">
-            <span>${esc(prio.label)}</span>
-            <span class="ml-1 text-[10px] opacity-80 shrink-0">▾</span>
-          </button>
-        </div>
-
-        ${isProject ? `
-          <!-- Responsable -->
-          <div class="gap-1.5" data-stop-open="1">
-            ${avatarHtml(assignee, 22)}
-            <select data-inline-assignee="${esc(task.id)}" class="as-inline-select truncate flex-1 min-w-0">
-              <option value="">—</option>
-              ${state.users.map(u => `<option value="${esc(u.id)}" ${task.assigneeId === u.id ? 'selected' : ''}>${esc(u.name.split(' ')[0])}</option>`).join('')}
-            </select>
-          </div>
-          <!-- Durée -->
-          <div data-stop-open="1">
-            <input type="text" value="${esc(task.duration || '')}" placeholder="—" data-inline-duration="${esc(task.id)}"
-                   class="bg-transparent border border-transparent hover:border-[var(--stage-border)] focus:border-[var(--asana-blue)] rounded px-1.5 py-0.5 text-[12px] text-[var(--stage-ink)] placeholder-[var(--stage-placeholder)] w-full outline-none" />
-          </div>
-          <!-- Champs personnalisés (10 Types Advanced) -->
-          ${customFields.map(cf => renderCustomFieldCell(state, ui, task, cf, customFields, 'project')).join('')}
-        ` : `
-          <!-- Projets ("Où") cliquables -->
-          <div class="gap-1 overflow-hidden" data-stop-open="1">
-            ${projBadges.map(p => `<button type="button" data-open-project="${esc(p.id)}" class="inline-flex items-center gap-1.5 text-[11.5px] px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] hover:border-[var(--asana-blue)] text-[var(--stage-ink)] truncate cursor-pointer transition"><span class="w-2 h-2 rounded-sm shrink-0" style="background:${getProjColor(p.color).bg};"></span><span class="truncate">${esc(p.name)}</span></button>`).join('')}
-          </div>
-          <!-- Champs personnalisés sur Mes tâches (10 Types Advanced) -->
-          ${customFields.map(cf => renderCustomFieldCell(state, ui, task, cf, customFields, 'my_tasks')).join('')}
-        `}
+        <!-- Dynamic Visible & Ordered Columns (Standard + Custom Fields) -->
+        ${visCols.map(col => col.kind === 'cf'
+          ? renderCustomFieldCell(state, ui, task, col.cf, customFields, scope)
+          : renderStandardColCell(state, ui, task, col.key, projBadges)
+        ).join('')}
 
         <div><button class="as-btn-ghost !h-6 !px-1 text-xs" data-open-task="${esc(task.id)}" title="Détails">${uiIcon('chevronRight', 13)}</button></div>
       </div>`;
@@ -4954,16 +5396,17 @@ function renderTaskRowsForSection(state, ui, tasks, context) {
 }
 
 /* Official Asana Spreadsheet Numeric & Timer Rollup Row (SOMME / MOY / MIN / MAX / TOTAL) */
-function renderSectionRollupRow(tasks, projectOrCfs, isProject = true) {
-  const customFields = Array.isArray(projectOrCfs) ? projectOrCfs : (projectOrCfs?.customFields || []);
-  const hasRollup = customFields.some(cf => (cf.type === 'number' && cf.agg !== 'none') || cf.type === 'timer');
+function renderSectionRollupRow(tasks, state, scope, project = null) {
+  const visCols = getVisibleScopeColumns(state, scope, project);
+  const hasRollup = visCols.some(col => col.kind === 'cf' && ((col.cf.type === 'number' && col.cf.agg !== 'none') || col.cf.type === 'timer'));
   if (!hasRollup || !tasks.length) return '';
   return `
     <div class="as-rollup-row">
       <div></div>
       <div class="px-2.5 text-right font-semibold text-[11px] uppercase tracking-wider text-[var(--stage-muted)]">Totaux section</div>
-      <div></div><div></div><div></div>${isProject ? '<div></div>' : ''}
-      ${customFields.map(cf => {
+      ${visCols.map(col => {
+        if (col.kind !== 'cf') return '<div></div>';
+        const cf = col.cf;
         if (cf.type === 'number') {
           const ru = typeof computeNumberSectionRollup === 'function' ? computeNumberSectionRollup(tasks, cf) : null;
           if (!ru) return '<div></div>';
@@ -5208,12 +5651,14 @@ function renderKnowledgeView(notes, context) {
    ========================================================================== */
 function renderMyTasksView(state, ui) {
   const me = getUser(state, state.currentUserId) || state.users[0];
+  const myCfs = state.myCustomFields || [];
+  const visCols = getVisibleScopeColumns(state, 'my_tasks', null);
   const myDirect = state.tasks.filter(t => t.myTaskSectionId);
   const myProjectAssigned = state.tasks.filter(t => !t.myTaskSectionId && t.assigneeId === state.currentUserId);
-  const filteredDirect = applyTaskFiltersAndSort(myDirect, ui);
-  const filteredProjAssigned = applyTaskFiltersAndSort(myProjectAssigned, ui);
+  const filteredDirect = applyTaskFiltersAndSort(myDirect, ui, state, myCfs);
+  const filteredProjAssigned = applyTaskFiltersAndSort(myProjectAssigned, ui, state, myCfs);
   const subView = ui.myTasksTab || 'list';
-  const myCfs = state.myCustomFields || [];
+  const useDynGroup = ui.groupBy && ui.groupBy !== 'sections';
 
   function tasksForMySec(secId) {
     return filteredDirect.filter(t => t.myTaskSectionId === secId);
@@ -5229,7 +5674,7 @@ function renderMyTasksView(state, ui) {
           </div>
           <div class="flex items-center gap-2">
             <button class="as-btn-outline text-xs" data-action="export-csv" data-csv-scope="my_tasks">${uiIcon('download', 13)}<span>Exporter CSV</span></button>
-            <button class="as-btn-outline text-xs" data-action="open-settings">${uiIcon('settings', 13)}<span>Personnaliser</span></button>
+            <button class="as-btn-outline text-xs" data-open-field-popover="my_tasks" data-field-initial-mode="columns" title="Choisir les colonnes visibles et personnaliser">${uiIcon('sliders', 13)}<span>Personnaliser</span></button>
           </div>
         </div>
         <div class="flex items-center gap-6 overflow-x-auto">
@@ -5244,35 +5689,30 @@ function renderMyTasksView(state, ui) {
         </div>
       </div>
 
-      ${!['knowledge', 'planning'].includes(subView) ? renderToolbar(ui, { type: 'my_tasks' }) : ''}
+      ${!['knowledge', 'planning'].includes(subView) ? renderToolbar(state, ui, { type: 'my_tasks' }) : ''}
 
       ${subView === 'list' ? `
         <div class="as-scroll !overflow-x-auto">
-          <div class="as-list-table" data-list-table="my_tasks" style="--as-grid-cols:${buildListGridTemplate(state, 'my_tasks', myCfs)};">
+          <div class="as-list-table" data-list-table="my_tasks" style="--as-grid-cols:${buildListGridTemplate(state, 'my_tasks', null)};">
             <div class="as-grid-header">
               <div>#</div>
               <div><span>Nom</span><span class="as-col-resizer" data-col-resize="name" data-col-scope="my_tasks" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
-              <div><span>Échéance</span><span class="as-col-resizer" data-col-resize="due" data-col-scope="my_tasks" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
-              <div><span>Priorité</span><span class="as-col-resizer" data-col-resize="priority" data-col-scope="my_tasks" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
-              <div><span>Projets</span><span class="as-col-resizer" data-col-resize="projects" data-col-scope="my_tasks" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
-              ${myCfs.map(cf => {
-                const ft = (typeof ASANA_FIELD_TYPES !== 'undefined' && ASANA_FIELD_TYPES.find(f => f.id === cf.type)) || null;
-                return `<div class="group justify-between gap-1 pr-2.5">
-                  <button type="button" data-edit-cf="${esc(cf.id)}" data-edit-cf-scope="my_tasks" class="flex items-center gap-1 min-w-0 truncate cursor-pointer hover:text-[var(--stage-ink)] transition" title="Modifier le champ « ${esc(cf.name)} »">
-                    ${ft ? `<span class="opacity-70 shrink-0">${fieldTypeIconSvg(ft.icon, 12)}</span>` : ''}
-                    <span class="truncate">${esc(cf.name)}</span>
-                  </button>
-                  <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition shrink-0">
-                    <button type="button" data-edit-cf="${esc(cf.id)}" data-edit-cf-scope="my_tasks" class="text-[var(--stage-muted)] hover:text-[var(--asana-blue)] cursor-pointer p-0.5" title="Modifier les options & couleurs">${uiIcon('edit', 11)}</button>
-                    <button type="button" data-del-my-cf="${esc(cf.id)}" class="text-[var(--stage-muted)] hover:text-[#dc2626] cursor-pointer p-0.5" title="Supprimer cette colonne">${uiIcon('close', 11)}</button>
-                  </div>
-                  <span class="as-col-resizer" data-col-resize="cf:${esc(cf.id)}" data-col-scope="my_tasks" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span>
-                </div>`;
-              }).join('')}
-              <div class="justify-start pl-2"><button type="button" class="as-btn-ghost !h-6 !px-1.5" data-open-field-popover="my_tasks" title="Ajouter un champ personnalisé (10 types & Bibliothèque)">${uiIcon('plus', 14)}</button></div>
+              ${visCols.map(col => renderColumnHeaderCell(state, ui, col, 'my_tasks', '')).join('')}
+              <div class="justify-start pl-2"><button type="button" class="as-btn-ghost !h-6 !px-1.5" data-open-field-popover="my_tasks" data-field-initial-mode="columns" title="Choisir les colonnes ou créer un champ">${uiIcon('plus', 14)}</button></div>
             </div>
 
-            ${state.myTaskSections.map(sec => {
+            ${useDynGroup ? `
+              ${buildDynamicGroups(state, filteredDirect, ui.groupBy, 'my_tasks', null).map(grp => `
+                <div>
+                  <div class="flex items-center gap-2 px-3 pt-4 pb-1.5 border-b border-[var(--stage-grid)]">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${esc(grp.color)};"></span>
+                    <span class="font-bold text-[14px] text-[var(--stage-ink)]">${esc(grp.title)}</span>
+                    <span class="text-[11.5px] font-medium text-[var(--stage-muted)] tabular-nums">${grp.tasks.length}</span>
+                  </div>
+                  ${renderTaskRowsForSection(state, ui, grp.tasks, { type: 'my_tasks' })}
+                  ${renderSectionRollupRow(grp.tasks, state, 'my_tasks', null)}
+                </div>`).join('')}
+            ` : state.myTaskSections.map(sec => {
               const rows = tasksForMySec(sec.id);
               const isMenuOpen = ui.secPopover?.sectionId === sec.id && ui.secPopover?.context === 'my_tasks';
               return `
@@ -5294,7 +5734,7 @@ function renderMyTasksView(state, ui) {
                   ${!sec.collapsed ? `
                     <div>
                       ${ui.topQuickAddSectionId === sec.id ? `
-                        <form class="flex items-center gap-2.5 pl-11 pr-4 h-[38px] border-b border-[var(--asana-blue)] bg-[#eef4fc]/70" data-quick-add-section="${esc(sec.id)}" data-quick-add-context="my_tasks" data-quick-add-position="top">
+                        <form class="flex items-center gap-2.5 pl-11 pr-4 h-[38px] border-b border-[var(--asana-blue)] bg-[var(--stage-selected)]" data-quick-add-section="${esc(sec.id)}" data-quick-add-context="my_tasks" data-quick-add-position="top">
                           <span class="w-[17px] h-[17px] rounded-full border border-dashed border-[var(--asana-blue)] shrink-0"></span>
                           <input type="text" name="title" data-top-quick-add-input="${esc(sec.id)}" autocomplete="off" placeholder="Nom de la nouvelle tâche… (ex. #demain !urgent 2h)" class="bg-transparent text-[13px] font-medium text-[var(--stage-ink)] placeholder-[var(--stage-muted)] outline-none flex-1 min-w-0" />
                           <button type="submit" class="as-btn-blue !h-6 !px-2.5 !text-[11.5px] shrink-0">Ajouter</button>
@@ -5305,7 +5745,7 @@ function renderMyTasksView(state, ui) {
                       <form class="flex items-center gap-2 pl-12 pr-4 h-[35px] border-b border-[var(--stage-grid)]" data-quick-add-section="${esc(sec.id)}" data-quick-add-context="my_tasks">
                         <input type="text" name="title" data-bottom-quick-add="${esc(sec.id)}" placeholder="Ajouter une tâche… (astuce : #demain !urgent 2h)" class="bg-transparent text-[13px] text-[var(--stage-ink)] placeholder-[var(--stage-placeholder)] outline-none flex-1" />
                       </form>
-                      ${renderSectionRollupRow(rows, myCfs, false)}
+                      ${renderSectionRollupRow(rows, state, 'my_tasks', null)}
                     </div>
                   ` : ''}
                 </div>`;
@@ -5337,7 +5777,14 @@ function renderMyTasksView(state, ui) {
     </div>`;
 }
 
-function renderToolbar(ui, context) {
+function renderToolbar(state, ui, context) {
+  const scope = context.type === 'project' ? 'project' : 'my_tasks';
+  const proj = scope === 'project' ? state.projects.find(p => p.id === context.projectId) : null;
+  const allCols = getAllScopeColumns(state, scope, proj);
+  const hiddenCount = allCols.filter(c => c.hidden).length;
+  const groupCol = ui.groupBy && ui.groupBy !== 'sections' ? allCols.find(c => c.key === ui.groupBy) : null;
+  const projAttr = proj ? `data-field-project="${esc(proj.id)}"` : '';
+
   return `
     <div class="px-5 py-2 flex items-center justify-between gap-2 bg-[var(--stage-bg)] border-b border-[var(--stage-grid)] overflow-x-auto">
       <div class="flex items-center gap-2 shrink-0">
@@ -5347,6 +5794,18 @@ function renderToolbar(ui, context) {
         <div class="relative hidden sm:block">
           <input type="text" value="${esc(ui.localSearch || '')}" placeholder="Filtrer par mot-clé..." data-local-search="1" class="as-input !py-1 !px-2.5 text-xs w-36 lg:w-44" />
         </div>
+        ${ui.colFilter ? `
+          <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg bg-[var(--stage-selected)] border border-[var(--asana-blue)]/40 text-[12px] font-medium text-[var(--asana-blue)]">
+            ${uiIcon('filter', 12)}
+            <span>${esc(ui.colFilter.label || 'Filtre')}</span>
+            <button type="button" data-clear-col-filter="1" class="hover:opacity-70 cursor-pointer" title="Retirer ce filtre">${uiIcon('close', 11)}</button>
+          </span>` : ''}
+        ${groupCol ? `
+          <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg bg-[var(--stage-selected)] border border-[var(--asana-blue)]/40 text-[12px] font-medium text-[var(--asana-blue)]">
+            ${uiIcon('group', 12)}
+            <span>Groupes : ${esc(groupCol.label)}</span>
+            <button type="button" data-clear-group-by="1" class="hover:opacity-70 cursor-pointer" title="Revenir aux sections">${uiIcon('close', 11)}</button>
+          </span>` : ''}
       </div>
       <div class="flex items-center gap-1 shrink-0">
         ${[
@@ -5363,7 +5822,16 @@ function renderToolbar(ui, context) {
           <option value="dueDate" ${ui.sort === 'dueDate' ? 'selected' : ''}>Tri : Échéance</option>
           <option value="priority" ${ui.sort === 'priority' ? 'selected' : ''}>Tri : Priorité</option>
           <option value="title" ${ui.sort === 'title' ? 'selected' : ''}>Tri : Nom</option>
+          <option value="assignee" ${ui.sort === 'assignee' ? 'selected' : ''}>Tri : Responsable</option>
+          ${ui.sort && ui.sort.startsWith('cf:') ? `<option value="${esc(ui.sort)}" selected>Tri : ${esc(allCols.find(c => c.key === ui.sort)?.label || 'Champ')}</option>` : ''}
         </select>
+        <button type="button" class="as-btn-ghost !h-7 !px-2.5 text-xs ml-0.5 ${hiddenCount > 0 ? 'active-filter' : ''}"
+                data-open-field-popover="${esc(scope)}" ${projAttr} data-field-initial-mode="columns"
+                title="Afficher, masquer ou réorganiser les colonnes">
+          ${uiIcon('sliders', 13)}
+          <span>Options</span>
+          ${hiddenCount > 0 ? `<span class="ml-0.5 px-1.5 py-0 rounded-full text-[10px] font-bold bg-[var(--asana-blue)] text-white tabular-nums">${allCols.length - hiddenCount}/${allCols.length}</span>` : ''}
+        </button>
       </div>
     </div>`;
 }
@@ -5433,9 +5901,13 @@ function renderProjectsDirectory(state, ui) {
    7. PROJECT VIEW (7 Full Views + Project Dropdown ▾ + Emoji Picker + SUM Rollup)
    ========================================================================== */
 function renderProjectView(state, ui, project) {
-  const projTasksAll = getProjectTasks(state, project.id), filtered = applyTaskFiltersAndSort(projTasksAll, ui);
-  const tab = ui.projectTab || project.defaultView || 'list', st = getStatus(project.status), customFields = project.customFields || [];
-  const colTemplate = buildListGridTemplate(state, 'project', customFields);
+  const customFields = project.customFields || [];
+  const visCols = getVisibleScopeColumns(state, 'project', project);
+  const projTasksAll = getProjectTasks(state, project.id);
+  const filtered = applyTaskFiltersAndSort(projTasksAll, ui, state, customFields);
+  const tab = ui.projectTab || project.defaultView || 'list', st = getStatus(project.status);
+  const colTemplate = buildListGridTemplate(state, 'project', project);
+  const useDynGroup = ui.groupBy && ui.groupBy !== 'sections';
   function tasksForSection(secId) { return filtered.filter(t => (t.projectLinks || []).some(l => l.projectId === project.id && l.sectionId === secId)); }
 
   const isProjMenuOpen = ui.projPopover?.projectId === project.id && ui.projPopover?.source === 'header';
@@ -5497,7 +5969,7 @@ function renderProjectView(state, ui, project) {
         </div>
       </div>
 
-      ${['list', 'board', 'matrix', 'calendar', 'gantt'].includes(tab) ? renderToolbar(ui, { type: 'project', projectId: project.id }) : ''}
+      ${['list', 'board', 'matrix', 'calendar', 'gantt'].includes(tab) ? renderToolbar(state, ui, { type: 'project', projectId: project.id }) : ''}
 
       ${tab === 'overview' ? renderProjectOverview(state, project, projTasksAll)
         : tab === 'list' ? `
@@ -5506,28 +5978,22 @@ function renderProjectView(state, ui, project) {
             <div class="as-grid-header">
               <div>#</div>
               <div><span>Nom</span><span class="as-col-resizer" data-col-resize="name" data-col-scope="project" data-col-project="${esc(project.id)}" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
-              <div><span>Échéance</span><span class="as-col-resizer" data-col-resize="due" data-col-scope="project" data-col-project="${esc(project.id)}" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
-              <div><span>Priorité</span><span class="as-col-resizer" data-col-resize="priority" data-col-scope="project" data-col-project="${esc(project.id)}" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
-              <div><span>Responsable</span><span class="as-col-resizer" data-col-resize="assignee" data-col-scope="project" data-col-project="${esc(project.id)}" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
-              <div><span>Durée</span><span class="as-col-resizer" data-col-resize="duration" data-col-scope="project" data-col-project="${esc(project.id)}" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
-              ${customFields.map(cf => {
-                const ft = (typeof ASANA_FIELD_TYPES !== 'undefined' && ASANA_FIELD_TYPES.find(f => f.id === cf.type)) || null;
-                return `<div class="group justify-between gap-1 pr-2.5">
-                  <button type="button" data-edit-cf="${esc(cf.id)}" data-edit-cf-scope="project" class="flex items-center gap-1 min-w-0 truncate cursor-pointer hover:text-[var(--stage-ink)] transition" title="Modifier le champ « ${esc(cf.name)} »">
-                    ${ft ? `<span class="opacity-70 shrink-0">${fieldTypeIconSvg(ft.icon, 12)}</span>` : ''}
-                    <span class="truncate">${esc(cf.name)}</span>
-                  </button>
-                  <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition shrink-0">
-                    <button type="button" data-edit-cf="${esc(cf.id)}" data-edit-cf-scope="project" class="text-[var(--stage-muted)] hover:text-[var(--asana-blue)] cursor-pointer p-0.5" title="Modifier les options & couleurs">${uiIcon('edit', 11)}</button>
-                    <button type="button" data-del-cf="${esc(cf.id)}" data-del-cf-project="${esc(project.id)}" class="text-[var(--stage-muted)] hover:text-[#dc2626] cursor-pointer p-0.5" title="Supprimer cette colonne">${uiIcon('close', 11)}</button>
-                  </div>
-                  <span class="as-col-resizer" data-col-resize="cf:${esc(cf.id)}" data-col-scope="project" data-col-project="${esc(project.id)}" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span>
-                </div>`;
-              }).join('')}
-              <div class="justify-start pl-2"><button type="button" class="as-btn-ghost !h-6 !px-1.5" data-open-field-popover="project" data-field-project="${esc(project.id)}" title="Ajouter un champ personnalisé (10 types & Bibliothèque)">${uiIcon('plus', 14)}</button></div>
+              ${visCols.map(col => renderColumnHeaderCell(state, ui, col, 'project', project.id)).join('')}
+              <div class="justify-start pl-2"><button type="button" class="as-btn-ghost !h-6 !px-1.5" data-open-field-popover="project" data-field-project="${esc(project.id)}" data-field-initial-mode="columns" title="Choisir les colonnes ou créer un champ">${uiIcon('plus', 14)}</button></div>
             </div>
 
-            ${project.sections.map(sec => {
+            ${useDynGroup ? `
+              ${buildDynamicGroups(state, filtered, ui.groupBy, 'project', project).map(grp => `
+                <div>
+                  <div class="flex items-center gap-2 px-3 pt-4 pb-1.5 border-b border-[var(--stage-grid)]">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${esc(grp.color)};"></span>
+                    <span class="font-bold text-[14px] text-[var(--stage-ink)]">${esc(grp.title)}</span>
+                    <span class="text-[11.5px] font-medium text-[var(--stage-muted)] tabular-nums">${grp.tasks.length}</span>
+                  </div>
+                  ${renderTaskRowsForSection(state, ui, grp.tasks, { type: 'project', project })}
+                  ${renderSectionRollupRow(grp.tasks, state, 'project', project)}
+                </div>`).join('')}
+            ` : project.sections.map(sec => {
               const rows = tasksForSection(sec.id);
               const isMenuOpen = ui.secPopover?.sectionId === sec.id && ui.secPopover?.context === 'project' && ui.secPopover?.projectId === project.id;
               return `
@@ -5549,7 +6015,7 @@ function renderProjectView(state, ui, project) {
                   ${!sec.collapsed ? `
                     <div>
                       ${ui.topQuickAddSectionId === sec.id ? `
-                        <form class="flex items-center gap-2.5 pl-11 pr-4 h-[38px] border-b border-[var(--asana-blue)] bg-[#eef4fc]/70" data-quick-add-section="${esc(sec.id)}" data-quick-add-context="project" data-quick-add-project="${esc(project.id)}" data-quick-add-position="top">
+                        <form class="flex items-center gap-2.5 pl-11 pr-4 h-[38px] border-b border-[var(--asana-blue)] bg-[var(--stage-selected)]" data-quick-add-section="${esc(sec.id)}" data-quick-add-context="project" data-quick-add-project="${esc(project.id)}" data-quick-add-position="top">
                           <span class="w-[17px] h-[17px] rounded-full border border-dashed border-[var(--asana-blue)] shrink-0"></span>
                           <input type="text" name="title" data-top-quick-add-input="${esc(sec.id)}" autocomplete="off" placeholder="Nom de la nouvelle tâche… (ex. #demain !urgent 2h)" class="bg-transparent text-[13px] font-medium text-[var(--stage-ink)] placeholder-[var(--stage-muted)] outline-none flex-1 min-w-0" />
                           <button type="submit" class="as-btn-blue !h-6 !px-2.5 !text-[11.5px] shrink-0">Ajouter</button>
@@ -5560,7 +6026,7 @@ function renderProjectView(state, ui, project) {
                       <form class="flex items-center gap-2 pl-12 pr-4 h-[35px] border-b border-[var(--stage-grid)]" data-quick-add-section="${esc(sec.id)}" data-quick-add-context="project" data-quick-add-project="${esc(project.id)}">
                         <input type="text" name="title" data-bottom-quick-add="${esc(sec.id)}" placeholder="Ajouter une tâche… (astuce : #demain !urgent 2h)" class="bg-transparent text-[13px] text-[var(--stage-ink)] placeholder-[var(--stage-placeholder)] outline-none flex-1" />
                       </form>
-                      ${renderSectionRollupRow(rows, project, true)}
+                      ${renderSectionRollupRow(rows, state, 'project', project)}
                     </div>
                   ` : ''}
                 </div>`;
@@ -6552,7 +7018,10 @@ function renderCustomFieldCell(state, ui, task, cf, allFields, scope = 'project'
 }
 
 /* ==========================================================================
-   EXACT ASANA "+ NOUVEAU CHAMP" POPOVER (10 Types + Bibliothèque)
+   EXACT ASANA "+ CHOISIR LES COLONNES & NOUVEAU CHAMP" POPOVER
+   Tab 1: Colonnes (Toggle ON/OFF Échéance, Priorité, Responsable, Durée, Projets & Champs perso)
+   Tab 2: + Nouveau champ (10 types Asana)
+   Tab 3: Bibliothèque
    ========================================================================== */
 function renderAddFieldPopover(state, ui) {
   if (!ui.fieldPopover) return '';
@@ -6561,14 +7030,85 @@ function renderAddFieldPopover(state, ui) {
     ? `bottom:${Math.max(10, window.innerHeight - fp.top + 6)}px;left:${fp.left}px;`
     : `top:${fp.top}px;left:${fp.left}px;`;
 
-  if (fp.mode === 'library') {
+  const proj = fp.scope === 'project' ? state.projects.find(p => p.id === fp.projectId) : null;
+  const allCols = getAllScopeColumns(state, fp.scope, proj);
+  const visCount = allCols.filter(c => !c.hidden).length;
+  const mode = fp.mode || 'columns';
+  const projAttr = fp.projectId ? `data-col-project="${esc(fp.projectId)}"` : '';
+
+  const tabsBar = `
+    <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[var(--stage-subtle)] border border-[var(--stage-grid)] mb-2">
+      <button type="button" data-field-pop-mode="columns"
+              class="h-7 rounded-md text-[11.5px] font-semibold cursor-pointer transition ${mode === 'columns' ? 'bg-[var(--stage-card)] text-[var(--stage-ink)] shadow-sm' : 'text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">
+        Colonnes <span class="opacity-70 tabular-nums">(${visCount}/${allCols.length})</span>
+      </button>
+      <button type="button" data-field-pop-mode="types"
+              class="h-7 rounded-md text-[11.5px] font-semibold cursor-pointer transition ${mode === 'types' ? 'bg-[var(--stage-card)] text-[var(--stage-ink)] shadow-sm' : 'text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">
+        + Nouveau
+      </button>
+      <button type="button" data-field-pop-mode="library"
+              class="h-7 rounded-md text-[11.5px] font-semibold cursor-pointer transition ${mode === 'library' ? 'bg-[var(--stage-card)] text-[var(--stage-ink)] shadow-sm' : 'text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">
+        Modèles
+      </button>
+    </div>`;
+
+  if (mode === 'columns') {
     return `
-      <div id="as-field-popover" role="dialog" class="as-field-popover" style="${style}width:326px;">
-        <div class="flex items-center justify-between px-2 pb-2 border-b border-[var(--stage-grid)]">
-          <button type="button" class="text-[12px] font-medium text-[var(--asana-blue)] hover:underline cursor-pointer" data-field-pop-mode="types">← Types de champs</button>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Bibliothèque</span>
+      <div id="as-field-popover" role="dialog" class="as-field-popover" style="${style}width:328px;">
+        ${tabsBar}
+        <div class="flex items-center justify-between px-1.5 pb-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Choisir les colonnes affichées</span>
+          <div class="flex items-center gap-2 text-[11px]">
+            <button type="button" data-col-preset="all" data-col-scope="${esc(fp.scope)}" ${projAttr} class="text-[var(--asana-blue)] hover:underline font-medium cursor-pointer">Tout</button>
+            <span class="text-[var(--stage-border)]">•</span>
+            <button type="button" data-col-preset="minimal" data-col-scope="${esc(fp.scope)}" ${projAttr} class="text-[var(--stage-muted)] hover:text-[var(--stage-ink)] hover:underline font-medium cursor-pointer" title="Masquer toutes les colonnes sauf Nom">Minimal</button>
+          </div>
         </div>
-        <div class="max-h-[340px] overflow-y-auto py-1.5 space-y-0.5">
+        <div class="max-h-[305px] overflow-y-auto space-y-0.5 pr-0.5">
+          ${allCols.map((col, idx) => {
+            const isVisible = !col.hidden;
+            const iconHtml = col.kind === 'cf' ? fieldTypeIconSvg(col.icon, 14) : uiIcon(col.icon, 14);
+            return `
+              <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-[var(--stage-hover)] transition">
+                <button type="button" data-toggle-col-vis="${esc(col.key)}" data-col-scope="${esc(fp.scope)}" ${projAttr}
+                        class="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer bg-transparent border-none p-0">
+                  <span class="${isVisible ? 'text-[var(--asana-blue)]' : 'text-[var(--stage-muted)] opacity-60'} shrink-0">${iconHtml}</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[12.5px] font-medium truncate ${isVisible ? 'text-[var(--stage-ink)]' : 'text-[var(--stage-muted)] line-through'}">${esc(col.label)}</div>
+                    <div class="text-[10.5px] text-[var(--stage-muted)] truncate">${esc(col.desc || '')}</div>
+                  </div>
+                </button>
+                <div class="flex items-center gap-0.5 shrink-0">
+                  <button type="button" data-col-move="left" data-col-move-key="${esc(col.key)}" data-col-scope="${esc(fp.scope)}" ${projAttr}
+                          class="w-5 h-5 rounded hover:bg-[var(--stage-bg)] text-[var(--stage-muted)] hover:text-[var(--stage-ink)] inline-flex items-center justify-center cursor-pointer disabled:opacity-25"
+                          ${idx === 0 ? 'disabled' : ''} title="Monter / déplacer vers la gauche">${uiIcon('arrowUp', 11)}</button>
+                  <button type="button" data-col-move="right" data-col-move-key="${esc(col.key)}" data-col-scope="${esc(fp.scope)}" ${projAttr}
+                          class="w-5 h-5 rounded hover:bg-[var(--stage-bg)] text-[var(--stage-muted)] hover:text-[var(--stage-ink)] inline-flex items-center justify-center cursor-pointer disabled:opacity-25"
+                          ${idx === allCols.length - 1 ? 'disabled' : ''} title="Descendre / déplacer vers la droite">${uiIcon('arrowDown', 11)}</button>
+                  ${col.kind === 'cf' ? `<button type="button" data-edit-cf="${esc(col.cf.id)}" data-edit-cf-scope="${esc(fp.scope)}" class="w-5 h-5 rounded hover:bg-[var(--stage-bg)] text-[var(--stage-muted)] hover:text-[var(--asana-blue)] inline-flex items-center justify-center cursor-pointer" title="Modifier ce champ">${uiIcon('edit', 11)}</button>` : ''}
+                  <button type="button" data-toggle-col-vis="${esc(col.key)}" data-col-scope="${esc(fp.scope)}" ${projAttr}
+                          class="ml-1 cursor-pointer bg-transparent border-none p-0 inline-flex items-center"
+                          role="switch" aria-checked="${isVisible ? 'true' : 'false'}" title="${isVisible ? 'Masquer cette colonne' : 'Afficher cette colonne'}">
+                    <span class="as-mini-switch ${isVisible ? 'on' : ''}"></span>
+                  </button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+        <div class="mt-2 pt-2 border-t border-[var(--stage-grid)]">
+          <button type="button" class="as-btn-blue w-full !h-8 text-[12px]" data-field-pop-mode="types">
+            ${uiIcon('plus', 13)}<span>Créer un nouveau champ (10 types)</span>
+          </button>
+        </div>
+      </div>`;
+  }
+
+  if (mode === 'library') {
+    return `
+      <div id="as-field-popover" role="dialog" class="as-field-popover" style="${style}width:328px;">
+        ${tabsBar}
+        <div class="px-1.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Bibliothèque Asana (${ASANA_FIELD_LIBRARY.length})</div>
+        <div class="max-h-[340px] overflow-y-auto py-1 space-y-0.5">
           ${ASANA_FIELD_LIBRARY.map((item, idx) => {
             const ft = ASANA_FIELD_TYPES.find(t => t.id === item.type) || ASANA_FIELD_TYPES[5];
             return `
@@ -6585,14 +7125,15 @@ function renderAddFieldPopover(state, ui) {
   }
 
   return `
-    <div id="as-field-popover" role="dialog" class="as-field-popover" style="${style}width:300px;">
-      <div class="px-1.5 pb-2">
+    <div id="as-field-popover" role="dialog" class="as-field-popover" style="${style}width:328px;">
+      ${tabsBar}
+      <div class="px-1 pb-2">
         <input id="as-new-field-name" type="text" value="${esc(fp.draftName || '')}" data-field-draft-name="1"
                placeholder="Nom du champ (ex. Statut, Budget €)"
                class="w-full h-9 px-3 rounded-lg border-2 border-[var(--asana-blue)] bg-[var(--stage-bg)] text-[13px] font-medium text-[var(--stage-ink)] placeholder-[var(--stage-placeholder)] outline-none" />
       </div>
-      <div class="px-2.5 pt-1 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">10 types de champs Asana</div>
-      <div class="space-y-0.5 max-h-[355px] overflow-y-auto">
+      <div class="px-2 pt-0.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">10 types de champs Asana</div>
+      <div class="space-y-0.5 max-h-[330px] overflow-y-auto">
         ${ASANA_FIELD_TYPES.map(ft => `
           <button type="button" class="as-field-type-row !py-1.5" data-create-field-type="${esc(ft.id)}" title="${esc(ft.desc)}">
             <span class="text-[var(--stage-muted)] shrink-0">${fieldTypeIconSvg(ft.icon, 16)}</span>
@@ -6604,12 +7145,166 @@ function renderAddFieldPopover(state, ui) {
           </button>
         `).join('')}
       </div>
-      <div class="mt-1.5 pt-1.5 border-t border-[var(--stage-grid)]">
-        <button type="button" class="as-field-type-row !text-[var(--stage-ink)] font-medium" data-field-pop-mode="library">
-          <span class="text-[var(--stage-muted)]">${fieldTypeIconSvg('book', 16)}</span>
-          <span>Depuis la bibliothèque (${ASANA_FIELD_LIBRARY.length})</span>
+    </div>`;
+}
+
+/* ==========================================================================
+   EXACT REAL ASANA COLUMN HEADER DROPDOWN MENU (Trier / Filtrer / Regrouper /
+   Ajouter / Déplacer / Masquer / Automatiser / Rechercher et remplacer)
+   ========================================================================== */
+function renderColumnMenuPopover(state, ui) {
+  const cm = ui.colMenu;
+  if (!cm) return '';
+  const proj = cm.scope === 'project' ? state.projects.find(p => p.id === cm.projectId) : null;
+  const allCols = getAllScopeColumns(state, cm.scope, proj);
+  const visCols = allCols.filter(c => !c.hidden);
+  const col = allCols.find(c => c.key === cm.key);
+  if (!col) return '';
+
+  const visIdx = visCols.findIndex(c => c.key === col.key);
+  const canLeft = visIdx > 0;
+  const canRight = visIdx >= 0 && visIdx < visCols.length - 1;
+  const sortKey = col.key === 'due' ? 'dueDate' : col.key;
+  const isSorted = ui.sort === sortKey;
+  const isFiltered = ui.colFilter && ui.colFilter.key === col.key;
+  const isGrouped = ui.groupBy === col.key;
+  const sub = cm.sub || null;
+  const projAttr = cm.projectId ? `data-col-project="${esc(cm.projectId)}"` : '';
+  const style = cm.openUp
+    ? `bottom:${Math.max(10, window.innerHeight - cm.top + 6)}px;left:${cm.left}px;`
+    : `top:${cm.top}px;left:${cm.left}px;`;
+
+  // Dynamic filter options tailored to this exact column
+  function renderFilterSubHtml() {
+    if (col.key === 'due') {
+      return [
+        { op: 'overdue', label: 'En retard' },
+        { op: 'today', label: 'Aujourd\'hui' },
+        { op: 'week', label: 'Cette semaine' },
+        { op: 'filled', label: 'Avec échéance' },
+        { op: 'empty', label: 'Sans échéance' }
+      ].map(f => `<button type="button" data-col-filter-apply="due" data-col-filter-op="${f.op}" data-col-filter-label="Échéance : ${esc(f.label)}" class="px-2 py-1 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isFiltered && ui.colFilter.op === f.op ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)] text-[var(--asana-blue)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] text-[var(--stage-ink)] hover:border-[var(--asana-blue)]'}">${esc(f.label)}</button>`).join('');
+    }
+    if (col.key === 'priority') {
+      return PRIORITIES.map(p => `<button type="button" data-col-filter-apply="priority" data-col-filter-op="eq" data-col-filter-val="${esc(p.id)}" data-col-filter-label="Priorité : ${esc(p.short)}" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isFiltered && ui.colFilter.value === p.id ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)]'}"><span class="w-2 h-2 rounded-full" style="background:${p.dot};"></span><span>${esc(p.short)}</span></button>`).join('');
+    }
+    if (col.key === 'assignee') {
+      return `
+        ${state.users.map(u => `<button type="button" data-col-filter-apply="assignee" data-col-filter-op="eq" data-col-filter-val="${esc(u.id)}" data-col-filter-label="Responsable : ${esc(u.name.split(' ')[0])}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isFiltered && ui.colFilter.value === u.id ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)]'}">${avatarHtml(u, 16)}<span>${esc(u.name.split(' ')[0])}</span></button>`).join('')}
+        <button type="button" data-col-filter-apply="assignee" data-col-filter-op="empty" data-col-filter-label="Responsable : Non assignée" class="px-2 py-1 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isFiltered && ui.colFilter.op === 'empty' ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)] text-[var(--asana-blue)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)]'}">Non assignée</button>`;
+    }
+    if (col.key === 'projects') {
+      return `
+        ${state.projects.filter(p => !p.archived).slice(0, 8).map(p => `<button type="button" data-col-filter-apply="projects" data-col-filter-op="eq" data-col-filter-val="${esc(p.id)}" data-col-filter-label="Projet : ${esc(p.name)}" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isFiltered && ui.colFilter.value === p.id ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)]'}"><span class="w-2 h-2 rounded-sm" style="background:${getProjColor(p.color).bg};"></span><span class="truncate max-w-[110px]">${esc(p.name)}</span></button>`).join('')}
+        <button type="button" data-col-filter-apply="projects" data-col-filter-op="empty" data-col-filter-label="Sans projet" class="px-2 py-1 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isFiltered && ui.colFilter.op === 'empty' ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)] text-[var(--asana-blue)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)]'}">Sans projet</button>`;
+    }
+    if (col.kind === 'cf' && (col.cf.type === 'select' || col.cf.type === 'multi_select')) {
+      const opts = normalizeCfOptions(col.cf);
+      return `
+        ${opts.map(o => {
+          const t = getOptionColorMeta(o.color);
+          return `<button type="button" data-col-filter-apply="${esc(col.key)}" data-col-filter-op="eq" data-col-filter-val="${esc(o.label)}" data-col-filter-label="${esc(col.label)} : ${esc(o.label)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11.5px] font-semibold border cursor-pointer transition" style="background:${t.bg};color:${t.color};border-color:${t.border};"><span class="w-1.5 h-1.5 rounded-full" style="background:${t.dot};"></span><span>${esc(o.label)}</span></button>`;
+        }).join('')}
+        <button type="button" data-col-filter-apply="${esc(col.key)}" data-col-filter-op="empty" data-col-filter-label="${esc(col.label)} : Vide" class="px-2 py-1 rounded-md text-[11.5px] font-medium border border-[var(--stage-grid)] bg-[var(--stage-card)] cursor-pointer hover:border-[var(--asana-blue)]">Vide</button>`;
+    }
+    return `
+      <button type="button" data-col-filter-apply="${esc(col.key)}" data-col-filter-op="filled" data-col-filter-label="${esc(col.label)} : Renseigné" class="px-2.5 py-1 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isFiltered && ui.colFilter.op === 'filled' ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)] text-[var(--asana-blue)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)]'}">Renseigné</button>
+      <button type="button" data-col-filter-apply="${esc(col.key)}" data-col-filter-op="empty" data-col-filter-label="${esc(col.label)} : Vide" class="px-2.5 py-1 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isFiltered && ui.colFilter.op === 'empty' ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)] text-[var(--asana-blue)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)]'}">Vide</button>`;
+  }
+
+  const replaceLabel = col.key === 'assignee' ? 'Rechercher et remplacer le responsable'
+    : col.key === 'due' ? 'Rechercher et remplacer l\'échéance'
+    : col.key === 'priority' ? 'Rechercher et remplacer la priorité'
+    : col.key === 'duration' ? 'Rechercher et remplacer la durée'
+    : `Rechercher et remplacer « ${col.label} »`;
+
+  return `
+    <div id="as-col-menu" role="menu" class="as-col-menu" style="${style}">
+      <!-- 1. TRIER -->
+      <button type="button" class="as-col-menu-item ${isSorted || sub === 'sort' ? 'active' : ''}" data-col-menu-sub="sort">
+        <span class="flex items-center gap-2.5"><span class="text-[var(--stage-muted)]">${uiIcon('arrowUpDown', 15)}</span><span>Trier</span></span>
+        <span class="flex items-center gap-1 text-[11px] text-[var(--stage-muted)]">${isSorted ? (ui.sortDir === 'desc' ? '↓' : '↑') : ''}${uiIcon('chevronRight', 13)}</span>
+      </button>
+      ${sub === 'sort' ? `
+        <div class="as-col-menu-sub flex flex-wrap gap-1.5">
+          <button type="button" data-col-sort="${esc(sortKey)}" data-col-sort-dir="asc" class="flex-1 h-7 px-2 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isSorted && ui.sortDir !== 'desc' ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)] text-[var(--asana-blue)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)]'}">↑ Croissant</button>
+          <button type="button" data-col-sort="${esc(sortKey)}" data-col-sort-dir="desc" class="flex-1 h-7 px-2 rounded-md text-[11.5px] font-medium border cursor-pointer transition ${isSorted && ui.sortDir === 'desc' ? 'border-[var(--asana-blue)] bg-[var(--stage-selected)] text-[var(--asana-blue)]' : 'border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)]'}">↓ Décroissant</button>
+          ${isSorted ? `<button type="button" data-col-sort="manual" data-col-sort-dir="asc" class="w-full h-6 rounded-md text-[11px] font-medium text-[var(--stage-muted)] hover:text-[var(--stage-ink)] cursor-pointer">Réinitialiser le tri (Manuel)</button>` : ''}
+        </div>
+      ` : ''}
+
+      <!-- 2. FILTRER -->
+      <button type="button" class="as-col-menu-item ${isFiltered || sub === 'filter' ? 'active' : ''}" data-col-menu-sub="filter">
+        <span class="flex items-center gap-2.5"><span class="text-[var(--stage-muted)]">${uiIcon('filter', 15)}</span><span>Filtrer</span></span>
+        <span class="text-[var(--stage-muted)]">${uiIcon('chevronRight', 13)}</span>
+      </button>
+      ${sub === 'filter' ? `
+        <div class="as-col-menu-sub space-y-1.5">
+          <div class="flex flex-wrap gap-1">${renderFilterSubHtml()}</div>
+          ${isFiltered ? `<button type="button" data-clear-col-filter="1" class="w-full h-6 rounded-md text-[11px] font-medium text-[#dc2626] hover:underline cursor-pointer">Effacer ce filtre</button>` : ''}
+        </div>
+      ` : ''}
+
+      <!-- 3. REGROUPER -->
+      <button type="button" class="as-col-menu-item ${isGrouped || sub === 'group' ? 'active' : ''}" data-col-menu-sub="group">
+        <span class="flex items-center gap-2.5"><span class="text-[var(--stage-muted)]">${uiIcon('group', 15)}</span><span>Regrouper</span></span>
+        <span class="text-[var(--stage-muted)]">${uiIcon('chevronRight', 13)}</span>
+      </button>
+      ${sub === 'group' ? `
+        <div class="as-col-menu-sub space-y-1">
+          <button type="button" data-col-group-set="${esc(col.key)}" class="w-full px-2 py-1.5 rounded-md text-left text-[12px] font-medium cursor-pointer transition ${isGrouped ? 'bg-[var(--stage-selected)] text-[var(--asana-blue)]' : 'hover:bg-[var(--stage-card)]'}">Regrouper par « ${esc(col.label)} »</button>
+          <button type="button" data-col-group-set="sections" class="w-full px-2 py-1.5 rounded-md text-left text-[12px] font-medium cursor-pointer transition ${!ui.groupBy || ui.groupBy === 'sections' ? 'bg-[var(--stage-selected)] text-[var(--asana-blue)]' : 'hover:bg-[var(--stage-card)]'}">Sections du projet (par défaut)</button>
+        </div>
+      ` : ''}
+
+      <div class="as-col-menu-div"></div>
+
+      <!-- 4. AJOUTER UNE COLONNE -->
+      <button type="button" class="as-col-menu-item" data-col-add-another="1" data-col-scope="${esc(cm.scope)}" ${projAttr}>
+        <span class="flex items-center gap-2.5"><span class="text-[var(--stage-muted)]">${uiIcon('plus', 15)}</span><span>Ajouter une colonne</span></span>
+      </button>
+
+      <!-- 5. DÉPLACER LA COLONNE -->
+      <button type="button" class="as-col-menu-item ${sub === 'move' ? 'active' : ''}" data-col-menu-sub="move">
+        <span class="flex items-center gap-2.5"><span class="text-[var(--stage-muted)]">${uiIcon('moveHoriz', 15)}</span><span>Déplacer la colonne</span></span>
+        <span class="text-[var(--stage-muted)]">${uiIcon('chevronRight', 13)}</span>
+      </button>
+      ${sub === 'move' ? `
+        <div class="as-col-menu-sub grid grid-cols-2 gap-1.5">
+          <button type="button" data-col-move="left" data-col-move-key="${esc(col.key)}" data-col-scope="${esc(cm.scope)}" ${projAttr} ${!canLeft ? 'disabled' : ''} class="h-7 px-2 rounded-md text-[11.5px] font-medium border border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)] cursor-pointer disabled:opacity-35">← À gauche</button>
+          <button type="button" data-col-move="right" data-col-move-key="${esc(col.key)}" data-col-scope="${esc(cm.scope)}" ${projAttr} ${!canRight ? 'disabled' : ''} class="h-7 px-2 rounded-md text-[11.5px] font-medium border border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)] cursor-pointer disabled:opacity-35">À droite →</button>
+          <button type="button" data-col-move="first" data-col-move-key="${esc(col.key)}" data-col-scope="${esc(cm.scope)}" ${projAttr} ${!canLeft ? 'disabled' : ''} class="h-7 px-2 rounded-md text-[11px] font-medium border border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)] cursor-pointer disabled:opacity-35">⇤ En premier</button>
+          <button type="button" data-col-move="last" data-col-move-key="${esc(col.key)}" data-col-scope="${esc(cm.scope)}" ${projAttr} ${!canRight ? 'disabled' : ''} class="h-7 px-2 rounded-md text-[11px] font-medium border border-[var(--stage-grid)] bg-[var(--stage-card)] hover:border-[var(--asana-blue)] cursor-pointer disabled:opacity-35">En dernier ⇥</button>
+        </div>
+      ` : ''}
+
+      <!-- 6. MASQUER LA COLONNE (WORKS FOR ALL STANDARD & CUSTOM COLUMNS!) -->
+      <button type="button" class="as-col-menu-item" data-col-hide="${esc(col.key)}" data-col-scope="${esc(cm.scope)}" ${projAttr}>
+        <span class="flex items-center gap-2.5"><span class="text-[var(--stage-muted)]">${uiIcon('eyeOff', 15)}</span><span>Masquer la colonne</span></span>
+      </button>
+
+      ${col.kind === 'cf' ? `
+        <button type="button" class="as-col-menu-item" data-edit-cf="${esc(col.cf.id)}" data-edit-cf-scope="${esc(cm.scope)}">
+          <span class="flex items-center gap-2.5"><span class="text-[var(--stage-muted)]">${uiIcon('edit', 14)}</span><span>Modifier le champ</span></span>
         </button>
-      </div>
+        <button type="button" class="as-col-menu-item danger" ${cm.scope === 'my_tasks' ? `data-del-my-cf="${esc(col.cf.id)}"` : `data-del-cf="${esc(col.cf.id)}" data-del-cf-project="${esc(cm.projectId || '')}"`}>
+          <span class="flex items-center gap-2.5"><span>${uiIcon('trash', 14)}</span><span>Supprimer le champ</span></span>
+        </button>
+      ` : ''}
+
+      <div class="as-col-menu-div"></div>
+
+      <!-- 7. AJOUTER UNE AUTOMATISATION AU CHAMP -->
+      <button type="button" class="as-col-menu-item" data-col-automate="${esc(col.key)}" data-col-label="${esc(col.label)}" data-col-scope="${esc(cm.scope)}" ${projAttr}>
+        <span class="flex items-center gap-2.5"><span class="text-[var(--stage-muted)]">${uiIcon('bolt', 14)}</span><span>Ajouter une automatisation au champ</span></span>
+      </button>
+
+      <!-- 8. RECHERCHER ET REMPLACER -->
+      ${col.key !== 'projects' && (!col.cf || !['formula', 'rollup', 'timer'].includes(col.cf.type)) ? `
+        <button type="button" class="as-col-menu-item" data-col-find-replace="${esc(col.key)}" data-col-scope="${esc(cm.scope)}" ${projAttr}>
+          <span class="flex items-center gap-2.5"><span class="text-[var(--stage-muted)]">${uiIcon('search', 14)}</span><span class="truncate">${esc(replaceLabel)}</span></span>
+        </button>
+      ` : ''}
     </div>`;
 }
 
@@ -10468,6 +11163,71 @@ function renderActiveModal(state, ui) {
         </div>
       </div>`;
   }
+  if (m.type === 'find_replace_col') {
+    const proj = m.scope === 'project' ? state.projects.find(p => p.id === m.projectId) : null;
+    const allCols = getAllScopeColumns(state, m.scope, proj);
+    const col = allCols.find(c => c.key === m.key);
+    if (!col) return '';
+    const scopeTasks = m.scope === 'project' && proj
+      ? getProjectTasks(state, proj.id)
+      : state.tasks.filter(t => t.myTaskSectionId);
+
+    const renderFieldInput = (name, isFrom) => {
+      if (col.key === 'assignee' || (col.kind === 'cf' && col.cf.type === 'user')) {
+        return `<select name="${name}" class="as-input w-full text-[13px]">
+          ${isFrom ? `<option value="__ANY__">Toutes les tâches (${scopeTasks.length})</option>` : ''}
+          <option value="">Non assigné / Vide</option>
+          ${state.users.map(u => `<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('')}
+        </select>`;
+      }
+      if (col.key === 'priority') {
+        return `<select name="${name}" class="as-input w-full text-[13px]">
+          ${isFrom ? `<option value="__ANY__">Toutes les priorités (${scopeTasks.length})</option>` : ''}
+          ${PRIORITIES.map(p => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join('')}
+        </select>`;
+      }
+      if (col.key === 'due' || (col.kind === 'cf' && col.cf.type === 'date')) {
+        return `<input type="date" name="${name}" class="as-input w-full text-[13px]" />`;
+      }
+      if (col.kind === 'cf' && (col.cf.type === 'select' || col.cf.type === 'multi_select')) {
+        const opts = normalizeCfOptions(col.cf);
+        return `<select name="${name}" class="as-input w-full text-[13px]">
+          ${isFrom ? `<option value="__ANY__">Toutes les tâches (${scopeTasks.length})</option>` : ''}
+          <option value="">(Vide / Effacer)</option>
+          ${opts.map(o => `<option value="${esc(o.label)}">${esc(o.label)}</option>`).join('')}
+        </select>`;
+      }
+      return `<input type="${col.kind === 'cf' && col.cf.type === 'number' ? 'number' : 'text'}" step="any" name="${name}" placeholder="${isFrom ? 'Valeur actuelle (laisser vide = toutes)' : 'Nouvelle valeur'}" class="as-input w-full text-[13px]" />`;
+    };
+
+    return `
+      <div class="as-modal-backdrop" data-close-modal="1">
+        <div class="as-modal-box max-w-md" data-stop-modal="1">
+          <div class="px-5 py-3.5 border-b border-[var(--stage-grid)] flex items-center justify-between">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[var(--asana-blue)]">${uiIcon('search', 15)}</span>
+              <h2 class="text-[15.5px] font-semibold text-[var(--stage-ink)] truncate">Rechercher et remplacer — ${esc(col.label)}</h2>
+            </div>
+            <button type="button" class="as-btn-ghost !px-1.5" data-close-modal="1">${uiIcon('close', 15)}</button>
+          </div>
+          <form class="p-5 space-y-4" data-submit-find-replace="1" data-fr-key="${esc(col.key)}" data-fr-scope="${esc(m.scope)}" data-fr-project="${esc(m.projectId || '')}">
+            <div class="text-[12px] text-[var(--stage-muted)]">Remplacez en 1 clic les valeurs de la colonne <strong class="text-[var(--stage-ink)]">${esc(col.label)}</strong> sur ${scopeTasks.length} tâche${scopeTasks.length > 1 ? 's' : ''} de cette vue.</div>
+            <div>
+              <label class="block text-[12px] font-semibold text-[var(--stage-ink)] mb-1">Rechercher</label>
+              ${renderFieldInput('fromVal', true)}
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-[var(--stage-ink)] mb-1">Remplacer par</label>
+              ${renderFieldInput('toVal', false)}
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--stage-grid)]">
+              <button type="button" class="as-btn-outline" data-close-modal="1">Annuler</button>
+              <button type="submit" class="as-btn-blue">${uiIcon('check', 13)}<span>Appliquer le remplacement</span></button>
+            </div>
+          </form>
+        </div>
+      </div>`;
+  }
   if (m.type === 'preview_file') {
     return typeof renderProofingPreviewModal === 'function' ? renderProofingPreviewModal(state, m) : '';
   }
@@ -10582,6 +11342,7 @@ function renderAccountMenuPopover(state, ui) {
     datePopover: null,
     emojiPopover: null,
     fieldPopover: null,
+    colMenu: null,
     multiTagPopover: null,
     cfPicker: null,
     cfNewColor: 'blue',
@@ -10598,7 +11359,10 @@ function renderAccountMenuPopover(state, ui) {
     topQuickAddSectionId: null,
     expandedTasks: {},
     filter: 'all',
+    colFilter: null,
+    groupBy: 'sections',
     sort: 'manual',
+    sortDir: 'asc',
     localSearch: '',
     projectSearch: '',
     showArchivedProjects: false,
@@ -10641,6 +11405,7 @@ function renderAccountMenuPopover(state, ui) {
     ui.datePopover = null;
     ui.emojiPopover = null;
     ui.fieldPopover = null;
+    ui.colMenu = null;
     ui.multiTagPopover = null;
     ui.cfPicker = null;
     ui.accountMenuOpen = false;
@@ -10798,6 +11563,7 @@ function renderAccountMenuPopover(state, ui) {
     if (ui.secPopover) return `sec:${ui.secPopover.sectionId}`;
     if (ui.projPopover) return `proj:${ui.projPopover.projectId}`;
     if (ui.fieldPopover) return `field:${ui.fieldPopover.scope}:${ui.fieldPopover.projectId || ''}`;
+    if (ui.colMenu) return `colmenu:${ui.colMenu.scope}:${ui.colMenu.projectId || ''}:${ui.colMenu.key}`;
     if (ui.cfPicker) return `cf:${ui.cfPicker.taskId}:${ui.cfPicker.cfId}`;
     return '';
   }
@@ -10826,6 +11592,7 @@ function renderAccountMenuPopover(state, ui) {
       ${renderSectionPopover()}
       ${renderProjectPopover()}
       ${renderAddFieldPopover(state, ui)}
+      ${typeof renderColumnMenuPopover === 'function' ? renderColumnMenuPopover(state, ui) : ''}
       ${renderCustomFieldPickerPopover(state, ui)}
       ${typeof renderAccountMenuPopover === 'function' ? renderAccountMenuPopover(state, ui) : ''}
     `;
@@ -11771,8 +12538,11 @@ function renderAccountMenuPopover(state, ui) {
     if (ui.emojiPopover && !t.closest('[data-open-emoji-picker]') && !t.closest('#as-emoji-popover')) {
       ui.emojiPopover = null; dismissedPopup = true; dismissedOverlay = true;
     }
-    if (ui.fieldPopover && !t.closest('[data-open-field-popover]') && !t.closest('#as-field-popover')) {
+    if (ui.fieldPopover && !t.closest('[data-open-field-popover]') && !t.closest('#as-field-popover') && !t.closest('[data-col-add-another]')) {
       ui.fieldPopover = null; dismissedPopup = true; dismissedOverlay = true;
+    }
+    if (ui.colMenu && !t.closest('[data-open-col-menu]') && !t.closest('#as-col-menu')) {
+      ui.colMenu = null; dismissedPopup = true; dismissedOverlay = true;
     }
     if (ui.cfPicker && !t.closest('[data-open-cf-picker]') && !t.closest('#as-cf-picker')) {
       ui.cfPicker = null; dismissedPopup = true; dismissedOverlay = true;
@@ -12277,39 +13047,310 @@ function renderAccountMenuPopover(state, ui) {
       return;
     }
 
-    // Open "+ Nouveau champ" 10-Type Popover (Projects & Mes tâches)
+    // Helper to get/init per-scope column visibility & order container
+    function getColTarget(scope, projectId) {
+      if (scope === 'my_tasks') {
+        if (!Array.isArray(state.myHiddenColumns)) state.myHiddenColumns = ['duration', 'assignee'];
+        return {
+          proj: null,
+          getHidden: () => state.myHiddenColumns,
+          setHidden: (arr) => { state.myHiddenColumns = arr; },
+          getOrder: () => state.myColumnOrder,
+          setOrder: (arr) => { state.myColumnOrder = arr; }
+        };
+      }
+      const proj = state.projects.find(p => p.id === (projectId || ui.activeProjectId));
+      if (!proj) return null;
+      if (!Array.isArray(proj.hiddenColumns)) proj.hiddenColumns = [];
+      return {
+        proj,
+        getHidden: () => proj.hiddenColumns,
+        setHidden: (arr) => { proj.hiddenColumns = arr; },
+        getOrder: () => proj.columnOrder,
+        setOrder: (arr) => { proj.columnOrder = arr; }
+      };
+    }
+
+    // Open Authentic Asana Column Header Dropdown Menu (Trier, Filtrer, Regrouper, Déplacer, Masquer…)
+    const openColMenuBtn = t.closest('[data-open-col-menu]');
+    if (openColMenuBtn && !t.closest('[data-col-resize]')) {
+      e.stopPropagation();
+      const key = openColMenuBtn.getAttribute('data-open-col-menu');
+      const scope = openColMenuBtn.getAttribute('data-col-scope') || 'project';
+      const projectId = openColMenuBtn.getAttribute('data-col-project') || (scope === 'project' ? ui.activeProjectId : null);
+      if (ui.colMenu && ui.colMenu.key === key && ui.colMenu.scope === scope && (ui.colMenu.projectId || '') === (projectId || '')) {
+        ui.colMenu = null; renderOverlays(); return;
+      }
+      closeAllPopovers();
+      const rect = openColMenuBtn.getBoundingClientRect();
+      const menuW = 296, menuH = 380;
+      const left = Math.max(10, Math.min(rect.left, window.innerWidth - menuW - 12));
+      const openUp = (window.innerHeight - rect.bottom) < menuH && rect.top > menuH;
+      ui.colMenu = { key, scope, projectId, sub: null, top: openUp ? rect.top : rect.bottom + 4, left, openUp };
+      renderOverlays(); return;
+    }
+
+    // Toggle inline sub-section inside Column Header Menu (Trier / Filtrer / Regrouper / Déplacer)
+    const colSubBtn = t.closest('[data-col-menu-sub]');
+    if (colSubBtn && ui.colMenu) {
+      e.stopPropagation();
+      const sub = colSubBtn.getAttribute('data-col-menu-sub');
+      ui.colMenu.sub = ui.colMenu.sub === sub ? null : sub;
+      renderOverlays(); return;
+    }
+
+    // Column Sort (Asc / Desc / Manual)
+    const colSortBtn = t.closest('[data-col-sort]');
+    if (colSortBtn) {
+      e.stopPropagation();
+      const sortKey = colSortBtn.getAttribute('data-col-sort') || 'manual';
+      const dir = colSortBtn.getAttribute('data-col-sort-dir') || 'asc';
+      ui.sort = sortKey;
+      ui.sortDir = dir;
+      ui.colMenu = null;
+      showToast(sortKey === 'manual' ? 'Tri réinitialisé (Manuel)' : `Tri appliqué (${dir === 'desc' ? 'décroissant' : 'croissant'})`);
+      render(); return;
+    }
+
+    // Column Filter Apply / Clear
+    const colFiltBtn = t.closest('[data-col-filter-apply]');
+    if (colFiltBtn) {
+      e.stopPropagation();
+      const key = colFiltBtn.getAttribute('data-col-filter-apply');
+      const op = colFiltBtn.getAttribute('data-col-filter-op') || 'eq';
+      const value = colFiltBtn.getAttribute('data-col-filter-val') || '';
+      const label = colFiltBtn.getAttribute('data-col-filter-label') || 'Filtre';
+      ui.colFilter = { key, op, value, label };
+      ui.colMenu = null;
+      showToast(`Filtre actif : ${label}`);
+      render(); return;
+    }
+    if (t.closest('[data-clear-col-filter]')) {
+      e.stopPropagation();
+      ui.colFilter = null;
+      ui.colMenu = null;
+      render(); return;
+    }
+
+    // Column Dynamic Group Apply / Clear
+    const colGrpBtn = t.closest('[data-col-group-set]');
+    if (colGrpBtn) {
+      e.stopPropagation();
+      ui.groupBy = colGrpBtn.getAttribute('data-col-group-set') || 'sections';
+      ui.colMenu = null;
+      showToast(ui.groupBy === 'sections' ? 'Affichage par sections' : 'Regroupement activé');
+      render(); return;
+    }
+    if (t.closest('[data-clear-group-by]')) {
+      e.stopPropagation();
+      ui.groupBy = 'sections';
+      render(); return;
+    }
+
+    // Column Hide (Masquer la colonne — works on Échéance, Priorité, Responsable, Durée, Projets & Custom Fields!)
+    const colHideBtn = t.closest('[data-col-hide]');
+    if (colHideBtn) {
+      e.stopPropagation();
+      const key = colHideBtn.getAttribute('data-col-hide');
+      const scope = colHideBtn.getAttribute('data-col-scope') || 'project';
+      const projectId = colHideBtn.getAttribute('data-col-project') || (scope === 'project' ? ui.activeProjectId : null);
+      const tgt = getColTarget(scope, projectId);
+      if (tgt) {
+        const allCols = getAllScopeColumns(state, scope, tgt.proj);
+        const col = allCols.find(c => c.key === key);
+        const hidden = tgt.getHidden().slice();
+        if (!hidden.includes(key)) {
+          hidden.push(key);
+          tgt.setHidden(hidden);
+        }
+        ui.colMenu = null;
+        persist();
+        showToast(`Colonne « ${col?.label || key} » masquée — réactivez via « + » ou « Options »`, {
+          onUndo: () => {
+            tgt.setHidden(tgt.getHidden().filter(k => k !== key));
+            persist(); render();
+          }
+        });
+        render();
+      }
+      return;
+    }
+
+    // Toggle Column Visibility ON/OFF from "+ / Options" Colonnes Manager (Zero-flicker live update!)
+    const toggleColVisBtn = t.closest('[data-toggle-col-vis]');
+    if (toggleColVisBtn) {
+      e.stopPropagation();
+      const key = toggleColVisBtn.getAttribute('data-toggle-col-vis');
+      const scope = toggleColVisBtn.getAttribute('data-col-scope') || 'project';
+      const projectId = toggleColVisBtn.getAttribute('data-col-project') || (scope === 'project' ? ui.activeProjectId : null);
+      const tgt = getColTarget(scope, projectId);
+      if (tgt) {
+        const hidden = tgt.getHidden().slice();
+        const idx = hidden.indexOf(key);
+        if (idx >= 0) hidden.splice(idx, 1);
+        else hidden.push(key);
+        tgt.setHidden(hidden);
+        persist();
+        render();
+      }
+      return;
+    }
+
+    // Column Visibility Presets (Tout afficher / Minimal Nom seul)
+    const colPresetBtn = t.closest('[data-col-preset]');
+    if (colPresetBtn) {
+      e.stopPropagation();
+      const preset = colPresetBtn.getAttribute('data-col-preset');
+      const scope = colPresetBtn.getAttribute('data-col-scope') || 'project';
+      const projectId = colPresetBtn.getAttribute('data-col-project') || (scope === 'project' ? ui.activeProjectId : null);
+      const tgt = getColTarget(scope, projectId);
+      if (tgt) {
+        const allCols = getAllScopeColumns(state, scope, tgt.proj);
+        if (preset === 'all') {
+          tgt.setHidden([]);
+          showToast('Toutes les colonnes affichées');
+        } else if (preset === 'minimal') {
+          tgt.setHidden(allCols.map(c => c.key));
+          showToast('Mode minimal : seule la colonne Nom est affichée');
+        }
+        persist();
+        render();
+      }
+      return;
+    }
+
+    // Move / Reorder Column (left / right / first / last)
+    const colMoveBtn = t.closest('[data-col-move]');
+    if (colMoveBtn) {
+      e.stopPropagation();
+      const dir = colMoveBtn.getAttribute('data-col-move');
+      const key = colMoveBtn.getAttribute('data-col-move-key');
+      const scope = colMoveBtn.getAttribute('data-col-scope') || 'project';
+      const projectId = colMoveBtn.getAttribute('data-col-project') || (scope === 'project' ? ui.activeProjectId : null);
+      const tgt = getColTarget(scope, projectId);
+      if (tgt && key) {
+        const allCols = getAllScopeColumns(state, scope, tgt.proj);
+        const order = allCols.map(c => c.key);
+        const fromIdx = order.indexOf(key);
+        if (fromIdx >= 0) {
+          if (ui.colMenu) {
+            // When moving from header menu, skip hidden columns so visual move is immediate
+            const visKeys = allCols.filter(c => !c.hidden).map(c => c.key);
+            const vIdx = visKeys.indexOf(key);
+            let targetKey = null;
+            if (dir === 'left' && vIdx > 0) targetKey = visKeys[vIdx - 1];
+            else if (dir === 'right' && vIdx < visKeys.length - 1) targetKey = visKeys[vIdx + 1];
+            else if (dir === 'first' && vIdx > 0) targetKey = visKeys[0];
+            else if (dir === 'last' && vIdx < visKeys.length - 1) targetKey = visKeys[visKeys.length - 1];
+            if (targetKey) {
+              order.splice(fromIdx, 1);
+              const tIdx = order.indexOf(targetKey);
+              order.splice((dir === 'right' || dir === 'last') ? tIdx + 1 : tIdx, 0, key);
+            }
+          } else {
+            // Reordering inside the full Colonnes list popover
+            const toIdx = dir === 'left' ? Math.max(0, fromIdx - 1)
+              : dir === 'right' ? Math.min(order.length - 1, fromIdx + 1)
+              : dir === 'first' ? 0 : order.length - 1;
+            order.splice(fromIdx, 1);
+            order.splice(toIdx, 0, key);
+          }
+          tgt.setOrder(order);
+          if (ui.colMenu) ui.colMenu = null;
+          persist();
+          render();
+        }
+      }
+      return;
+    }
+
+    // Column Header Menu → "Ajouter une colonne"
+    const colAddAnother = t.closest('[data-col-add-another]');
+    if (colAddAnother) {
+      e.stopPropagation();
+      const scope = colAddAnother.getAttribute('data-col-scope') || 'project';
+      const projectId = colAddAnother.getAttribute('data-col-project') || null;
+      const rect = colAddAnother.getBoundingClientRect();
+      closeAllPopovers();
+      const menuW = 328, menuH = 440;
+      const left = Math.max(10, Math.min(rect.left, window.innerWidth - menuW - 12));
+      const openUp = (window.innerHeight - rect.bottom) < menuH && rect.top > menuH;
+      ui.fieldPopover = { scope, projectId, mode: 'columns', draftName: '', top: openUp ? rect.top : rect.bottom + 4, left, openUp };
+      renderOverlays(); return;
+    }
+
+    // Column Header Menu → "Ajouter une automatisation au champ"
+    const colAutoBtn = t.closest('[data-col-automate]');
+    if (colAutoBtn) {
+      e.stopPropagation();
+      const label = colAutoBtn.getAttribute('data-col-label') || 'ce champ';
+      const scope = colAutoBtn.getAttribute('data-col-scope') || 'project';
+      const projectId = colAutoBtn.getAttribute('data-col-project') || ui.activeProjectId;
+      ui.colMenu = null;
+      if (scope === 'project' && projectId) {
+        ui.view = 'project';
+        ui.activeProjectId = projectId;
+        ui.projectTab = 'automation';
+      } else {
+        ui.view = 'ai_studio';
+        ui.aiStudioTab = 'workflows';
+      }
+      showToast(`Créez une règle automatique pour la colonne « ${label} »`);
+      render(); return;
+    }
+
+    // Column Header Menu → "Rechercher et remplacer"
+    const colFrBtn = t.closest('[data-col-find-replace]');
+    if (colFrBtn) {
+      e.stopPropagation();
+      const key = colFrBtn.getAttribute('data-col-find-replace');
+      const scope = colFrBtn.getAttribute('data-col-scope') || 'project';
+      const projectId = colFrBtn.getAttribute('data-col-project') || null;
+      ui.colMenu = null;
+      ui.modal = { type: 'find_replace_col', key, scope, projectId };
+      renderOverlays(); return;
+    }
+
+    // Open "+ Choisir les colonnes & Nouveau champ" Popover (Projects & Mes tâches)
     const openFieldPop = t.closest('[data-open-field-popover]');
     if (openFieldPop) {
       e.stopPropagation();
-      if (state.security?.lockCustomFields) {
-        showToast('Champs personnalisés verrouillés (Console Admin → Sécurité)');
-        return;
-      }
       const scope = openFieldPop.getAttribute('data-open-field-popover');
       const projectId = openFieldPop.getAttribute('data-field-project') || null;
+      const initialMode = openFieldPop.getAttribute('data-field-initial-mode') || 'columns';
       if (ui.fieldPopover && ui.fieldPopover.scope === scope && ui.fieldPopover.projectId === projectId) {
         ui.fieldPopover = null; renderOverlays(); return;
       }
       closeAllPopovers();
       const rect = openFieldPop.getBoundingClientRect();
-      const menuW = 304, menuH = 455;
+      const menuW = 328, menuH = 455;
       const left = Math.max(10, Math.min(rect.right - menuW, window.innerWidth - menuW - 12));
       const openUp = (window.innerHeight - rect.bottom) < menuH && rect.top > menuH;
-      ui.fieldPopover = { scope, projectId, mode: 'types', draftName: '', top: openUp ? rect.top : rect.bottom + 6, left, openUp };
-      ui._focusFieldInput = true;
+      ui.fieldPopover = { scope, projectId, mode: initialMode, draftName: '', top: openUp ? rect.top : rect.bottom + 6, left, openUp };
+      if (initialMode === 'types') ui._focusFieldInput = true;
       renderOverlays(); return;
     }
 
     const fieldPopMode = t.closest('[data-field-pop-mode]');
     if (fieldPopMode && ui.fieldPopover) {
       e.stopPropagation();
-      ui.fieldPopover.mode = fieldPopMode.getAttribute('data-field-pop-mode') || 'types';
+      const nextMode = fieldPopMode.getAttribute('data-field-pop-mode') || 'columns';
+      if ((nextMode === 'types' || nextMode === 'library') && state.security?.lockCustomFields) {
+        showToast('Création de champs verrouillée (Console Admin → Sécurité)');
+        return;
+      }
+      ui.fieldPopover.mode = nextMode;
+      if (nextMode === 'types') ui._focusFieldInput = true;
       renderOverlays(); return;
     }
 
     const createFieldBtn = t.closest('[data-create-field-type]');
     if (createFieldBtn && ui.fieldPopover) {
       e.stopPropagation();
+      if (state.security?.lockCustomFields) {
+        showToast('Champs personnalisés verrouillés (Console Admin → Sécurité)');
+        return;
+      }
       const fType = createFieldBtn.getAttribute('data-create-field-type');
       const meta = ASANA_FIELD_TYPES.find(f => f.id === fType) || ASANA_FIELD_TYPES[5];
       const name = (ui.fieldPopover.draftName || '').trim() || meta.label;
@@ -12339,6 +13380,10 @@ function renderAccountMenuPopover(state, ui) {
     const pickLibBtn = t.closest('[data-pick-library-field]');
     if (pickLibBtn && ui.fieldPopover) {
       e.stopPropagation();
+      if (state.security?.lockCustomFields) {
+        showToast('Champs personnalisés verrouillés (Console Admin → Sécurité)');
+        return;
+      }
       const tpl = ASANA_FIELD_LIBRARY[Number(pickLibBtn.getAttribute('data-pick-library-field'))];
       if (tpl) {
         const newCf = { ...JSON.parse(JSON.stringify(tpl)), id: uid('cf') };
@@ -12568,6 +13613,7 @@ function renderAccountMenuPopover(state, ui) {
       const removed = idx >= 0 ? state.myCustomFields[idx] : null;
       if (removed) {
         state.myCustomFields.splice(idx, 1);
+        ui.colMenu = null;
         if (ui.modal?.type === 'edit_field' && ui.modal.cfId === cid) ui.modal = null;
         persist();
         showToast(`Colonne « ${removed.name} » supprimée`, {
@@ -13272,7 +14318,7 @@ function renderAccountMenuPopover(state, ui) {
     }
 
     const navBtn = t.closest('[data-nav]');
-    if (navBtn) { ui.view = navBtn.getAttribute('data-nav'); ui.filter = 'all'; ui.bulkSelected.clear(); closeAllPopovers(); if (window.innerWidth <= 860) ui.sidebarOpen = false; render(); return; }
+    if (navBtn) { ui.view = navBtn.getAttribute('data-nav'); ui.filter = 'all'; ui.colFilter = null; ui.groupBy = 'sections'; ui.sort = 'manual'; ui.sortDir = 'asc'; ui.bulkSelected.clear(); closeAllPopovers(); if (window.innerWidth <= 860) ui.sidebarOpen = false; render(); return; }
 
     const openProj = t.closest('[data-open-project]');
     if (openProj && (!t.closest('[data-stop-open]') || openProj.hasAttribute('data-stop-open') || t.closest('[data-open-project]') === openProj)) {
@@ -13281,7 +14327,7 @@ function renderAccountMenuPopover(state, ui) {
         e.stopPropagation();
         ui.view = 'project'; ui.activeProjectId = openProj.getAttribute('data-open-project');
         ui.projectTab = state.projects.find(x => x.id === ui.activeProjectId)?.defaultView || 'list';
-        ui.filter = 'all'; ui.bulkSelected.clear(); closeAllPopovers();
+        ui.filter = 'all'; ui.colFilter = null; ui.groupBy = 'sections'; ui.sort = 'manual'; ui.sortDir = 'asc'; ui.bulkSelected.clear(); closeAllPopovers();
         if (window.innerWidth <= 860) ui.sidebarOpen = false;
         render(); return;
       }
@@ -13490,6 +14536,7 @@ function renderAccountMenuPopover(state, ui) {
         const removed = idx >= 0 ? p.customFields[idx] : null;
         if (removed) {
           p.customFields.splice(idx, 1);
+          ui.colMenu = null;
           if (ui.modal?.type === 'edit_field' && ui.modal.cfId === cid) ui.modal = null;
           persist();
           showToast(`Colonne « ${removed.name} » supprimée`, {
@@ -13655,10 +14702,8 @@ function renderAccountMenuPopover(state, ui) {
   function applyLiveGridCols(scope, projectId) {
     const tableEl = rootEl.querySelector(`.as-list-table[data-list-table="${scope}"]`);
     if (!tableEl) return;
-    const cfs = scope === 'project'
-      ? (state.projects.find(p => p.id === projectId)?.customFields || [])
-      : (state.myCustomFields || []);
-    tableEl.style.setProperty('--as-grid-cols', buildListGridTemplate(state, scope, cfs));
+    const proj = scope === 'project' ? (state.projects.find(p => p.id === projectId) || null) : null;
+    tableEl.style.setProperty('--as-grid-cols', buildListGridTemplate(state, scope, proj));
   }
 
   rootEl.addEventListener('mousedown', (e) => {
@@ -13798,6 +14843,91 @@ function renderAccountMenuPopover(state, ui) {
         tk.customValues[ui.cfPicker.cfId] = { kind: 'url', url, label };
         ui.cfPicker = null;
         persist(); showToast('Lien de référence enregistré'); render();
+      }
+      return;
+    }
+    if (form.hasAttribute('data-submit-find-replace')) {
+      e.preventDefault();
+      const key = form.getAttribute('data-fr-key');
+      const scope = form.getAttribute('data-fr-scope') || 'project';
+      const projectId = form.getAttribute('data-fr-project') || ui.activeProjectId;
+      const fd = new FormData(form);
+      const fromVal = String(fd.get('fromVal') ?? '');
+      const toVal = String(fd.get('toVal') ?? '');
+      const scopeTasks = scope === 'project'
+        ? getProjectTasks(state, projectId)
+        : state.tasks.filter(x => x.myTaskSectionId);
+      const undoRecords = [];
+
+      scopeTasks.forEach(tk => {
+        if (key === 'assignee') {
+          const cur = tk.assigneeId || '';
+          if (fromVal === '__ANY__' || cur === fromVal) {
+            undoRecords.push({ tk, prev: tk.assigneeId });
+            tk.assigneeId = toVal || null;
+          }
+        } else if (key === 'priority') {
+          const cur = tk.priority || 'none';
+          if (fromVal === '__ANY__' || cur === fromVal) {
+            undoRecords.push({ tk, prev: tk.priority });
+            tk.priority = toVal || 'none';
+          }
+        } else if (key === 'due') {
+          const cur = tk.dueDate || '';
+          if (!fromVal || cur === fromVal) {
+            undoRecords.push({ tk, prev: tk.dueDate });
+            tk.dueDate = toVal;
+          }
+        } else if (key === 'duration') {
+          const cur = (tk.duration || '').trim();
+          if (!fromVal.trim() || cur.toLowerCase() === fromVal.trim().toLowerCase()) {
+            undoRecords.push({ tk, prev: tk.duration });
+            tk.duration = toVal.trim();
+          }
+        } else if (key && key.startsWith('cf:')) {
+          const cfId = key.slice(3);
+          const found = findCustomFieldById(state, cfId);
+          const cf = found?.cf;
+          tk.customValues = tk.customValues || {};
+          const cur = tk.customValues[cfId];
+          if (cf?.type === 'multi_select') {
+            const arr = Array.isArray(cur) ? cur.slice() : [];
+            if (fromVal === '__ANY__' || arr.includes(fromVal) || (fromVal === '' && arr.length === 0)) {
+              undoRecords.push({ tk, prev: Array.isArray(cur) ? cur.slice() : cur });
+              let next = fromVal && fromVal !== '__ANY__' ? arr.filter(x => x !== fromVal) : (toVal ? arr.slice() : []);
+              if (toVal && !next.includes(toVal)) next.push(toVal);
+              tk.customValues[cfId] = next;
+            }
+          } else {
+            const curStr = cur == null ? '' : String(cur);
+            if (fromVal === '__ANY__' || !fromVal || curStr === fromVal) {
+              undoRecords.push({ tk, prev: cur });
+              tk.customValues[cfId] = cf?.type === 'number' && toVal !== '' ? Number(toVal) : toVal;
+            }
+          }
+        }
+      });
+
+      ui.modal = null;
+      if (undoRecords.length) {
+        logAudit(`Rechercher/remplacer sur colonne (${undoRecords.length} tâche${undoRecords.length > 1 ? 's' : ''})`, 'Colonnes');
+        persist();
+        showToast(`${undoRecords.length} tâche${undoRecords.length > 1 ? 's' : ''} mise${undoRecords.length > 1 ? 's' : ''} à jour`, {
+          onUndo: () => {
+            undoRecords.forEach(({ tk, prev }) => {
+              if (key === 'assignee') tk.assigneeId = prev;
+              else if (key === 'priority') tk.priority = prev;
+              else if (key === 'due') tk.dueDate = prev;
+              else if (key === 'duration') tk.duration = prev;
+              else if (key.startsWith('cf:')) { tk.customValues = tk.customValues || {}; tk.customValues[key.slice(3)] = prev; }
+            });
+            persist(); render();
+          }
+        });
+        render();
+      } else {
+        showToast('Aucune tâche correspondante trouvée');
+        renderOverlays();
       }
       return;
     }
@@ -14782,7 +15912,7 @@ function renderAccountMenuPopover(state, ui) {
       e.preventDefault(); e.target.blur();
     }
     else if (e.key === 'Escape') {
-      if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.cfPicker || ui.multiTagPopover) { closeAllPopovers(); renderOverlays(); }
+      if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover) { closeAllPopovers(); renderOverlays(); }
       else if (ui.dashOpen) { ui.dashOpen = false; renderOverlays(); }
       else if (ui.topQuickAddSectionId) { ui.topQuickAddSectionId = null; render(); }
       else if (ui.modal) { if (ui.modal.type === 'focus_mode') stopFocusAudio(); ui.modal = null; renderOverlays(); }
@@ -14794,8 +15924,8 @@ function renderAccountMenuPopover(state, ui) {
 
   rootEl.addEventListener('scroll', (e) => {
     if (ui._restoringScroll) return;
-    if (e.target && e.target.closest && e.target.closest('#as-field-popover, #as-cf-picker, #as-account-menu, #as-multitag-popover, .as-field-popover, .as-menu-popover, .as-modal-box')) return;
-    if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.cfPicker || ui.multiTagPopover) { closeAllPopovers(); renderOverlays(); }
+    if (e.target && e.target.closest && e.target.closest('#as-field-popover, #as-col-menu, #as-cf-picker, #as-account-menu, #as-multitag-popover, .as-field-popover, .as-col-menu, .as-menu-popover, .as-modal-box')) return;
+    if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover) { closeAllPopovers(); renderOverlays(); }
   }, true);
 
   setInterval(() => {
