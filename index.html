@@ -2847,6 +2847,106 @@ body.as-col-resizing * {
   border-color: rgba(69, 115, 210, 0.32);
 }
 
+/* ==========================================================================
+   FINAL 2027 EXECUTIVE CRAFT — PRIORITY QUICK DOTS, COMPASS, PROJ CARDS & MOBILE DOCK
+   ========================================================================== */
+.as-prio-dot-btn {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.13s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+}
+.as-prio-dot-btn:hover {
+  transform: scale(1.26);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.34);
+}
+
+/* Executive Quoi · Quand · Où · Comment Action Compass Strip */
+.as-compass-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--stage-card);
+  border: 1px solid var(--stage-border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.as-compass-strip:hover {
+  border-color: rgba(69, 115, 210, 0.42);
+}
+
+/* Executive Multi-Business Project Cards */
+.as-proj-card {
+  position: relative;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.14s ease;
+}
+.as-proj-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(69, 115, 210, 0.45);
+}
+.as-proj-card-hover-acts {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  border-radius: 8px;
+  background: var(--stage-card);
+  border: 1px solid var(--stage-border);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-2px);
+  transition: opacity 0.13s ease, transform 0.13s ease;
+}
+.as-proj-card:hover .as-proj-card-hover-acts,
+.as-proj-card:focus-within .as-proj-card-hover-acts {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Dark Mode Semantic Badge & Card Surface Refinement */
+#asana-root[data-theme="dark"] .as-briefing-bar {
+  background: linear-gradient(135deg, #222326 0%, #1e1f21 65%, rgba(69, 115, 210, 0.14) 100%);
+}
+#asana-root[data-theme="dark"] .as-date-pill.is-today {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.32);
+}
+#asana-root[data-theme="dark"] .as-date-pill.is-tomorrow {
+  color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.28);
+}
+#asana-root[data-theme="dark"] .as-date-pill.is-overdue {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.32);
+}
+#asana-root[data-theme="dark"] .as-briefing-pill.overdue {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.42);
+}
+
+/* Mobile Bottom Thumb Navigation Dock (Hidden on Desktop) */
+.as-mobile-dock {
+  display: none;
+}
+
 /* Responsive Mobile Support */
 @media (max-width: 860px) {
   .as-rail { display: none; }
@@ -2854,28 +2954,122 @@ body.as-col-resizing * {
     position: fixed;
     left: 0;
     top: 48px;
-    bottom: 0;
+    bottom: 60px;
     z-index: 32;
     box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
   }
   .as-sidebar-backdrop.open {
     display: block;
     position: fixed;
-    inset: 48px 0 0 0;
+    inset: 48px 0 60px 0;
     background: rgba(30, 31, 33, 0.32);
     z-index: 30;
     cursor: pointer;
+  }
+  .as-main {
+    padding-bottom: 62px;
+  }
+  .as-briefing-bar {
+    padding: 8px 12px;
+  }
+  .as-biz-strip {
+    padding: 6px 12px;
+  }
+  .as-mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60px;
+    padding: 4px 6px env(safe-area-inset-bottom, 4px);
+    background: var(--chrome-sidebar);
+    border-top: 1px solid var(--chrome-border);
+    z-index: 42;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.24);
+  }
+  .as-mobile-dock-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 48px;
+    border: none;
+    background: transparent;
+    color: var(--chrome-muted);
+    font-size: 10px;
+    font-weight: 550;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: color 0.12s ease, background 0.12s ease;
+  }
+  .as-mobile-dock-btn.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .as-mobile-dock-create {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #f06a6a 0%, #e05252 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(240, 106, 106, 0.45);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .as-mobile-dock-create:active {
+    transform: scale(0.94);
   }
   .as-drawer {
     position: fixed;
     inset: 48px 0 0 0;
     width: 100vw;
+    z-index: 48;
   }
   .as-toast-box {
     right: 12px;
     left: 12px;
+    bottom: 72px;
     align-items: center;
   }
+  .as-proj-card-hover-acts {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .as-topbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .as-topbar .as-create-pill,
+  .as-topbar .as-voice-btn,
+  .as-topbar #as-sound-toggle-btn {
+    display: none;
+  }
+  .as-topbar .as-search-bar {
+    min-width: 0;
+    padding: 0 10px;
+  }
+  .as-topbar .as-dash-btn {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+#as-proj-link-pop {
+  z-index: 225;
 }
 
 </style>
@@ -2883,6 +3077,7 @@ body.as-col-resizing * {
 <body>
   <div id="asana-root" data-theme="asana" data-density="comfort" data-accent="blue" data-font="system" data-text-size="md"></div>
   <script>
+/* === assets.js === */
 /* Bespoke 2026 Porcelain Studio Artwork & Sculpted 3D Emojis (inline WebP) */
 const ASANA_ART = {
   HOME_STUDIO_ART: "data:image/webp;base64,UklGRi4VAABXRUJQVlA4ICIVAABQvACdASqAAmgBPmEwlUekIyclIzR5COAMCWlu1Qd9+6V/gEWqcdDWDrlsyM1arStFZBp66biHxoPVT07Knk3M1q2MjlwLqzEwZ4EMb0prCuozbUbocDQjAM+jCqIBqv+5XDNvE/UKwkbpBRHaX4ZeB80mBRy9TAMaKzerghj6EovHDL1TMvwszjJnjM4wd5g9eG5Lh27vXkkvCiMLljrBnTVAKkR8LstQSocshxvKKK5uWfYUEjYx50CuKrXn634Vv/+/u5NY7Jb46nj18rjmEwJeFbjoumMUI7eT70Qof+UEVEBiRDb6oaqPaqq+LV1+7WTVY1I6w346dH3IQIcfr+iZOu0SJQiSZP5SnFjHEk81IGBYRw7xgasGII0dSChHwjDRX7ADLIaaqzft2m2BB4S8VqwNjLgpC5H9By8fAYjK1EAW75dE077sD7zGV1C8k5qgu2/vHYR4e7yzafSXN69fL4mnfYTECCpWq0x02BIXape29JY55gjsWG3oX4TmoDb4gQrJ6I6Vd8v1EDlKDrsIf9clAtrZNeELBqApWpJ3H+9eRQtqfd3jJgDH6vXvok4arNnHDViDS0pPQQC4f1FYaiqvZiI3K+Odw6uii9pZ6fcEO3aLi0ZkLIHINYw1ZEQ2X/+ubqUbVyJT3zCyA6NacewVyedLMipLWONc0ilVbSZk4nJ53A8ZGUxV/2F1tFIhU3QxGkxT7XdL+GWgQdqDHsb6RcYQ9z60DmnicK1cIt/wLIfhnM0x/vobzlu6w5qlrrPDzklVd/wemZC2Dw+3O/fa1Pydvx2ZYA2l95z+/AUYqeB0HuYKXuuSo+VabG/RgZ5Bqzx2VqzqFTLijom3u9gd4so7vP91yTmJ9fS6Dt4DSJWQSc7V7e/gAiEhgJCoavYLr+Sg5nvXMXvDZvfSDfPY4qX2JAApUBu9Yr7AVZf+CfpKiDUvBGcAoEex52zag8w4zrPtuc8S57HPBKAict3BsNU9Nt+waQE2qpmipp+zTdzA6y0Hd9Gb+EXXM6sfMYslLkWu1S1gi5Ss12avaXrzuxtUk+wUq4bor4kzo+d+wUR2lyWifdRc/v3yIGMM0ihzac87J34QaeP1TU+vKtFYwlXwyjo4FcWtTSdP7oG1EK1IxIg8+tpoJKOw7lkYvwKpf5DAkPYP/zT5Lgvi8vQhoQp7JXKrp0vdk5eBzTkmgX8qgMN/8ywt8d6bHLcQY7BJA9CyJfMRsFHG2gsYD3cS0ghLw70UnSHCUqSbuDz79bospIwte6YYgtrGoON+KUkjkuxb1JYa8RvLriDAzERoMIwpca92Tz12YX5aIoz4e9/HaMBScT/oWPDK0wkrDHTbe+eCGgrzCc7miJkD+7juokvoIYmRZLznS6Si0Qz5jINFgSdi2mz1x1CfOtAEo9SpsPbZsCsViWhNre5PJhUv9XXlkOxRhz5QCR35Ie9GCYsY56kN4HLSbDg2Ih20lrGlThctHiO+OQFMcdoCfBBkHAmG5gpLzvN/H6M/W4WLJxUnZPamAPmFPRrTpG1Pnb+Mnkg201BChZTNvCKNpKsB8Wplls6DgtQrS1go2lI/twIWSgmtEjGpanALoWrigkP69LLAdpfCdpuVh3aF0KsUJURin3XVEBf8MqdHsraucZ5JyMILp5MHFP764OkYuNspCdhrVPEBel5HSmmRcKbMkPxZ9zufW+S/Icko92NID1w4yJ2T5JewEV89v/RiAMrJdjFMD6mzh+sDGyen+2+EVgOp8+rcY6AIao1QjZ3t3a2T2INKFzPD3phBATIPzlzMfwfw17wojfJOtOyrezmOiXIUm4+qiXuv+PLiZI8uYOw5KK/ur6v6YAe+yf3Q5aps53vTKEP88hhfOot53yNoo7rx7o1n4vkEwQygGuWYPfc6tAZyLT08cIw52Q8s9rI6fzApTx8S9pdHfY71xWcV/L33PetJfMhpfeqMkvmSVM4b97erAtCXp/a5u9E077CG9GMCH9F5W8fGpdSwHORNpg9jjgAA/tDFPQ0adzQzjg/5p3/jKHIKEjJ0GgcPdIZrgGRZCunXd393F7AIPAEjy5etHaYn9csIKUtkngl0WQ1wDtJFkrpL/i/11f03BbN6RmLd5Aex5p6qaxvIx1bx82+WA15ROkexvvwmcWxETFjnIEqpcvkyfWrVwC+EmBExQVb6/U6nYVWX8xbnEXDTY+qoFoxNAhBACvD/KiU6YdjOQzc94WR7ipgVS7dKpEye1qFdPnBVwBNWGIzcBzjHMK5hMwJasgYvc3iKRUMPjw0Bui/lm948Hg/aO86XghSyagL++iBK7sS+G+KNXlmgsjh8DGymG2C9rC70KLaPkxCk36hlcEDzvayB0hiyluKyFXFZC3NY50WjWgApGN9y6LMAtAYLKa1DZ93sB0rWEfwb4Mu6uAQUHsxx0SEPN/X6gS2F8l09cJFT94YNssIGlt55YUx7JDfZ9ZNPqrVCzzFMFTW9omlsCupWeUoSgzmwlM7x3zcuxrmBH6Thz2p6HbQRIoIQHW0JEOGqyliDVzZrNu2inhsmVAcPRDSgjv+b6GADhnXjc887L4tCbST0MP8qHKSM/6wMkbDd5rVFp6OCWiHQxPSAci3JBa/eHsr1f92RB0pOva/ycpNnFzOpSPea4SsBWN7X4K5NRm+ZN9b3pUhpu16JaIkp8vX0MBPkHtxZintpav2uXZ6Hu2ktmD3+taRR4J1l/0aEEcJpHgugGOgR5wxMc2MFgaMPwKJWUcFuLy327VVP9ytjZpNiJPAtr56lHofG1zpFh1mhmLjyx/fTeZggVXNwdpFxL8indRnRAvBRFZurvuj2ylUBidkN1yqd/9DDmwoHJAws5XKTRT1P+eSHnWuPdFTKDW+hPOvRdrrFtWZqo5B4pbpCv4t6NxLxfpOu7P7NOY6fPsSBYaKf6ndnQxPEWH9O0NPMDnaqZK39HBwX9lodGMzMDb+pd9QulM6eaZFTI6un+Wlk/l6f1nxKVPpULnGrqJwADnTEv6ZahBMwv8THTFN+pkARCeSn/IKd4CTQO2e+XHbCZmWDLvDUhx4xoQ5azzpBxWsAcA+Gkl6en+T1Rpi6Pf7K3s9qejzlLPH53Wm4tpCoj9BE9nC2L2o5qRid05VY4vcvtvAB2d20jjslGA+yy2onKta5V1j4bWih6R/YeU2c+7v+pkr2oFgytZGwOXscZH+OwTy/bmAUjbIqFvukxbg2cs70lwn60U7isuzVIiICUowMsMCzDKC4cJS93/3jpDkc97a2EcSAVFgX1gQPi3RSSWi1nW0mDj3L6mg47T69eE3hWNhgEWwF9NkImJbs/nt7GUd35Mr0Lg3KYul6cK2Rm+m+Kgyhh3ZqbzX0suqAwV1IeXblKuEkju6CmpjGAvDSMhV27W8ubayMNMtBEq2EW8t3yYEjj2a2AQSwntW5HQTdClzKF6FGFOYatqSy8al6TY5nLdytHoHiKhIGMxf8bT1wOeRzgamxNmoTQclReMPnq7oqFweaOqkBxERFbSNDav/v9yrwz/FW0xjAPuLW2HGr7+++vwqnKaiV5OCOjdc+S8xJ0Ej4aEFV510jLA/7FJN80/DqpqlI/w58moHxdgUMiQL2F441j/M2kvCF/W6iAeQu376jQcCAzw29XeuWDcijdqnek3GL8NNEEz0f70r75xOJl/xSk7jVk2p4bklXbu8YGNIEsrc6McZ80zRivlRbIr4TsJLONO82DnP6+lNMidRH5JfqkgzzbHgVIjJRUT4EUoRDr63aB/Z2rUF7vT84T/wlzF0VaVLUEzegA1Sa7UyLQlS3YXcay0URsNjH+HHLm/YlRs/PFO+54RHgpmNGGOCLVNsvlP/yKjmOf38o2qGykRWFyPuJXNtPPnnYAl1V05v3HND6SccgcgqTO/W4j37duCmvzSk36r7EUSl5nHpWmQcBF5UJfhJNcvfaA85A+sRbS3PqFLbS8N7O1Wyn/dF7O8A6Ht+5vjkTc6FhPypgXed1FTVUZ63Mze9trCxink4fKiNi+vNeuP3/wevKHVuq1UDz5lxHVJLY+ndO6h2gUiBoZoTocVoUnOBWBpBnedYecKj/TRhPigSZxV+x2C0altLGOfYzyJP4mTpPQjKtJfDagFlk5PZZ2vrvrRS9ixwT8mC4ItRQ2FSy5tKJVOmfKLCNbexgQBxpsTRAua0DRzYDoKwXKI84VdeZl8byYxtfjOoHkTADP7Z//ZoW130Bn3kU6kLD63nWwPPBEPjqcOblkiMVVVhcm9z+NQhcYlm72b3foPyfpflzqTmZIKLfPE2hmKd7SlQbDr0hdZMIAHsI5oIW5KLRWMR8L5uFo5KilYnU2XkhHalc8IMb9+jx673uadXTZBL51fCSWa96qwFoYLq+ma3HC70PYuZHmla/oizjySU/nSbF0S7d58Yuf241Rf8kWvhh+6d3gqZvxUgU5wq7/YZvB4Ghz0PLfPIpF0UtEi/srP52JtF2PZK214MKs3cB2xh47Ea1g1q+WnYO06YID3AbswdqDFohh38L3JHU7rbICdBS1PhZC7erINFwH87XGeFPCc88yDvlL+W9KV3NEBE6KFLIpfNwS+oY7TuGFw9D2q3t1KXP9FQUUGVmNoRvrXozELNe7Y3z+Xwz/CTHRFpyRCAlyGyEhrUxucuiAvvgcIV+H0jvzxfGo86t30I2R7KaRi/8AUubKWMPDbiJJ6pcfAxMhVuVzITBPKdxlvBIt2cGgGqNCuM2hoyQDmH0kLAHD52eyP7xUNQLnGlZPS4kVluCq2cx8uLbEeZvbPj+aCcd3p5n7UqRKknftM092dkSPpk2uXxbp2OcTxvUOOnjWbgDuFhMEvK2xy17IagHKX/GU618Ix4DLt6xhUzLZiUFp7xEbz8l19bNwpSDo9AWOhFHDS51CAVMDlDP3ibWP1t5YqYta9OrzwD2uL4dZ71JLFMa1CxJiuLWpJBDb6qyJpi0qChisDBunYNp0Gm8TMZnnKMAguAZZXCts1UamhNBPVUyrKHcG0DEnpJQgvZ/LD8lG9RjqiVTEGof46Py0//bT0Msn3HEXBvjb7rRywCimBDw2NJfKGeVgednwbukdvo4TdAormgxKBTxL12EqiuaXAOi1YS+6mDT8s+kMADVnSiTVPzTMi0PXDt5RbXanEiAZ5/D+7VKL7h5WO2yR+o5EMWtxu6xUbefQcLjpbDqZRkVHHLIg5KsDY8uaoGpN+ecO/IvvZp4f2cz677xJFc2ddDGn3uR4GziHrm3TLDTiFt7qiuHNoS5vbr6x9OzrNtQuhb2DYzTwl9k5mKNJh+zSKw1tiGGDSUUXLJkhlF9YOvcROPKf19aJIYHocr/Nmna4VI8q8qGpF0ZDCWkUQ+TrbvyG31+2GOlOmCgtvb6qF03Uwx8PZ2vUddJOBnkere+i1GfhojotprkNDLzlpoK7fyRxWRZNF10+CDgQf0C1kWoYBFUNvughskOJmjBqa4myIodf2yasZXgWVxUovz9mAI0KbXTQE4Yjv7EaXiB1ho8/evT1kL/Y8RB4UVu6AOPYRaVINi+DI9m+F7femTmS4x3VJbXsJXSI7YFAZs7NjzCeg/RwrAdSQym0qUlFgwmMEc9IeGKO37u2EetAWFI+KnoRqvPFLr6F0jntE+O5bOK4GBhInE8r8a06pQqWyYHRVQpEExpHcIozXlygHffajoIjxd8zgy4Zs4hLuMt6bmrReQY8p3aOQ2S+Jf2fLxC/FW06P3TuxEgKo39iIWY7gxiRIpmQfInhmd+uu+0ry4mXkA3w+sOpYayu/On5XoRpncbdFm+9FKgtoNC84UERTm/Q6IDpB7GaJqz4qLa+hZbL+OWDJ1T+u+yoTx0fDDmd4Y37eJ9nvIbe+8fizeM5OoecUgX9UvfSaYt+HVY8so4USbInDUoz4FZpZW1eBLoeYe+Ut0QApTW6nvlfVA3+MlPsYr/CjVcLBuaBfGKpGHCeT8EXmLv6Gso4a4wDqiyrHwAEohJxcb1rItsY6nbUsbx4d0LrvesOSL5sZwZv2FUhpnSc8DeWOliRhSD+DJNGaC29cXGngKKEToW4NXmpKkQvDx+zMZYfXTv/Yfx9BWBmjiowONNlWzm6rCW3lJLhABF0Fxau2C+qr7V7v4RSKXOSgOiDaidqxzBi99lu+1gkmdMS5fTxLWttvM7+rEwWF68dvi/pTGeLUOvBCsIYZYVctDtQxn3iPyUNtVOMJIoH17p+mPr+RmrsQPzCFPmfthfWjYc15/QfPpQ4M4tsNKxT9MOarnP1192pvdSR4VyVlZZAi1jAIF4u0sfx/4foiFrkrHivsPGz+rjySomFHchKIHxHW8VtVpepz0tjrS41Yjqhe4a+3E5iaWdUdJDE0N1n0vJYXSqu4YrjLZbq0XCEavHn7NumNex7R8KF9jJUEi65fQ5L9XiOYKoHRs58TdkJZ6Dp5667JOprE0e2vUvEKs+0DgQ9ExhUmyaJd9/XsjAz9nY4IcSTe9GZ8d0foTitzkUDM3ACSCw5fSXmPTfb45JTI6+1Hpt5iLNfxdqcYbIOJnjWlXWr3zWoBZfMkmZIQ5d2bp+MnL4jwZ7gtTxeI/7JtEdnkTO/dpQqvZEmycAAGA5qVuhO+7hX3FX9yem3wuOH6CBBpV6KR5p4UWNYz1/5ATdAJXoi/zuFuvLHIFYxzGxq/cGXhtGDgMiBCCq4p+1aG35riCDpvloMjIPCr4b4VweG/IoqKkaBlHCFIHrkjG/OEdUcXNrue6tyvdzxLnBNbWcJcVHLgacgeF/3O3QZsNfpLtoTnPn1ys1QwAhwcASrBLs+ws+8MdmayZFkh4Pgi6Z3thLfzxCqu+7L37TibHAOihIpUq3F4bb8XUnz/TVHjsXJJqgIoB4IMiiOseBbAzL79uVNk9x0kfwtKRE4PNwFJo8m1mQCjAogp72W/m05FOT4GVht6pNoA11Rz9lhUHqzIwfvCokf+ySCEeunnNrstocH4c845cPYtqjeOtmqjdLd9Qz5U41FXBvQYJObuYdTFADl1TgaBY+dz7FElfxqdfpqdSQFQbiRi92mfzcgNe/cQ5G38NoLo1AllpmcvYGYR7Ck8S1aPgEv8xOdXv+WnR7GLzNcQMYe1PAnba/c4KjJSyOCPbewqeSFFX9Dee1fuyYdpuelW0u7yg8D7cHo8Noo57hTGzruHAzQAAA",
@@ -2909,7 +3104,15 @@ if (typeof ASANA_3D_EMOJIS !== 'undefined') {
   ASANA_3D_EMOJIS.orb = { key: 'orb', token: '3d:orb', label: 'Orbe IA 3D', src: "data:image/webp;base64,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" };
 }
 
+/* 2027 Executive 3D Porcelain & Gold Icons (Compass, Calendar, Crown) */
+if (typeof ASANA_3D_EMOJIS !== 'undefined') {
+  ASANA_3D_EMOJIS.compass = { id: "compass", token: "3d:compass", label: "Boussole 3D", src: "data:image/webp;base64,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" };
+  ASANA_3D_EMOJIS.calendar = { id: "calendar", token: "3d:calendar", label: "Calendrier 3D", src: "data:image/webp;base64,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" };
+  ASANA_3D_EMOJIS.crown = { id: "crown", token: "3d:crown", label: "Couronne 3D", src: "data:image/webp;base64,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" };
+}
 
+
+/* === data.js === */
 /* ==========================================================================
    ASANA — Complete Data Layer, IndexedDB Storage, Templates & Valentin's Seed
    ========================================================================== */
@@ -3665,6 +3868,7 @@ const AsanaDB = (() => {
 })();
 
 
+/* === engine3d.js === */
 /* ==========================================================================
    ASANA — 2026 Porcelain-Studio 3D Visualization Engine (Zero Dependencies)
    Renders museum-grade architectural 3D prisms, bevel specular highlights,
@@ -4394,6 +4598,7 @@ const Asana3D = (() => {
 })();
 
 
+/* === celebrate.js === */
 /* ==========================================================================
    ASANA — 2026 Visceral Task Completion & Celebration Creature Engine
    Hand-crafted vector Asana Celebration Creatures (Licorne, Narval, Phénix,
@@ -4981,6 +5186,7 @@ const AsanaCelebrate = (() => {
 })();
 
 
+/* === views.js === */
 /* ==========================================================================
    ASANA — 2026 High-Craft Human View Renderers
    Unified SVG Iconography, French Natural Dates, Home "Focus du jour" Hero
@@ -5536,6 +5742,26 @@ function buildDynamicGroups(state, tasks, groupBy, scope, project = null) {
 /* ==========================================================================
    1. HOME VIEW (Accueil — Executive Focus Hero + Projets + Mes tâches + 3D + Team)
    ========================================================================== */
+function getFirstOpenSubtask(task) {
+  if (!task || !Array.isArray(task.subtasks)) return null;
+  for (const s of task.subtasks) {
+    if (!s.completed) return s;
+  }
+  return null;
+}
+
+function rankTasksForCompass(tasks) {
+  return tasks.slice().sort((a, b) => {
+    const am = a.isMit ? 0 : 1, bm = b.isMit ? 0 : 1;
+    if (am !== bm) return am - bm;
+    const ao = isOverdue(a.dueDate, false) ? 0 : 1, bo = isOverdue(b.dueDate, false) ? 0 : 1;
+    if (ao !== bo) return ao - bo;
+    const pr = getPrio(a.priority).rank - getPrio(b.priority).rank;
+    if (pr !== 0) return pr;
+    return (a.dueDate || '9999-99-99').localeCompare(b.dueDate || '9999-99-99');
+  });
+}
+
 function renderHomeView(state, ui) {
   const me = getUser(state, state.currentUserId) || state.users[0];
   const firstName = (me?.name || 'Valentin').split(' ')[0];
@@ -5550,15 +5776,13 @@ function renderHomeView(state, ui) {
   const todayCount = openTasks.filter(t => isDueToday(t.dueDate, false)).length;
   const weekCount = openTasks.filter(t => isDueThisWeek(t.dueDate, false)).length;
 
-  // Smart #1 Priority Task ("QUOI faire maintenant")
-  const topFocusTask = openTasks.slice().sort((a, b) => {
-    const ao = isOverdue(a.dueDate, false) ? 0 : 1, bo = isOverdue(b.dueDate, false) ? 0 : 1;
-    if (ao !== bo) return ao - bo;
-    const pr = getPrio(a.priority).rank - getPrio(b.priority).rank;
-    if (pr !== 0) return pr;
-    return (a.dueDate || '9999-99-99').localeCompare(b.dueDate || '9999-99-99');
-  })[0] || null;
+  // Smart Action Compass ("QUOI · QUAND · OÙ · COMMENT")
+  const rankedFocus = rankTasksForCompass(openTasks);
+  const focusCap = Math.min(rankedFocus.length, 6);
+  const compassIdx = focusCap > 0 ? ((ui.compassSkipOffset || 0) % focusCap) : 0;
+  const topFocusTask = rankedFocus[compassIdx] || null;
   const topFocusProj = topFocusTask?.projectLinks?.[0] ? state.projects.find(p => p.id === topFocusTask.projectLinks[0].projectId) : null;
+  const topFocusSub = getFirstOpenSubtask(topFocusTask);
 
   const todayIso = todayIsoStr();
   const dailyDone = state.dailyWins?.date === todayIso ? (state.dailyWins.count || 0) : 0;
@@ -5599,14 +5823,14 @@ function renderHomeView(state, ui) {
         </div>
 
         ${showFocus ? `
-        <!-- EXECUTIVE "FOCUS DU JOUR" CARD — QUOI / QUAND / OÙ + BESPOKE 2026 STUDIO ARTWORK -->
+        <!-- EXECUTIVE "FOCUS DU JOUR" CARD — QUOI / QUAND / OÙ / COMMENT + BESPOKE 2027 STUDIO ART -->
         <section class="as-focus-hero grid grid-cols-1 lg:grid-cols-12">
           <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-wider text-[var(--stage-ink)]">
-                  ${studioEmoji3d('flame', 20)}
-                  <span>Plan d'action du jour • Quoi, Quand, Où</span>
+                  ${studioEmoji3d('compass', 22)}
+                  <span>Plan d'action du jour • Quoi, Quand, Où, Comment</span>
                 </span>
                 <!-- QUAND quick filters -->
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -5622,7 +5846,7 @@ function renderHomeView(state, ui) {
                 </div>
               </div>
 
-              <!-- QUOI : Priorité #1 immédiate + Mode Focus 1-clic -->
+              <!-- QUOI + COMMENT : Priorité #1 immédiate + Sous-étape + Mode Focus + Passer -->
               ${topFocusTask ? `
                 <div data-open-task="${esc(topFocusTask.id)}" class="p-3.5 rounded-xl bg-[var(--stage-card)] border border-[var(--stage-border)] hover:border-[var(--asana-blue)] shadow-sm flex items-start gap-3 cursor-pointer transition group">
                   <button class="as-check !w-[20px] !h-[20px] mt-0.5" data-toggle-task="${esc(topFocusTask.id)}" title="Valider maintenant">
@@ -5630,15 +5854,26 @@ function renderHomeView(state, ui) {
                   </button>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-[11px] font-semibold uppercase tracking-wide text-[var(--asana-blue)]">Priorité n°1 à traiter</span>
+                      <span class="text-[11px] font-semibold uppercase tracking-wide text-[var(--asana-blue)]">Priorité n°${compassIdx + 1} à traiter</span>
                       ${topFocusTask.dueDate ? `<span class="text-[11.5px] font-medium ${isOverdue(topFocusTask.dueDate, false) ? 'text-[#dc2626]' : 'text-[var(--stage-muted)]'}">• ${esc(formatAsanaDate(topFocusTask.dueDate, false).text)}</span>` : ''}
+                      ${topFocusTask.duration ? `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-[var(--stage-subtle)] text-[var(--stage-muted)] tabular-nums">${esc(topFocusTask.duration)}</span>` : ''}
                       ${topFocusProj ? `<span data-stop-open="1" data-open-project="${esc(topFocusProj.id)}" class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-ink)] hover:border-[var(--asana-blue)]"><span class="w-2 h-2 rounded-sm" style="background:${getProjColor(topFocusProj.color).bg};"></span>${esc(topFocusProj.name)}</span>` : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] text-[var(--stage-muted)]">Mes tâches</span>`}
                     </div>
                     <div class="text-[14.5px] font-semibold text-[var(--stage-ink)] mt-1 leading-snug line-clamp-2 group-hover:text-[var(--asana-blue)] transition">${esc(getTaskFirstLine(topFocusTask.title))}</div>
+                    ${topFocusSub ? `
+                      <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[12px] text-[var(--stage-ink)] max-w-full" data-stop-open="1">
+                        <button type="button" class="as-check !w-[14px] !h-[14px] shrink-0" data-toggle-subtask-parent="${esc(topFocusTask.id)}" data-toggle-subtask-id="${esc(topFocusSub.id)}" data-tip="Valider cette étape">${uiIcon('check', 8)}</button>
+                        <span class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)] shrink-0">Comment :</span>
+                        <span class="truncate font-medium">${esc(getTaskFirstLine(topFocusSub.title))}</span>
+                      </div>
+                    ` : ''}
                   </div>
                   <div class="flex flex-col items-end gap-1.5 shrink-0" data-stop-open="1">
                     <span class="as-prio ${getPrio(topFocusTask.priority).cls} !h-[22px] !text-[11px] !px-2.5 hidden sm:inline-flex">${esc(getPrio(topFocusTask.priority).short)}</span>
-                    <button type="button" data-open-focus="${esc(topFocusTask.id)}" class="as-btn-outline !h-7 !px-2.5 text-[11.5px] !text-[var(--asana-blue)] !border-[#c8daf8] hover:!bg-[#eef4fc]" title="Lancer une session chronométrée sans distraction">${uiIcon('focus', 12)}<span>Mode Focus</span></button>
+                    <div class="flex items-center gap-1">
+                      <button type="button" data-open-focus="${esc(topFocusTask.id)}" class="as-btn-outline !h-7 !px-2.5 text-[11.5px] !text-[var(--asana-blue)] !border-[#c8daf8] hover:!bg-[#eef4fc]" title="Lancer une session chronométrée sans distraction">${uiIcon('focus', 12)}<span>Focus</span></button>
+                      ${focusCap > 1 ? `<button type="button" data-compass-next="1" class="as-btn-ghost !h-7 !px-2 text-[11.5px]" data-tip="Voir la priorité suivante">Suivante →</button>` : ''}
+                    </div>
                   </div>
                 </div>
               ` : `
@@ -5986,8 +6221,8 @@ function renderStandardColCell(state, ui, task, colKey, projBadges) {
           ${task.recurrence && task.recurrence !== 'none' ? `<span data-tip="Tâche récurrente" class="text-[var(--stage-muted)] shrink-0">${uiIcon('repeat', 12)}</span>` : ''}
         </div>
         ${hasDate
-          ? `<button type="button" class="as-cell-clear" data-quick-clear-field="dueDate" data-task-id="${tid}" data-tip="Retirer" aria-label="Retirer l'échéance">${uiIcon('close', 12)}</button>`
-          : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-quick-set-today="${tid}" data-tip="Planifier aujourd'hui">Auj.</button></span>`}
+          ? `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick !px-1.5" data-quick-shift-day="${tid}" data-tip="Décaler d'un jour (+1j)">+1j</button></span><button type="button" class="as-cell-clear" data-quick-clear-field="dueDate" data-task-id="${tid}" data-tip="Retirer" aria-label="Retirer l'échéance">${uiIcon('close', 12)}</button>`
+          : `<span class="as-cell-quick-wrap"><button type="button" class="as-cell-quick" data-quick-set-today="${tid}" data-tip="Planifier aujourd'hui">Auj.</button><button type="button" class="as-cell-quick" data-quick-set-tomorrow="${tid}" data-tip="Planifier demain">Dem.</button></span>`}
       </div>`;
   }
   if (colKey === 'priority') {
@@ -5999,7 +6234,13 @@ function renderStandardColCell(state, ui, task, colKey, projBadges) {
           <span class="truncate">${esc(prio.label)}</span>
           <span class="ml-1 text-[10px] opacity-80 shrink-0">▾</span>
         </button>
-        ${hasPrio ? `<button type="button" class="as-cell-clear" data-quick-clear-field="priority" data-task-id="${tid}" data-tip="Retirer" aria-label="Retirer la priorité">${uiIcon('close', 12)}</button>` : ''}
+        ${hasPrio
+          ? `<button type="button" class="as-cell-clear" data-quick-clear-field="priority" data-task-id="${tid}" data-tip="Retirer" aria-label="Retirer la priorité">${uiIcon('close', 12)}</button>`
+          : `<span class="as-cell-quick-wrap">
+              <button type="button" class="as-prio-dot-btn" style="background:#dc2626;" data-quick-set-prio="urgent" data-task-id="${tid}" data-tip="Priorité : Urgent et important" aria-label="Urgent"></button>
+              <button type="button" class="as-prio-dot-btn" style="background:#ea580c;" data-quick-set-prio="important" data-task-id="${tid}" data-tip="Priorité : Important" aria-label="Important"></button>
+              <button type="button" class="as-prio-dot-btn" style="background:#16a34a;" data-quick-set-prio="low" data-task-id="${tid}" data-tip="Priorité : Faible" aria-label="Faible"></button>
+            </span>`}
       </div>`;
   }
   if (colKey === 'assignee') {
@@ -6041,6 +6282,9 @@ function renderStandardColCell(state, ui, task, colKey, projBadges) {
               <button type="button" class="as-chip-clear" data-quick-unlink-proj="${esc(p.id)}" data-task-id="${tid}" data-tip="Retirer du projet">${uiIcon('close', 9)}</button>
             </span>`).join('')}
         </div>
+        <span class="as-cell-quick-wrap">
+          <button type="button" class="as-cell-quick" data-open-proj-link-menu="${tid}" data-tip="${projBadges.length ? 'Gérer les projets liés' : 'Assigner à un projet / business'}">${projBadges.length ? '+' : '+ Projet'}</button>
+        </span>
       </div>`;
   }
   return '<div></div>';
@@ -6316,7 +6560,10 @@ function renderCalendarView(state, ui, tasks, context) {
       <div class="max-w-[1340px] mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
           <div class="flex flex-wrap items-center gap-2.5">
-            <h2 class="text-[16px] font-semibold text-[var(--stage-ink)]">${headerTitle}</h2>
+            <div class="flex items-center gap-2">
+              ${studioEmoji3d('calendar', 24)}
+              <h2 class="text-[16px] font-semibold text-[var(--stage-ink)]">${headerTitle}</h2>
+            </div>
             <div class="flex items-center gap-1">
               <button type="button" class="as-btn-outline !h-7 !px-2 text-xs" data-cal-nav="-1" data-tip="Précédent">‹</button>
               <button type="button" class="as-btn-outline !h-7 !px-2.5 text-xs" data-cal-nav="0">Aujourd'hui</button>
@@ -6727,15 +6974,13 @@ function renderMyTasksView(state, ui) {
   const todayMins = todayMine.reduce((acc, t) => acc + parseDurationToMinutes(t.duration), 0);
   const todayDurLabel = formatTotalMinutesShort(todayMins);
 
-  const topFocusTask = openMine.slice().sort((a, b) => {
-    const am = a.isMit ? 0 : 1, bm = b.isMit ? 0 : 1;
-    if (am !== bm) return am - bm;
-    const ao = isOverdue(a.dueDate, false) ? 0 : 1, bo = isOverdue(b.dueDate, false) ? 0 : 1;
-    if (ao !== bo) return ao - bo;
-    const pr = getPrio(a.priority).rank - getPrio(b.priority).rank;
-    if (pr !== 0) return pr;
-    return (a.dueDate || '9999-99-99').localeCompare(b.dueDate || '9999-99-99');
-  })[0] || null;
+  const rankedMine = rankTasksForCompass(openMine);
+  const compassCap = Math.min(rankedMine.length, 6);
+  const compassIdx = compassCap > 0 ? ((ui.compassSkipOffset || 0) % compassCap) : 0;
+  const topFocusTask = rankedMine[compassIdx] || null;
+  const topFocusProj = topFocusTask?.projectLinks?.[0] ? state.projects.find(p => p.id === topFocusTask.projectLinks[0].projectId) : null;
+  const topFocusSub = getFirstOpenSubtask(topFocusTask);
+  const topFocusDf = topFocusTask ? formatAsanaDate(topFocusTask.dueDate, false) : null;
 
   const now = new Date();
   const hr = now.getHours();
@@ -6809,7 +7054,7 @@ function renderMyTasksView(state, ui) {
         </div>
       </div>
 
-      <!-- COLLAPSIBLE MORNING BRIEFING HUD (Founder Morning Cockpit — Zero Clutter) -->
+      <!-- COLLAPSIBLE MORNING BRIEFING HUD + EXECUTIVE ACTION COMPASS (Quoi · Quand · Où · Comment) -->
       ${briefingOpen && !['knowledge', 'planning'].includes(subView) ? `
         <div class="as-briefing-bar">
           <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -6848,14 +7093,57 @@ function renderMyTasksView(state, ui) {
               </button>
             </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${topFocusTask ? `
-                <button type="button" data-open-focus="${esc(topFocusTask.id)}" class="as-btn-blue !h-[29px] !px-3 text-[12px]" data-tip="Lancer votre priorité n°1 en Mode Focus sans distraction">
-                  ${uiIcon('focus', 12)}<span class="max-w-[160px] truncate">Focus : ${esc(getTaskFirstLine(topFocusTask.title))}</span>
-                </button>
-              ` : ''}
+            <div class="hidden sm:flex items-center gap-1.5 shrink-0">
+              <button type="button" data-mytasks-tab="planning" class="as-briefing-pill !h-[28px] !text-[11.5px]" data-tip="Organiser vos créneaux horaires du jour">
+                ${uiIcon('clock', 12)}<span>Planning du jour</span>
+              </button>
             </div>
           </div>
+
+          <!-- LIVE EXECUTIVE ACTION COMPASS : QUOI · QUAND · OÙ · COMMENT -->
+          ${topFocusTask ? `
+            <div class="as-compass-strip mt-2">
+              <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 shrink-0">
+                  ${studioEmoji3d('compass', 20)}
+                  <span class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--asana-blue)]">Cap${compassIdx > 0 ? ` #${compassIdx + 1}` : ''}</span>
+                </span>
+                <button type="button" class="as-check !w-[16px] !h-[16px] shrink-0" data-toggle-task="${esc(topFocusTask.id)}" data-tip="Valider maintenant">${uiIcon('check', 9)}</button>
+                <button type="button" data-open-task="${esc(topFocusTask.id)}" class="text-[13px] font-semibold text-[var(--stage-ink)] hover:text-[var(--asana-blue)] truncate max-w-[340px] bg-transparent border-none p-0 cursor-pointer text-left">
+                  ${esc(getTaskFirstLine(topFocusTask.title))}
+                </button>
+                ${topFocusProj ? `
+                  <button type="button" data-open-project="${esc(topFocusProj.id)}" class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-ink)] hover:border-[var(--asana-blue)] cursor-pointer shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-sm shrink-0" style="background:${getProjColor(topFocusProj.color).bg};"></span>
+                    <span class="max-w-[110px] truncate">${esc(topFocusProj.name)}</span>
+                  </button>` : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] text-[var(--stage-muted)] shrink-0">Perso</span>`}
+                ${topFocusDf && !topFocusDf.isEmpty ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${topFocusDf.cls === 'is-overdue' ? 'bg-[#fef2f2] text-[#dc2626]' : topFocusDf.cls === 'is-today' ? 'bg-[#ecfdf5] text-[#15803d]' : 'bg-[var(--stage-subtle)] text-[var(--stage-muted)]'}">${esc(topFocusDf.text)}</span>` : ''}
+                ${topFocusTask.duration ? `<span class="text-[11px] font-medium text-[var(--stage-muted)] tabular-nums shrink-0">• ${esc(topFocusTask.duration)}</span>` : ''}
+                ${topFocusSub ? `
+                  <span class="inline-flex items-center gap-1.5 text-[11.5px] px-2 py-0.5 rounded-md bg-[var(--stage-selected)]/70 border border-[var(--asana-blue)]/20 text-[var(--stage-ink)] max-w-[260px] shrink-0">
+                    <button type="button" class="as-check !w-[13px] !h-[13px] shrink-0" data-toggle-subtask-parent="${esc(topFocusTask.id)}" data-toggle-subtask-id="${esc(topFocusSub.id)}" data-tip="Valider cette étape">${uiIcon('check', 8)}</button>
+                    <span class="text-[10px] font-bold uppercase text-[var(--asana-blue)] shrink-0">Étape :</span>
+                    <span class="truncate">${esc(getTaskFirstLine(topFocusSub.title))}</span>
+                  </span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-open-focus="${esc(topFocusTask.id)}" class="as-btn-blue !h-[26px] !px-2.5 text-[11.5px]" data-tip="Démarrer une session Focus sans distraction">
+                  ${uiIcon('focus', 11)}<span>Focus</span>
+                </button>
+                ${compassCap > 1 ? `
+                  <button type="button" data-compass-next="1" class="as-btn-outline !h-[26px] !px-2 text-[11.5px]" data-tip="Passer à la priorité suivante">
+                    <span>Suivante →</span>
+                  </button>` : ''}
+              </div>
+            </div>
+          ` : `
+            <div class="as-compass-strip mt-2 !border-[#bbf7d0] !bg-[#f0fdf4]/70">
+              <div class="flex items-center gap-2 text-[12.5px] font-semibold text-[#15803d]">
+                ${studioEmoji3d('trophy', 20)}
+                <span>Toutes vos priorités sont validées — cap libre pour la suite !</span>
+              </div>
+            </div>
+          `}
 
           ${mitMine.length ? `
             <div class="mt-2 pt-2 border-t border-[var(--stage-grid)]/70 flex flex-wrap items-center gap-2">
@@ -7043,20 +7331,93 @@ function renderToolbar(state, ui, context) {
 }
 
 /* ==========================================================================
-   6. PROJETS DIRECTORY
+   6. PROJETS DIRECTORY — EXECUTIVE MULTI-BUSINESS COMMAND CENTER (2027)
    ========================================================================== */
+function getProjectPriorityTask(state, projectId) {
+  const open = getProjectTasks(state, projectId).filter(t => !t.completed);
+  if (!open.length) return null;
+  return open.slice().sort((a, b) => {
+    const am = a.isMit ? 0 : 1, bm = b.isMit ? 0 : 1;
+    if (am !== bm) return am - bm;
+    const ao = isOverdue(a.dueDate, false) ? 0 : 1, bo = isOverdue(b.dueDate, false) ? 0 : 1;
+    if (ao !== bo) return ao - bo;
+    const pr = getPrio(a.priority).rank - getPrio(b.priority).rank;
+    if (pr !== 0) return pr;
+    return (a.dueDate || '9999-99-99').localeCompare(b.dueDate || '9999-99-99');
+  })[0];
+}
+
 function renderProjectsDirectory(state, ui) {
-  const q = (ui.projectSearch || '').trim().toLowerCase(), showArchived = !!ui.showArchivedProjects;
-  const list = state.projects.filter(p => (showArchived ? p.archived : !p.archived) && (!q || `${p.emoji || ''} ${p.name}`.toLowerCase().includes(q)));
+  const q = (ui.projectSearch || '').trim().toLowerCase();
+  const statusFilter = ui.showArchivedProjects ? 'archived' : (ui.projectStatusFilter || 'all');
+  const sortMode = ui.projectSort || 'urgency';
+  const viewMode = ui.projectViewMode || 'cards';
+
+  const activeAll = state.projects.filter(p => !p.archived);
+  const archivedAll = state.projects.filter(p => p.archived);
+
+  // Enrich projects with live metrics once
+  const enriched = state.projects.map(p => {
+    const pts = getProjectTasks(state, p.id);
+    const done = pts.filter(t => t.completed).length;
+    const open = pts.length - done;
+    const overdue = pts.filter(t => isOverdue(t.dueDate, t.completed)).length;
+    const urgent = pts.filter(t => !t.completed && t.priority === 'urgent').length;
+    const pct = pts.length ? Math.round((done / pts.length) * 100) : 0;
+    const nextTask = getProjectPriorityTask(state, p.id);
+    const isAtRisk = overdue > 0 || p.status === 'at_risk' || p.status === 'off_track';
+    return { p, pts, done, open, overdue, urgent, pct, nextTask, isAtRisk };
+  });
+
+  const activeMetrics = enriched.filter(x => !x.p.archived);
+  const totalOpen = activeMetrics.reduce((s, x) => s + x.open, 0);
+  const totalDone = activeMetrics.reduce((s, x) => s + x.done, 0);
+  const totalOverdue = activeMetrics.reduce((s, x) => s + x.overdue, 0);
+  const favCount = activeMetrics.filter(x => x.p.favorite).length;
+  const riskCount = activeMetrics.filter(x => x.isAtRisk).length;
+  const avgPct = activeMetrics.length ? Math.round(activeMetrics.reduce((s, x) => s + x.pct, 0) / activeMetrics.length) : 0;
+
+  let list = enriched.filter(({ p, isAtRisk }) => {
+    if (statusFilter === 'archived') { if (!p.archived) return false; }
+    else {
+      if (p.archived) return false;
+      if (statusFilter === 'favorites' && !p.favorite) return false;
+      if (statusFilter === 'on_track' && (p.status !== 'on_track' || isAtRisk)) return false;
+      if (statusFilter === 'at_risk' && !isAtRisk) return false;
+    }
+    if (!q) return true;
+    return `${p.emoji || ''} ${p.name} ${p.description || ''}`.toLowerCase().includes(q);
+  });
+
+  list.sort((a, b) => {
+    if (sortMode === 'favorite') {
+      if (!!a.p.favorite !== !!b.p.favorite) return a.p.favorite ? -1 : 1;
+      return a.p.name.localeCompare(b.p.name, 'fr');
+    }
+    if (sortMode === 'progress') {
+      if (b.pct !== a.pct) return b.pct - a.pct;
+      return a.p.name.localeCompare(b.p.name, 'fr');
+    }
+    if (sortMode === 'name') {
+      return a.p.name.localeCompare(b.p.name, 'fr');
+    }
+    // Default 'urgency': overdue -> urgent -> favorites -> open tasks
+    if (b.overdue !== a.overdue) return b.overdue - a.overdue;
+    if (b.urgent !== a.urgent) return b.urgent - a.urgent;
+    if (!!a.p.favorite !== !!b.p.favorite) return a.p.favorite ? -1 : 1;
+    return b.open - a.open;
+  });
+
   return `
-    <div class="as-scroll as-canvas px-6 py-6 as-view-enter">
-      <div class="max-w-5xl mx-auto space-y-5">
+    <div class="as-scroll as-canvas px-5 sm:px-8 py-6 as-view-enter">
+      <div class="max-w-6xl mx-auto space-y-5">
+        <!-- Executive Header -->
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            ${studioEmoji3d('rocket', 30)}
+            ${studioEmoji3d('crown', 34)}
             <div>
-              <h1 class="text-[21px] font-semibold text-[var(--stage-ink)]">Projets</h1>
-              <p class="text-[12.5px] text-[var(--stage-muted)]">Tous vos sites, business et chantiers réunis au même endroit.</p>
+              <h1 class="text-[22px] font-semibold tracking-tight text-[var(--stage-ink)] leading-tight">Projets &amp; Business</h1>
+              <p class="text-[12.5px] text-[var(--stage-muted)]">Tous vos sites, business et chantiers — triés par priorité, avec prochaine action immédiate.</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -7064,41 +7425,232 @@ function renderProjectsDirectory(state, ui) {
             <button class="as-btn-blue" data-action="open-new-project">${uiIcon('plus', 13)}<span>Créer un projet</span></button>
           </div>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <input type="text" value="${esc(ui.projectSearch || '')}" data-project-search="1" placeholder="Trouver un projet..." class="as-input flex-1 min-w-[220px] !rounded-full !px-4 !bg-[var(--stage-card)] shadow-sm" />
-          <div class="flex items-center gap-1.5">
-            <button class="as-btn-ghost text-xs ${!showArchived ? 'active-filter' : ''}" data-toggle-archived="0">Actifs (${state.projects.filter(p => !p.archived).length})</button>
-            <button class="as-btn-ghost text-xs ${showArchived ? 'active-filter' : ''}" data-toggle-archived="1">Archivés (${state.projects.filter(p => p.archived).length})</button>
+
+        <!-- 4 Executive Portfolio KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="as-card px-4 py-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Business actifs</div>
+              <div class="text-[20px] font-bold text-[var(--stage-ink)] tabular-nums mt-0.5">${activeAll.length}</div>
+              <div class="text-[11.5px] text-[var(--stage-muted)]">${favCount} en favori${favCount > 1 ? 's' : ''} ★</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl bg-[var(--stage-selected)] text-[var(--asana-blue)] flex items-center justify-center shrink-0">${uiIcon('folder', 17)}</span>
+          </div>
+
+          <div class="as-card px-4 py-3 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Avancement moyen</div>
+              <div class="text-[20px] font-bold text-[var(--stage-ink)] tabular-nums mt-0.5">${avgPct}%</div>
+              <div class="mt-1.5 h-1.5 w-full rounded-full bg-[var(--stage-grid)] overflow-hidden">
+                <div class="h-full rounded-full bg-[#20aa77] transition-all" style="width:${avgPct}%;"></div>
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-xl bg-[#ecfdf5] text-[#15803d] flex items-center justify-center shrink-0">${uiIcon('activity', 17)}</span>
+          </div>
+
+          <button type="button" data-proj-status-filter="${statusFilter === 'at_risk' ? 'all' : 'at_risk'}"
+                  class="as-card px-4 py-3 flex items-center justify-between gap-2 text-left cursor-pointer hover:border-[var(--asana-blue)] transition ${statusFilter === 'at_risk' ? '!border-[#dc2626] ring-1 ring-[#dc2626]/20' : ''}">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Retards &amp; alertes</div>
+              <div class="text-[20px] font-bold tabular-nums mt-0.5 ${totalOverdue > 0 ? 'text-[#dc2626]' : 'text-[#15803d]'}">${totalOverdue}</div>
+              <div class="text-[11.5px] text-[var(--stage-muted)]">${riskCount > 0 ? `${riskCount} projet${riskCount > 1 ? 's' : ''} à surveiller` : 'Tout est dans les temps'}</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${totalOverdue > 0 ? 'bg-[#fef2f2] text-[#dc2626]' : 'bg-[#ecfdf5] text-[#15803d]'}">${uiIcon('flag', 17)}</span>
+          </button>
+
+          <div class="as-card px-4 py-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Charge globale</div>
+              <div class="text-[20px] font-bold text-[var(--stage-ink)] tabular-nums mt-0.5">${totalOpen} <span class="text-[12px] font-medium text-[var(--stage-muted)]">rest.</span></div>
+              <div class="text-[11.5px] text-[var(--stage-muted)] tabular-nums">${totalDone} validée${totalDone > 1 ? 's' : ''}</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl bg-[var(--stage-subtle)] text-[var(--stage-ink)] flex items-center justify-center shrink-0">${uiIcon('checkSquare', 17)}</span>
           </div>
         </div>
-        <div class="as-card overflow-hidden">
-          <div class="grid grid-cols-12 px-4 py-2.5 text-[12px] font-medium text-[var(--stage-muted)] bg-[var(--stage-subtle)] border-b border-[var(--stage-grid)]">
-            <div class="col-span-5">Nom</div><div class="col-span-2">Membres</div><div class="col-span-2">Statut</div><div class="col-span-2">Avancement</div><div class="col-span-1 text-right"></div>
+
+        <!-- Smart Filter, Sort & View Switcher Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="relative flex-1 min-w-[220px] max-w-md">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--stage-muted)] pointer-events-none">${uiIcon('search', 14)}</span>
+            <input type="text" value="${esc(ui.projectSearch || '')}" data-project-search="1" placeholder="Trouver un projet ou business…"
+                   class="as-input w-full !rounded-full !pl-9 !pr-4 !bg-[var(--stage-card)] shadow-sm" />
           </div>
-          <div class="divide-y divide-[var(--stage-grid)]">
-            ${list.length ? list.map(p => {
-              const pts = getProjectTasks(state, p.id), done = pts.filter(t => t.completed).length, pct = pts.length ? Math.round((done / pts.length) * 100) : 0, st = getStatus(p.status);
-              return `
-                <div class="grid grid-cols-12 items-center px-4 py-3.5 hover:bg-[var(--stage-subtle)] cursor-pointer transition" data-open-project="${esc(p.id)}">
-                  <div class="col-span-5 flex items-center gap-3 min-w-0 pr-3">
-                    ${projBadgeHtml(p, 36)}
-                    <div class="min-w-0">
-                      <div class="text-[13.5px] font-semibold text-[var(--stage-ink)] truncate flex items-center gap-1.5">${p.emoji ? renderEmoji(p.emoji, 16) : ''}<span class="truncate">${esc(p.name)}</span></div>
-                      <div class="text-[11.5px] text-[var(--stage-muted)]">Déjà membre • ${pts.length} tâche${pts.length > 1 ? 's' : ''}</div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${[
+              { id: 'all', label: `Actifs (${activeAll.length})` },
+              { id: 'favorites', label: `Favoris ★ (${favCount})` },
+              { id: 'on_track', label: 'En bonne voie' },
+              { id: 'at_risk', label: `À risque${riskCount > 0 ? ` (${riskCount})` : ''}` },
+              { id: 'archived', label: `Archivés (${archivedAll.length})` }
+            ].map(f => `
+              <button type="button" data-proj-status-filter="${f.id}"
+                      class="as-briefing-pill !h-[30px] !text-[11.5px] ${f.id === 'at_risk' && riskCount > 0 ? 'overdue' : ''} ${statusFilter === f.id ? 'active' : ''}">
+                ${f.label}
+              </button>`).join('')}
+
+            <select data-project-sort="1" class="as-input !h-[30px] !py-0 !px-2.5 text-[11.5px] font-medium cursor-pointer !bg-[var(--stage-card)]">
+              <option value="urgency" ${sortMode === 'urgency' ? 'selected' : ''}>Tri : Urgence &amp; Retards</option>
+              <option value="favorite" ${sortMode === 'favorite' ? 'selected' : ''}>Tri : Favoris d'abord</option>
+              <option value="progress" ${sortMode === 'progress' ? 'selected' : ''}>Tri : Avancement %</option>
+              <option value="name" ${sortMode === 'name' ? 'selected' : ''}>Tri : Nom (A–Z)</option>
+            </select>
+
+            <div class="inline-flex items-center p-0.5 rounded-lg bg-[var(--stage-subtle)] border border-[var(--stage-border)]">
+              <button type="button" data-project-view-mode="cards" class="h-[26px] px-2.5 rounded-md text-[11.5px] font-semibold cursor-pointer transition ${viewMode === 'cards' ? 'bg-[var(--stage-card)] text-[var(--stage-ink)] shadow-sm' : 'text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">Cartes</button>
+              <button type="button" data-project-view-mode="list" class="h-[26px] px-2.5 rounded-md text-[11.5px] font-semibold cursor-pointer transition ${viewMode === 'list' ? 'bg-[var(--stage-card)] text-[var(--stage-ink)] shadow-sm' : 'text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">Tableau</button>
+            </div>
+          </div>
+        </div>
+
+        ${viewMode === 'cards' ? `
+          <!-- PREMIUM BUSINESS CARDS GRID -->
+          ${list.length ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              ${list.map(({ p, pts, done, open, overdue, pct, nextTask }) => {
+                const col = getProjColor(p.color);
+                const st = getStatus(p.status);
+                const isQuickAdding = ui.projCardQuickAddId === p.id;
+                const nextDf = nextTask ? formatAsanaDate(nextTask.dueDate, false) : null;
+                return `
+                  <article class="as-proj-card as-card overflow-hidden flex flex-col justify-between cursor-pointer group" data-open-project="${esc(p.id)}">
+                    <div>
+                      <div class="h-[3.5px] w-full" style="background:${col.bg};"></div>
+                      <div class="p-4 pb-3 space-y-3 relative">
+                        <!-- Zero-Click Hover Action Bar -->
+                        <div class="as-proj-card-hover-acts" data-stop-open="1">
+                          <button type="button" class="as-cell-quick !h-[24px] !px-2 !text-[11px]" data-proj-card-quick-add="${esc(p.id)}" data-tip="Ajouter une tâche directement dans ce business">
+                            ${uiIcon('plus', 11)}<span>Tâche</span>
+                          </button>
+                          <button type="button" class="as-row-act-btn" data-open-presentation="${esc(p.id)}" data-tip="Portail Client / Présentation">${uiIcon('present', 13)}</button>
+                          <button type="button" class="as-row-act-btn ${p.favorite ? '!text-[#f59e0b]' : ''}" data-star-project="${esc(p.id)}" data-tip="${p.favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${p.favorite ? uiIcon('starFilled', 13) : uiIcon('star', 13)}</button>
+                          <button type="button" class="as-row-act-btn" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="dir_card" data-tip="Plus d'actions">${uiIcon('more', 13)}</button>
+                        </div>
+
+                        <div class="flex items-start gap-3 pr-6">
+                          ${projBadgeHtml(p, 40)}
+                          <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                              ${p.emoji ? renderEmoji(p.emoji, 17) : ''}
+                              <h2 class="text-[15px] font-semibold text-[var(--stage-ink)] truncate group-hover:text-[var(--asana-blue)] transition">${esc(p.name)}</h2>
+                              ${p.favorite ? `<span class="text-[#f59e0b] shrink-0">${uiIcon('starFilled', 12)}</span>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                              <span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-ink)]">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background:${st.color};"></span>${esc(st.label)}
+                              </span>
+                              ${overdue > 0
+                                ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626] border border-[#fecaca] tabular-nums">${overdue} en retard</span>`
+                                : open === 0 && pts.length > 0
+                                  ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#ecfdf5] text-[#15803d] border border-[#bbf7d0]">Terminé ✓</span>`
+                                  : ''}
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Progress Health Bar -->
+                        <div class="space-y-1">
+                          <div class="flex items-center justify-between text-[11.5px] tabular-nums">
+                            <span class="text-[var(--stage-muted)]">${done}/${pts.length} tâche${pts.length > 1 ? 's' : ''}</span>
+                            <span class="font-semibold text-[var(--stage-ink)]">${pct}%</span>
+                          </div>
+                          <div class="h-1.5 rounded-full bg-[var(--stage-grid)] overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-300" style="width:${pct > 0 ? Math.max(5, pct) : 0}%;background:${col.hex || st.color};"></div>
+                          </div>
+                        </div>
+
+                        <!-- Next Priority Action ("Prochaine étape") -->
+                        <div class="p-2.5 rounded-xl bg-[var(--stage-subtle)] border border-[var(--stage-grid)]" data-stop-open="1">
+                          <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--stage-muted)] mb-1">Prochaine étape</div>
+                          ${nextTask ? `
+                            <div class="flex items-center gap-2 min-w-0">
+                              <button type="button" class="as-check !w-[16px] !h-[16px] shrink-0" data-toggle-task="${esc(nextTask.id)}" data-tip="Valider maintenant">${uiIcon('check', 9)}</button>
+                              <button type="button" data-open-task="${esc(nextTask.id)}" class="text-[12.5px] font-medium text-[var(--stage-ink)] hover:text-[var(--asana-blue)] truncate flex-1 text-left bg-transparent border-none p-0 cursor-pointer">${esc(getTaskFirstLine(nextTask.title))}</button>
+                              ${nextDf && !nextDf.isEmpty ? `<span class="text-[11px] font-semibold shrink-0 ${nextDf.cls === 'is-overdue' ? 'text-[#dc2626]' : nextDf.cls === 'is-today' ? 'text-[#15803d]' : 'text-[var(--stage-muted)]'}">${esc(nextDf.text)}</span>` : ''}
+                            </div>
+                          ` : `
+                            <div class="text-[12px] text-[#15803d] font-medium flex items-center gap-1.5">${uiIcon('check', 12)}<span>Aucune tâche en attente</span></div>
+                          `}
+                        </div>
+
+                        ${isQuickAdding ? `
+                          <form data-proj-card-add-form="${esc(p.id)}" data-stop-open="1" class="flex items-center gap-1.5 pt-0.5">
+                            <input type="text" name="title" data-proj-card-add-input="${esc(p.id)}" autocomplete="off"
+                                   placeholder="Nouvelle tâche… (#demain !urgent)"
+                                   class="as-input flex-1 min-w-0 !h-8 !text-[12.5px] !bg-[var(--stage-bg)]" />
+                            <button type="submit" class="as-btn-blue !h-8 !px-2.5 text-[11.5px]">Ajouter</button>
+                          </form>
+                        ` : ''}
+                      </div>
                     </div>
-                  </div>
-                  <div class="col-span-2 flex items-center -space-x-1">${(p.members || []).slice(0, 4).map(mid => avatarHtml(getUser(state, mid), 24)).join('')}</div>
-                  <div class="col-span-2"><span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--stage-ink)]"><span class="w-2 h-2 rounded-full" style="background:${st.color};"></span>${esc(st.label)}</span></div>
-                  <div class="col-span-2 pr-4"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 rounded-full bg-[var(--stage-grid)] overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${st.color};"></div></div><span class="text-[12px] tabular-nums text-[var(--stage-muted)]">${pct}%</span></div></div>
-                  <div class="col-span-1 flex items-center justify-end gap-0.5" data-stop-open="1">
-                    <button class="as-btn-ghost !px-1" style="color:${p.favorite ? '#4573d2' : 'var(--stage-muted)'};" data-star-project="${esc(p.id)}" title="Favori">${p.favorite ? uiIcon('starFilled', 13) : uiIcon('star', 13)}</button>
-                    <button class="as-btn-ghost !px-1" data-duplicate-project="${esc(p.id)}" title="Dupliquer">${uiIcon('copy', 13)}</button>
-                    <button class="as-btn-ghost !px-1" data-archive-project="${esc(p.id)}" title="${p.archived ? 'Restaurer' : 'Archiver'}">${p.archived ? uiIcon('restore', 13) : uiIcon('archive', 13)}</button>
-                  </div>
-                </div>`;
-            }).join('') : `<div class="py-12 text-center text-[13px] text-[var(--stage-muted)]">Aucun projet trouvé.</div>`}
+
+                    <div class="px-4 py-2.5 border-t border-[var(--stage-grid)] bg-[var(--stage-subtle)]/50 flex items-center justify-between text-[11.5px] text-[var(--stage-muted)]">
+                      <div class="flex items-center -space-x-1">${(p.members || []).slice(0, 4).map(mid => avatarHtml(getUser(state, mid), 22)).join('')}</div>
+                      <span class="font-medium text-[var(--stage-ink)] group-hover:text-[var(--asana-blue)] inline-flex items-center gap-1 transition">
+                        <span>Ouvrir (${open} à faire)</span>
+                        ${uiIcon('chevronRight', 12)}
+                      </span>
+                    </div>
+                  </article>`;
+              }).join('')}
+
+              <!-- Direct "+ Nouveau business" Ghost Card -->
+              <button type="button" data-action="open-new-project"
+                      class="rounded-2xl border-2 border-dashed border-[var(--stage-border)] hover:border-[var(--asana-blue)] hover:bg-[var(--stage-selected)]/40 min-h-[210px] flex flex-col items-center justify-center gap-2 text-[var(--stage-muted)] hover:text-[var(--asana-blue)] cursor-pointer transition p-6">
+                <span class="w-11 h-11 rounded-2xl bg-[var(--stage-subtle)] border border-[var(--stage-border)] flex items-center justify-center">${uiIcon('plus', 20)}</span>
+                <span class="text-[13.5px] font-semibold">Nouveau projet / business</span>
+                <span class="text-[11.5px] opacity-80">Partir d'une feuille blanche ou d'un modèle</span>
+              </button>
+            </div>
+          ` : `
+            <div class="as-card py-14 px-6 text-center space-y-2.5">
+              ${studioEmoji3d('compass', 38, 'mx-auto')}
+              <div class="text-[15px] font-semibold text-[var(--stage-ink)]">Aucun projet dans ce filtre</div>
+              <p class="text-[12.5px] text-[var(--stage-muted)]">Ajustez votre recherche ou créez un nouveau business en 1 clic.</p>
+            </div>
+          `}
+        ` : `
+          <!-- UPGRADED EXECUTIVE TABLE VIEW -->
+          <div class="as-card overflow-hidden">
+            <div class="grid grid-cols-12 px-4 py-2.5 text-[12px] font-medium text-[var(--stage-muted)] bg-[var(--stage-subtle)] border-b border-[var(--stage-grid)]">
+              <div class="col-span-4">Business / Projet</div>
+              <div class="col-span-3">Prochaine étape</div>
+              <div class="col-span-2">Statut</div>
+              <div class="col-span-2">Avancement</div>
+              <div class="col-span-1 text-right"></div>
+            </div>
+            <div class="divide-y divide-[var(--stage-grid)]">
+              ${list.length ? list.map(({ p, pts, done, overdue, pct, nextTask }) => {
+                const st = getStatus(p.status);
+                return `
+                  <div class="as-hover-row grid grid-cols-12 items-center px-4 py-3 hover:bg-[var(--stage-subtle)] cursor-pointer transition" data-open-project="${esc(p.id)}">
+                    <div class="col-span-4 flex items-center gap-3 min-w-0 pr-3">
+                      ${projBadgeHtml(p, 34)}
+                      <div class="min-w-0">
+                        <div class="text-[13.5px] font-semibold text-[var(--stage-ink)] truncate flex items-center gap-1.5">${p.emoji ? renderEmoji(p.emoji, 15) : ''}<span class="truncate">${esc(p.name)}</span></div>
+                        <div class="text-[11.5px] text-[var(--stage-muted)] flex items-center gap-1.5 tabular-nums">
+                          <span>${pts.length} tâche${pts.length > 1 ? 's' : ''}</span>
+                          ${overdue > 0 ? `<span class="text-[#dc2626] font-semibold">• ${overdue} en retard</span>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-span-3 pr-3 min-w-0" data-stop-open="1">
+                      ${nextTask ? `
+                        <button type="button" data-open-task="${esc(nextTask.id)}" class="text-[12.5px] text-[var(--stage-ink)] hover:text-[var(--asana-blue)] truncate max-w-full bg-transparent border-none p-0 cursor-pointer text-left">${esc(getTaskFirstLine(nextTask.title))}</button>
+                      ` : `<span class="text-[12px] text-[#15803d]">À jour ✓</span>`}
+                    </div>
+                    <div class="col-span-2"><span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--stage-ink)]"><span class="w-2 h-2 rounded-full" style="background:${st.color};"></span>${esc(st.label)}</span></div>
+                    <div class="col-span-2 pr-4"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 rounded-full bg-[var(--stage-grid)] overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${st.color};"></div></div><span class="text-[12px] tabular-nums text-[var(--stage-muted)]">${pct}%</span></div></div>
+                    <div class="col-span-1 flex items-center justify-end gap-0.5" data-stop-open="1">
+                      <button class="as-btn-ghost !px-1" style="color:${p.favorite ? '#f59e0b' : 'var(--stage-muted)'};" data-star-project="${esc(p.id)}" data-tip="Favori">${p.favorite ? uiIcon('starFilled', 13) : uiIcon('star', 13)}</button>
+                      <button class="as-btn-ghost !px-1" data-open-presentation="${esc(p.id)}" data-tip="Portail Client">${uiIcon('present', 13)}</button>
+                      <button class="as-btn-ghost !px-1" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="dir_list" data-tip="Actions">${uiIcon('more', 13)}</button>
+                    </div>
+                  </div>`;
+              }).join('') : `<div class="py-12 text-center text-[13px] text-[var(--stage-muted)]">Aucun projet trouvé.</div>`}
+            </div>
           </div>
-        </div>
+        `}
       </div>
     </div>`;
 }
@@ -7682,6 +8234,7 @@ function renderTemplatesView(state, ui) {
 }
 
 
+/* === advanced.js === */
 /* ==========================================================================
    ASANA ADVANCED (Édition Ultime 2026) — Full Suite & Game-Changers
    1. 10-Type "+ Nouveau champ" Popover (Choix unique, Choix multiple, Date,
@@ -9834,7 +10387,7 @@ function renderDailyShutdownModal(state) {
           <!-- Step 1: Daily Victory Summary -->
           <div class="grid grid-cols-3 gap-3">
             <div class="p-3.5 rounded-xl border text-center ${goalReached ? 'bg-[#f0fdf4] border-[#bbf7d0]' : 'bg-[var(--stage-subtle)] border-[var(--stage-grid)]'}">
-              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)]">Validées aujourd'hui</div>
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)]">Validées auj.</div>
               <div class="text-[24px] font-bold tabular-nums ${goalReached ? 'text-[#15803d]' : 'text-[var(--asana-blue)]'}">${dailyDone} / ${dailyGoal}</div>
             </div>
             <div class="p-3.5 rounded-xl bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-center">
@@ -9979,6 +10532,7 @@ function renderWeeklyReviewModal(state) {
 }
 
 
+/* === enterprise_ai.js === */
 /* ==========================================================================
    ASANA ADVANCED & ENTERPRISE — 2026 TECH-FUTURE SUITE
    1. Asana Dash (Slide-Over AI Chief of Staff • ⌘J)
@@ -11526,6 +12080,7 @@ function renderAdminConsoleView(state, ui) {
 }
 
 
+/* === drawer_modals.js === */
 /* ==========================================================================
    ASANA — 2026 High-Craft Task Detail Slide-Over Pane + Modals
    Crisp SVG icons, French natural Date Popover triggers, quick emoji reactions
@@ -12861,6 +13416,7 @@ function renderAccountMenuPopover(state, ui) {
 }
 
 
+/* === app.js === */
 /* ==========================================================================
    ASANA — 2026 Core Controller
    Dark Charcoal Shell, Live Daily Momentum Ring, Sound Toggle, French Date
@@ -12888,6 +13444,7 @@ function renderAccountMenuPopover(state, ui) {
     prioPopover: null,
     secPopover: null,
     projPopover: null,
+    projLinkPopover: null,
     datePopover: null,
     emojiPopover: null,
     fieldPopover: null,
@@ -12918,6 +13475,12 @@ function renderAccountMenuPopover(state, ui) {
     localSearch: '',
     projectSearch: '',
     showArchivedProjects: false,
+    projectViewMode: 'cards',
+    projectSort: 'urgency',
+    projectStatusFilter: 'all',
+    projCardQuickAddId: null,
+    sbQuickAddProjId: null,
+    compassSkipOffset: 0,
     templateCat: 'Tous',
     calYear: now.getFullYear(),
     calMonth: now.getMonth(),
@@ -12965,6 +13528,7 @@ function renderAccountMenuPopover(state, ui) {
     ui.prioPopover = null;
     ui.secPopover = null;
     ui.projPopover = null;
+    ui.projLinkPopover = null;
     ui.datePopover = null;
     ui.emojiPopover = null;
     ui.fieldPopover = null;
@@ -13127,6 +13691,7 @@ function renderAccountMenuPopover(state, ui) {
     if (ui.emojiPopover) return `emoji:${ui.emojiPopover.kind}:${ui.emojiPopover.targetId}`;
     if (ui.secPopover) return `sec:${ui.secPopover.sectionId}`;
     if (ui.projPopover) return `proj:${ui.projPopover.projectId}`;
+    if (ui.projLinkPopover) return `projlink:${ui.projLinkPopover.taskId}`;
     if (ui.fieldPopover) return `field:${ui.fieldPopover.scope}:${ui.fieldPopover.projectId || ''}`;
     if (ui.colMenu) return `colmenu:${ui.colMenu.scope}:${ui.colMenu.projectId || ''}:${ui.colMenu.key}`;
     if (ui.ctxMenu) return `ctx:${ui.ctxMenu.taskId}`;
@@ -13158,6 +13723,7 @@ function renderAccountMenuPopover(state, ui) {
       ${renderEmojiPopover()}
       ${renderSectionPopover()}
       ${renderProjectPopover()}
+      ${renderProjLinkPopover()}
       ${renderAddFieldPopover(state, ui)}
       ${typeof renderColumnMenuPopover === 'function' ? renderColumnMenuPopover(state, ui) : ''}
       ${renderTaskContextMenu()}
@@ -13495,15 +14061,28 @@ function renderAccountMenuPopover(state, ui) {
                 <div class="mt-0.5">
                   ${favProjects.length ? favProjects.map(p => {
                     const isSbMenuOpen = ui.projPopover?.projectId === p.id && ui.projPopover?.source === 'sidebar_fav';
+                    const isSbAdding = ui.sbQuickAddProjId === `fav:${p.id}`;
                     return `
                     <div class="as-nav-item ${ui.view === 'project' && ui.activeProjectId === p.id ? 'active' : ''} ${isSbMenuOpen ? 'menu-open' : ''}" draggable="true" data-drag-project="${esc(p.id)}" data-open-project="${esc(p.id)}">
                       <span class="as-sb-grip" data-stop-open="1" data-tip="Glisser pour réordonner">${uiIcon('grip', 12)}</span>
                       ${projBadgeHtml(p, 18)}
                       <span class="flex items-center gap-1.5 truncate flex-1 min-w-0">${p.emoji ? renderEmoji(p.emoji, 15) : ''}<span class="truncate">${esc(p.name)}</span></span>
-                      <button type="button" class="as-sb-proj-more" data-stop-open="1" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="sidebar_fav" data-tip="Actions du projet">
-                        ${uiIcon('chevronDown', 13)}
-                      </button>
-                    </div>`;
+                      <span class="inline-flex items-center gap-0.5 shrink-0" data-stop-open="1">
+                        <button type="button" class="as-sb-proj-more" data-sb-quick-add-proj="fav:${esc(p.id)}" data-tip="Ajouter une tâche ici">
+                          ${uiIcon('plus', 12)}
+                        </button>
+                        <button type="button" class="as-sb-proj-more" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="sidebar_fav" data-tip="Actions du projet">
+                          ${uiIcon('chevronDown', 13)}
+                        </button>
+                      </span>
+                    </div>
+                    ${isSbAdding ? `
+                      <form data-sb-quick-add-form="${esc(p.id)}" class="px-3 py-1.5 flex items-center gap-1">
+                        <input type="text" name="title" data-sb-quick-add-input="fav:${esc(p.id)}" autocomplete="off" placeholder="Nouvelle tâche…"
+                               class="flex-1 min-w-0 h-7 px-2 rounded-md bg-white/10 border border-white/20 text-[12px] text-white placeholder-white/50 outline-none focus:border-[var(--asana-blue)]" />
+                        <button type="submit" class="h-7 px-2 rounded-md bg-[var(--asana-blue)] text-white text-[11px] font-semibold cursor-pointer">OK</button>
+                      </form>
+                    ` : ''}`;
                   }).join('') : `<div class="px-6 py-1 text-[11.5px] text-[#7a797c]">Aucun favori</div>`}
                 </div>
               ` : ''}
@@ -13522,15 +14101,28 @@ function renderAccountMenuPopover(state, ui) {
                 <div class="mt-0.5">
                   ${activeProjects.map(p => {
                     const isSbMenuOpen = ui.projPopover?.projectId === p.id && ui.projPopover?.source === 'sidebar_all';
+                    const isSbAdding = ui.sbQuickAddProjId === `all:${p.id}`;
                     return `
                     <div class="as-nav-item ${ui.view === 'project' && ui.activeProjectId === p.id ? 'active' : ''} ${isSbMenuOpen ? 'menu-open' : ''}" draggable="true" data-drag-project="${esc(p.id)}" data-open-project="${esc(p.id)}">
                       <span class="as-sb-grip" data-stop-open="1" data-tip="Glisser pour réordonner">${uiIcon('grip', 12)}</span>
                       ${projBadgeHtml(p, 18)}
                       <span class="flex items-center gap-1.5 truncate flex-1 min-w-0">${p.emoji ? renderEmoji(p.emoji, 15) : ''}<span class="truncate">${esc(p.name)}</span></span>
-                      <button type="button" class="as-sb-proj-more" data-stop-open="1" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="sidebar_all" data-tip="Actions du projet">
-                        ${uiIcon('chevronDown', 13)}
-                      </button>
-                    </div>`;
+                      <span class="inline-flex items-center gap-0.5 shrink-0" data-stop-open="1">
+                        <button type="button" class="as-sb-proj-more" data-sb-quick-add-proj="all:${esc(p.id)}" data-tip="Ajouter une tâche ici">
+                          ${uiIcon('plus', 12)}
+                        </button>
+                        <button type="button" class="as-sb-proj-more" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="sidebar_all" data-tip="Actions du projet">
+                          ${uiIcon('chevronDown', 13)}
+                        </button>
+                      </span>
+                    </div>
+                    ${isSbAdding ? `
+                      <form data-sb-quick-add-form="${esc(p.id)}" class="px-3 py-1.5 flex items-center gap-1">
+                        <input type="text" name="title" data-sb-quick-add-input="all:${esc(p.id)}" autocomplete="off" placeholder="Nouvelle tâche…"
+                               class="flex-1 min-w-0 h-7 px-2 rounded-md bg-white/10 border border-white/20 text-[12px] text-white placeholder-white/50 outline-none focus:border-[var(--asana-blue)]" />
+                        <button type="submit" class="h-7 px-2 rounded-md bg-[var(--asana-blue)] text-white text-[11px] font-semibold cursor-pointer">OK</button>
+                      </form>
+                    ` : ''}`;
                   }).join('')}
                 </div>
               ` : ''}
@@ -13555,6 +14147,25 @@ function renderAccountMenuPopover(state, ui) {
         <!-- PURE WHITE TASK DETAIL DRAWER -->
         ${renderTaskDrawer(state, ui)}
       </div>
+
+      <!-- MOBILE THUMB NAVIGATION DOCK (Visible <= 860px) -->
+      <nav class="as-mobile-dock" aria-label="Navigation mobile">
+        <button type="button" class="as-mobile-dock-btn ${ui.view === 'my_tasks' && ui.myTasksTab !== 'knowledge' ? 'active' : ''}" data-open-my-tasks-list="1">
+          ${uiIcon('checkSquare', 18)}<span>Tâches</span>
+        </button>
+        <button type="button" class="as-mobile-dock-btn ${['projects', 'project'].includes(ui.view) ? 'active' : ''}" data-nav="projects">
+          ${uiIcon('folder', 18)}<span>Projets</span>
+        </button>
+        <button type="button" class="as-mobile-dock-create" data-action="quick-add-my-task" aria-label="Créer une tâche">
+          ${uiIcon('plus', 20)}
+        </button>
+        <button type="button" class="as-mobile-dock-btn ${ui.view === 'my_tasks' && ui.myTasksTab === 'knowledge' ? 'active' : ''}" data-open-my-notes="1">
+          ${uiIcon('fileText', 18)}<span>Notes</span>
+        </button>
+        <button type="button" class="as-mobile-dock-btn" data-open-shutdown="1">
+          ${uiIcon('moon', 18)}<span>Clôturer</span>
+        </button>
+      </nav>
     `;
 
     renderOverlays();
@@ -13610,6 +14221,16 @@ function renderAccountMenuPopover(state, ui) {
       ui._focusCalQuickInput = false;
       const calInp = rootEl.querySelector('[data-cal-quick-input]');
       if (calInp) calInp.focus();
+    } else if (ui._focusProjCardAdd) {
+      const pcid = ui._focusProjCardAdd;
+      ui._focusProjCardAdd = null;
+      const pcInp = rootEl.querySelector(`[data-proj-card-add-input="${pcid}"]`);
+      if (pcInp) pcInp.focus();
+    } else if (ui._focusSbQuickAdd) {
+      const sbid = ui._focusSbQuickAdd;
+      ui._focusSbQuickAdd = null;
+      const sbInp = rootEl.querySelector(`[data-sb-quick-add-input="${sbid}"]`);
+      if (sbInp) sbInp.focus();
     }
   }
 
@@ -13728,7 +14349,7 @@ function renderAccountMenuPopover(state, ui) {
           ${kind !== 'comment' ? `<button type="button" class="text-[11px] text-[var(--stage-muted)] hover:text-[#dc2626] cursor-pointer" data-pick-emoji="">Retirer</button>` : ''}
         </div>
         ${studio3dList.length ? `
-          <div class="grid grid-cols-6 gap-1 pb-2.5 border-b border-[var(--stage-grid)]">
+          <div class="grid grid-cols-5 gap-1.5 pb-2.5 border-b border-[var(--stage-grid)]">
             ${studio3dList.map(item => `
               <button type="button" class="h-10 rounded-lg bg-[var(--stage-subtle)] hover:bg-[#eef4fc] border border-[var(--stage-grid)] hover:border-[var(--asana-blue)] flex items-center justify-center cursor-pointer transition hover:scale-105" data-pick-emoji="${esc(item.token)}" title="${esc(item.label)}">
                 <img src="${item.src}" alt="${esc(item.label)}" class="as-3d-emoji w-7 h-7" />
@@ -13814,6 +14435,36 @@ function renderAccountMenuPopover(state, ui) {
         <button type="button" class="as-menu-item danger" data-proj-menu-act="delete">${uiIcon('trash', 14)}<span>Supprimer le projet</span></button>
       </div>
     `;
+  }
+
+  function renderProjLinkPopover() {
+    if (!ui.projLinkPopover) return '';
+    const { taskId, top, left, openUp } = ui.projLinkPopover;
+    const tk = state.tasks.find(x => x.id === taskId);
+    if (!tk) return '';
+    const activeProjs = state.projects.filter(p => !p.archived);
+    const linkedIds = new Set((tk.projectLinks || []).map(l => l.projectId));
+    const style = openUp
+      ? `bottom:${Math.max(10, window.innerHeight - top + 6)}px;left:${left}px;`
+      : `top:${top}px;left:${left}px;`;
+    return `
+      <div id="as-proj-link-pop" role="menu" class="as-menu-popover space-y-0.5" style="${style}width:248px;padding:8px;">
+        <div class="px-2 pt-0.5 pb-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Assigner à un projet / business</div>
+        <div class="max-h-[240px] overflow-y-auto space-y-0.5">
+          ${activeProjs.length ? activeProjs.map(p => {
+            const linked = linkedIds.has(p.id);
+            return `
+              <button type="button" data-toggle-task-proj-link="${esc(p.id)}" data-task-id="${esc(tk.id)}"
+                      class="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-[12.5px] text-left cursor-pointer transition ${linked ? 'bg-[var(--stage-selected)] text-[var(--asana-blue)] font-semibold' : 'text-[var(--stage-ink)] hover:bg-[var(--stage-hover)]'}">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${getProjColor(p.color).bg};"></span>
+                  <span class="truncate">${esc(p.name)}</span>
+                </span>
+                ${linked ? `<span class="text-[var(--asana-blue)] shrink-0">${uiIcon('check', 13)}</span>` : ''}
+              </button>`;
+          }).join('') : `<div class="px-2 py-3 text-[12px] text-[var(--stage-muted)]">Aucun projet actif.</div>`}
+        </div>
+      </div>`;
   }
 
   function renderTaskContextMenu() {
@@ -14401,6 +15052,9 @@ function renderAccountMenuPopover(state, ui) {
     if (ui.projPopover && !t.closest('[data-open-proj-menu]') && !t.closest('#as-proj-popover')) {
       ui.projPopover = null; dismissedPopup = true; dismissedOverlay = true;
     }
+    if (ui.projLinkPopover && !t.closest('[data-open-proj-link-menu]') && !t.closest('#as-proj-link-pop')) {
+      ui.projLinkPopover = null; dismissedPopup = true; dismissedOverlay = true;
+    }
     if (ui.datePopover && !t.closest('[data-open-date-menu]') && !t.closest('#as-date-popover')) {
       ui.datePopover = null; dismissedPopup = true; dismissedOverlay = true;
     }
@@ -14426,6 +15080,61 @@ function renderAccountMenuPopover(state, ui) {
       ui.scratchpadOpen = false; dismissedPopup = true; dismissedOverlay = true;
     }
     if (dismissedOverlay) renderOverlays();
+
+    /* ---------- FINAL 2027 COMPASS, MOBILE DOCK, PROJETS HUB & SIDEBAR QUICK-ADD ---------- */
+    if (t.closest('[data-compass-next]')) {
+      e.stopPropagation();
+      ui.compassSkipOffset = (ui.compassSkipOffset || 0) + 1;
+      render(); return;
+    }
+    if (t.closest('[data-open-my-tasks-list]')) {
+      e.stopPropagation();
+      ui.view = 'my_tasks';
+      ui.myTasksTab = 'list';
+      ui.selectedTaskId = null;
+      closeAllPopovers();
+      if (window.innerWidth <= 860) ui.sidebarOpen = false;
+      render(); return;
+    }
+    if (t.closest('[data-open-my-notes]')) {
+      e.stopPropagation();
+      ui.view = 'my_tasks';
+      ui.myTasksTab = 'knowledge';
+      ui.selectedTaskId = null;
+      closeAllPopovers();
+      if (window.innerWidth <= 860) ui.sidebarOpen = false;
+      render(); return;
+    }
+    const pStatF = t.closest('[data-proj-status-filter]');
+    if (pStatF) {
+      e.stopPropagation();
+      const val = pStatF.getAttribute('data-proj-status-filter') || 'all';
+      ui.projectStatusFilter = val;
+      ui.showArchivedProjects = val === 'archived';
+      render(); return;
+    }
+    const pViewMode = t.closest('[data-project-view-mode]');
+    if (pViewMode) {
+      e.stopPropagation();
+      ui.projectViewMode = pViewMode.getAttribute('data-project-view-mode') || 'cards';
+      render(); return;
+    }
+    const pCardAddBtn = t.closest('[data-proj-card-quick-add]');
+    if (pCardAddBtn) {
+      e.stopPropagation();
+      const pid = pCardAddBtn.getAttribute('data-proj-card-quick-add');
+      ui.projCardQuickAddId = ui.projCardQuickAddId === pid ? null : pid;
+      if (ui.projCardQuickAddId) ui._focusProjCardAdd = pid;
+      render(); return;
+    }
+    const sbQuickBtn = t.closest('[data-sb-quick-add-proj]');
+    if (sbQuickBtn) {
+      e.stopPropagation();
+      const key = sbQuickBtn.getAttribute('data-sb-quick-add-proj');
+      ui.sbQuickAddProjId = ui.sbQuickAddProjId === key ? null : key;
+      if (ui.sbQuickAddProjId) ui._focusSbQuickAdd = key;
+      render(); return;
+    }
 
     /* ---------- MORNING BRIEFING HUD, TOP 3 MIT, SCRATCHPAD & CONTEXT MENU ---------- */
     if (t.closest('[data-toggle-briefing]')) {
@@ -15926,6 +16635,104 @@ function renderAccountMenuPopover(state, ui) {
           onUndo: () => { tgt.dueDate = prev; persist(); render(); }
         });
         render();
+      }
+      return;
+    }
+
+    // 1-Click Hover "Dem." (Set dueDate = Tomorrow)
+    const quickTomorrowBtn = t.closest('[data-quick-set-tomorrow]');
+    if (quickTomorrowBtn) {
+      e.stopPropagation();
+      const tid = quickTomorrowBtn.getAttribute('data-quick-set-tomorrow');
+      const tk = state.tasks.find(x => x.id === tid);
+      if (tk) {
+        const prev = tk.dueDate;
+        tk.dueDate = offsetIsoStr(1);
+        persist();
+        showToast('Planifiée pour demain', {
+          onUndo: () => { tk.dueDate = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // 1-Click Hover "+1j" (Shift dueDate forward by 1 day)
+    const quickShiftBtn = t.closest('[data-quick-shift-day]');
+    if (quickShiftBtn) {
+      e.stopPropagation();
+      const tid = quickShiftBtn.getAttribute('data-quick-shift-day');
+      const tk = state.tasks.find(x => x.id === tid);
+      if (tk && tk.dueDate) {
+        const prev = tk.dueDate;
+        const base = prev < todayIsoStr() ? todayIsoStr() : prev;
+        tk.dueDate = typeof shiftIsoDateByDays === 'function' ? shiftIsoDateByDays(base, 1) : offsetIsoStr(1);
+        persist();
+        showToast(`Décalée au ${formatShortDate(tk.dueDate)}`, {
+          onUndo: () => { tk.dueDate = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // 1-Click Hover Priority Dot (Urgent / Important / Faible)
+    const quickPrioDot = t.closest('[data-quick-set-prio]');
+    if (quickPrioDot) {
+      e.stopPropagation();
+      const val = quickPrioDot.getAttribute('data-quick-set-prio');
+      const tid = quickPrioDot.getAttribute('data-task-id');
+      const tk = state.tasks.find(x => x.id === tid);
+      if (tk && val) {
+        const prev = tk.priority;
+        tk.priority = val;
+        persist();
+        showToast(`Priorité : ${getPrio(val).label}`, {
+          onUndo: () => { tk.priority = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // Open Floating "+ Projet" Task-to-Project Linker Popover
+    const openProjLinkBtn = t.closest('[data-open-proj-link-menu]');
+    if (openProjLinkBtn) {
+      e.stopPropagation();
+      const tid = openProjLinkBtn.getAttribute('data-open-proj-link-menu');
+      if (ui.projLinkPopover && ui.projLinkPopover.taskId === tid) {
+        ui.projLinkPopover = null; renderOverlays(); return;
+      }
+      const rect = openProjLinkBtn.getBoundingClientRect();
+      const popW = 248, popH = 260;
+      const left = Math.max(10, Math.min(rect.left, window.innerWidth - popW - 12));
+      const openUp = (window.innerHeight - rect.bottom) < popH && rect.top > popH;
+      closeAllPopovers();
+      ui.projLinkPopover = { taskId: tid, top: openUp ? rect.top : rect.bottom + 6, left, openUp };
+      renderOverlays(); return;
+    }
+
+    // Toggle Project Link inside "+ Projet" Popover
+    const togProjLinkBtn = t.closest('[data-toggle-task-proj-link]');
+    if (togProjLinkBtn) {
+      e.stopPropagation();
+      const pid = togProjLinkBtn.getAttribute('data-toggle-task-proj-link');
+      const tid = togProjLinkBtn.getAttribute('data-task-id');
+      const tk = state.tasks.find(x => x.id === tid);
+      const proj = state.projects.find(p => p.id === pid);
+      if (tk && proj) {
+        const prevLinks = JSON.parse(JSON.stringify(tk.projectLinks || []));
+        const exists = (tk.projectLinks || []).some(l => l.projectId === pid);
+        if (exists) {
+          tk.projectLinks = (tk.projectLinks || []).filter(l => l.projectId !== pid);
+          showToast(`Retirée de « ${proj.name} »`, { onUndo: () => { tk.projectLinks = prevLinks; persist(); render(); } });
+        } else {
+          tk.projectLinks = tk.projectLinks || [];
+          tk.projectLinks.push({ projectId: proj.id, sectionId: proj.sections[0]?.id || null });
+          tk.isPrivate = false;
+          showToast(`Assignée à « ${proj.name} »`, { onUndo: () => { tk.projectLinks = prevLinks; persist(); render(); } });
+        }
+        persist(); render();
       }
       return;
     }
@@ -17700,6 +18507,36 @@ function renderAccountMenuPopover(state, ui) {
       ui.modal = null;
       persist(); showToast('Revue de la semaine enregistrée !'); render(); return;
     }
+    if (form.hasAttribute('data-proj-card-add-form') || form.hasAttribute('data-sb-quick-add-form')) {
+      e.preventDefault();
+      const rawTitle = (form.querySelector('[name="title"]')?.value || '').trim();
+      const pid = form.getAttribute('data-proj-card-add-form') || form.getAttribute('data-sb-quick-add-form');
+      const proj = state.projects.find(p => p.id === pid);
+      ui.projCardQuickAddId = null;
+      ui.sbQuickAddProjId = null;
+      if (!rawTitle || !proj) { render(); return; }
+      const parsed = typeof parseSmartTaskInput === 'function' ? parseSmartTaskInput(rawTitle, state) : { title: rawTitle, dueDate: '', priority: null, duration: '', assigneeId: null };
+      const nt = {
+        id: uid('task'), title: parsed.title || rawTitle, completed: false,
+        assigneeId: parsed.assigneeId || state.currentUserId,
+        myTaskSectionId: null,
+        projectLinks: [{ projectId: proj.id, sectionId: proj.sections[0]?.id || null }],
+        startDate: todayIsoStr(), dueDate: parsed.dueDate || '', recurrence: 'none',
+        priority: parsed.priority || 'important', duration: parsed.duration || '',
+        trackedSeconds: 0, isMilestone: false, isPrivate: false,
+        likes: 0, reactions: {}, dependencies: [], customValues: {}, description: '',
+        subtasks: [], attachments: [], comments: [],
+        activity: [{ id: uid('act'), text: `Ajoutée rapidement dans ${proj.name}`, createdAt: 'À l\'instant' }],
+        createdAt: new Date().toISOString()
+      };
+      state.tasks.unshift(nt);
+      runAutomationRules(proj.id, 'task_created', nt);
+      persist();
+      showToast(`Tâche ajoutée dans « ${proj.name} »`, {
+        onUndo: () => { state.tasks = state.tasks.filter(x => x.id !== nt.id); persist(); render(); }
+      });
+      render(); return;
+    }
     if (form.hasAttribute('data-cal-quick-form')) {
       e.preventDefault();
       const rawTitle = (form.querySelector('[name="title"]')?.value || '').trim();
@@ -18229,6 +19066,7 @@ function renderAccountMenuPopover(state, ui) {
     }
     if (t.hasAttribute('data-drawer-title') || t.hasAttribute('data-drawer-edit-sub')) { render(); return; }
     if (t.hasAttribute('data-set-sort')) { ui.sort = t.value; render(); return; }
+    if (t.hasAttribute('data-project-sort')) { ui.projectSort = t.value || 'urgency'; render(); return; }
     if (t.hasAttribute('data-inline-due')) { const tk = state.tasks.find(x => x.id === t.getAttribute('data-inline-due')); if (tk) { tk.dueDate = t.value; persist(); render(); } return; }
     if (t.hasAttribute('data-inline-assignee')) { const tk = state.tasks.find(x => x.id === t.getAttribute('data-inline-assignee')); if (tk) { tk.assigneeId = t.value || null; persist(); render(); } return; }
     if (t.hasAttribute('data-inline-duration')) { const tk = state.tasks.find(x => x.id === t.getAttribute('data-inline-duration')); if (tk) { tk.duration = t.value; persist(); } return; }
@@ -18779,7 +19617,8 @@ function renderAccountMenuPopover(state, ui) {
     else if (e.key === 'Escape') {
       if (ui.inlineRenameTaskId) { ui.inlineRenameTaskId = null; render(); }
       else if (ui.calQuickAddDate) { ui.calQuickAddDate = null; render(); }
-      else if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover || ui.ctxMenu || ui.scratchpadOpen) {
+      else if (ui.projCardQuickAddId || ui.sbQuickAddProjId) { ui.projCardQuickAddId = null; ui.sbQuickAddProjId = null; render(); }
+      else if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.projLinkPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover || ui.ctxMenu || ui.scratchpadOpen) {
         closeAllPopovers();
         renderOverlays();
         const topBtn = rootEl.querySelector('.as-topbar [data-toggle-scratchpad]');
@@ -18796,8 +19635,8 @@ function renderAccountMenuPopover(state, ui) {
 
   rootEl.addEventListener('scroll', (e) => {
     if (ui._restoringScroll) return;
-    if (e.target && e.target.closest && e.target.closest('#as-field-popover, #as-col-menu, #as-cf-picker, #as-account-menu, #as-multitag-popover, #as-ctx-menu, #as-scratchpad-pop, .as-field-popover, .as-col-menu, .as-menu-popover, .as-modal-box')) return;
-    if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover || ui.ctxMenu) {
+    if (e.target && e.target.closest && e.target.closest('#as-field-popover, #as-col-menu, #as-cf-picker, #as-account-menu, #as-multitag-popover, #as-ctx-menu, #as-scratchpad-pop, #as-proj-link-pop, .as-field-popover, .as-col-menu, .as-menu-popover, .as-modal-box')) return;
+    if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.projLinkPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover || ui.ctxMenu) {
       const keepScratchpad = ui.scratchpadOpen;
       closeAllPopovers();
       ui.scratchpadOpen = keepScratchpad;
