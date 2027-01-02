@@ -2601,6 +2601,252 @@ body.as-col-resizing * {
   box-shadow: 0 0 0 3px rgba(240, 106, 106, 0.28);
 }
 
+/* ==========================================================================
+   ASANA 2027 UPGRADE — NOTES STUDIO, CALENDAR DRAG/GHOST, TIMEBLOCK & CMDK
+   ========================================================================== */
+.as-biz-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 20px;
+  border-bottom: 1px solid var(--stage-grid);
+  background: var(--stage-bg);
+  overflow-x: auto;
+}
+.as-biz-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stage-border);
+  background: var(--stage-subtle);
+  color: var(--stage-muted);
+  font-size: 11.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.as-biz-pill:hover {
+  border-color: var(--asana-blue);
+  color: var(--stage-ink);
+}
+.as-biz-pill.active {
+  background: var(--stage-selected);
+  border-color: var(--asana-blue);
+  color: var(--asana-blue);
+  font-weight: 650;
+}
+
+/* Project Header Live Health Micro-Bar */
+.as-proj-health {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--stage-subtle);
+  border: 1px solid var(--stage-grid);
+  font-size: 11.5px;
+  color: var(--stage-muted);
+  white-space: nowrap;
+}
+
+/* Notes & SOP Studio (2-pane Notion-grade inside Asana) */
+.as-notes-studio {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  background: var(--stage-bg);
+}
+@media (max-width: 900px) {
+  .as-notes-studio {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
+.as-notes-sidebar {
+  border-right: 1px solid var(--stage-grid);
+  background: var(--stage-subtle);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.as-note-card {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.as-note-card:hover {
+  background: var(--stage-card);
+  border-color: var(--stage-grid);
+}
+.as-note-card.active {
+  background: var(--stage-card);
+  border-color: var(--asana-blue);
+  box-shadow: 0 2px 8px rgba(69, 115, 210, 0.1);
+}
+.as-note-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--stage-grid);
+  background: var(--stage-subtle);
+}
+.as-note-fmt-btn {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--stage-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.as-note-fmt-btn:hover {
+  background: var(--stage-card);
+  border-color: var(--stage-border);
+  color: var(--stage-ink);
+}
+.as-note-check-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.as-note-check-row:hover {
+  background: var(--stage-subtle);
+  border-color: var(--stage-grid);
+}
+.as-note-check-row .as-note-to-task {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.as-note-check-row:hover .as-note-to-task,
+.as-note-check-row:focus-within .as-note-to-task {
+  opacity: 1;
+}
+
+/* Interactive Calendar 2027 (Drag-and-Drop, Ghost Recurrences, Week Mode & Backlog) */
+.as-cal-cell {
+  min-height: 116px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--stage-bg);
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+.as-cal-cell.week-mode {
+  min-height: 460px;
+  padding: 8px;
+}
+.as-cal-cell:hover {
+  background: var(--stage-subtle);
+}
+.as-cal-cell.as-cal-drop-over {
+  background: var(--stage-selected);
+  box-shadow: inset 0 0 0 2px var(--asana-blue);
+}
+.as-cal-pill {
+  position: relative;
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 550;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+.as-cal-pill:hover {
+  filter: brightness(0.96);
+  transform: translateY(-0.5px);
+}
+.as-cal-pill.ghost {
+  background: transparent !important;
+  color: var(--stage-ink);
+  border: 1.5px dashed var(--asana-blue);
+  background-color: var(--stage-selected) !important;
+  box-shadow: none;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.as-cal-pill.ghost:hover {
+  opacity: 1;
+}
+.as-cal-pill-check {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.as-cal-pill-check:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Time-Blocking Drag Target + Live Now Indicator */
+.as-tb-slot {
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+.as-tb-slot.as-tb-drop-over {
+  background: var(--stage-selected);
+  box-shadow: inset 0 0 0 1.5px var(--asana-blue);
+  border-radius: 8px;
+}
+.as-tb-now-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ef4444;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Universal Cmd+K Active Keyboard Row */
+.as-cmdk-row {
+  border: 1px solid transparent;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+.as-cmdk-row.active,
+.as-cmdk-row:hover {
+  background: var(--stage-selected);
+  border-color: rgba(69, 115, 210, 0.32);
+}
+
 /* Responsive Mobile Support */
 @media (max-width: 860px) {
   .as-rail { display: none; }
@@ -3037,7 +3283,22 @@ function createDefaultWorkspace() {
   ];
 
   const myKnowledgeNotes = [
-    { id: 'kn_1', title: 'Règles d\'or — Focus & Exécution Quotidienne', content: '1. Toujours attaquer la tâche la plus difficile & à plus grand impact en premier.\n2. Zéro distraction avant 12h00.\n3. Chaque nouveau site ou business = 1 projet dédié créé depuis un modèle.', updatedAt: '2026-12-29' }
+    {
+      id: 'kn_1',
+      title: 'Règles d\'or — Focus & Exécution Quotidienne',
+      category: 'sop',
+      pinned: true,
+      content: '## Routine du Matin (08h30 – 12h00)\n- [ ] Attaquer en premier la tâche la plus difficile & à plus grand impact (Top 3)\n- [ ] Zéro distraction et téléphone en mode avion avant 12h00\n- [ ] Chaque nouveau site ou business = 1 projet dédié créé depuis un modèle\n\n## Règle de Clôture (18h30)\n- [ ] Trier les tâches restantes via « Clôturer ma journée » et verrouiller le cap n°1 de demain',
+      updatedAt: todayIsoStr()
+    },
+    {
+      id: 'kn_2',
+      title: 'Checklist Lancement Boutique & Campagnes Ads',
+      category: 'business',
+      pinned: false,
+      content: '## Pré-lancement Boutique\n- [ ] Vérifier vitesse mobile (< 2,5 s) et tunnel de paiement Stripe / PayPal\n- [ ] Contrôler Pixel Meta + API Conversions (événement Purchase testé)\n- [ ] Relire les 3 angles créatifs UGC et hooks vidéo (3 premières secondes)\n- [ ] Configurer les e-mails abandon de panier & post-achat',
+      updatedAt: todayIsoStr()
+    }
   ];
 
   const meetings = [
@@ -3189,9 +3450,102 @@ function createDefaultWorkspace() {
     privateNotepad: 'Notes rapides du jour :\n• Vérifier les créas UGC avant 16h\n• Préparer le point fournisseurs Chine',
     celebrations: { effects: true, sound: true },
     users, projects, myTaskSections, myKnowledgeNotes, tasks, portfolios, goals, inbox,
-    meetings, timeBlocks, projectFinance, weeklyReviews: [], customTemplates: [],
+    meetings, timeBlocks, projectFinance, weeklyReviews: [], dailyShutdownLog: [], customTemplates: [],
     aiTeammates, aiStudioWorkflows, workflowBundles, timesheets, savedSearches, auditLog
   };
+}
+
+const NOTE_CATEGORIES = [
+  { id: 'sop', label: 'SOP / Process', color: '#2563eb', bg: '#eff6ff', border: '#bfdbfe' },
+  { id: 'business', label: 'Business', color: '#7c3aed', bg: '#f5f3ff', border: '#ddd6fe' },
+  { id: 'idee', label: 'Idée', color: '#d97706', bg: '#fffbeb', border: '#fde68a' },
+  { id: 'reunion', label: 'Réunion', color: '#0f766e', bg: '#f0fdfa', border: '#99f6e4' },
+  { id: 'finance', label: 'Finance', color: '#15803d', bg: '#f0fdf4', border: '#bbf7d0' },
+  { id: 'general', label: 'Note', color: '#475569', bg: '#f8fafc', border: '#e2e8f0' }
+];
+
+const NOTE_TEMPLATES = [
+  {
+    id: 'sop',
+    label: 'SOP Process',
+    category: 'sop',
+    title: 'SOP — Procédure étape par étape',
+    content: '## Objectif\nDécrire le résultat attendu et la fréquence d\'exécution.\n\n## Étapes à suivre\n- [ ] Étape 1 : Préparer les accès et ressources\n- [ ] Étape 2 : Exécuter l\'action principale\n- [ ] Étape 3 : Contrôle qualité avant validation\n\n## Liens & Ressources\n• Outil / lien principal :'
+  },
+  {
+    id: 'brief',
+    label: 'Brief Business',
+    category: 'business',
+    title: 'Brief Business — Nouveau Projet / Site',
+    content: '## Vision & Offre\n• Produit / Service :\n• Cible & Problème résolu :\n• Objectif CA mensuel :\n\n## Actions de lancement\n- [ ] Valider le positionnement et le pricing\n- [ ] Créer la page de vente / boutique\n- [ ] Préparer les 3 premiers angles marketing\n- [ ] Lancer le premier test acquisition'
+  },
+  {
+    id: 'call',
+    label: 'Appel / Réunion',
+    category: 'reunion',
+    title: 'Compte-rendu d\'appel',
+    content: '## Contexte & Participants\n• Date :\n• Interlocuteur :\n\n## Points clés retenus\n• \n\n## Actions à mener suite à l\'appel\n- [ ] Envoyer le récapitulatif / devis\n- [ ] Planifier le point de suivi'
+  },
+  {
+    id: 'launch',
+    label: 'Checklist Lancement',
+    category: 'business',
+    title: 'Checklist Avant Mise en Ligne',
+    content: '## Technique & Paiement\n- [ ] Test commande complète sur mobile\n- [ ] Tracking Pixel / Analytics vérifié\n\n## Marketing & Support\n- [ ] Créatives prêtes et validées\n- [ ] Page FAQ & e-mail support actifs'
+  }
+];
+
+function getNoteCategory(id) {
+  return NOTE_CATEGORIES.find(c => c.id === id) || NOTE_CATEGORIES[NOTE_CATEGORIES.length - 1];
+}
+
+function shiftIsoDateByDays(iso, deltaDays) {
+  if (!iso || !deltaDays) return iso || '';
+  const d = new Date(iso + 'T12:00:00');
+  if (Number.isNaN(d.getTime())) return iso;
+  d.setDate(d.getDate() + deltaDays);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function computeNextRecurrenceDate(baseIso, recurrence) {
+  if (!recurrence || recurrence === 'none') return '';
+  const d = baseIso ? new Date(baseIso + 'T12:00:00') : new Date();
+  if (Number.isNaN(d.getTime())) return '';
+  d.setHours(12, 0, 0, 0);
+  if (recurrence === 'daily') {
+    d.setDate(d.getDate() + 1);
+  } else if (recurrence === 'weekly') {
+    d.setDate(d.getDate() + 7);
+  } else if (recurrence === 'monthly' || recurrence === 'quarterly') {
+    const addMonths = recurrence === 'quarterly' ? 3 : 1;
+    const origDay = d.getDate();
+    d.setDate(1);
+    d.setMonth(d.getMonth() + addMonths);
+    const maxDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(origDay, maxDay));
+  } else if (recurrence === 'yearly') {
+    const origDay = d.getDate();
+    d.setDate(1);
+    d.setFullYear(d.getFullYear() + 1);
+    const maxDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(origDay, maxDay));
+  } else {
+    return '';
+  }
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function projectRecurringDatesInRange(task, startIso, endIso) {
+  if (!task || task.completed || !task.recurrence || task.recurrence === 'none' || !task.dueDate) return [];
+  const results = [];
+  let cursor = task.dueDate;
+  for (let i = 0; i < 64; i++) {
+    cursor = computeNextRecurrenceDate(cursor, task.recurrence);
+    if (!cursor || cursor > endIso) break;
+    if (cursor >= startIso) results.push(cursor);
+    if (results.length >= 31) break;
+  }
+  return results;
 }
 
 const STANDARD_COLUMNS = {
@@ -4831,6 +5185,10 @@ function uiIcon(name, px = 14) {
     case 'logOut': return `<svg ${s}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
     case 'building': return `<svg ${s}><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/></svg>`;
     case 'sliders': return `<svg ${s}><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`;
+    case 'moon': return `<svg ${s}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    case 'checkSquare': return `<svg ${s}><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
+    case 'pin': return `<svg ${s}><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
+    case 'arrowUpRight': return `<svg ${s}><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
     default: return '';
   }
 }
@@ -5894,43 +6252,169 @@ function renderKanbanView(state, ui, sections, getSectionTasks, context) {
 }
 
 function renderCalendarView(state, ui, tasks, context) {
-  const year = ui.calYear, month = ui.calMonth;
+  const mode = ui.calMode === 'week' ? 'week' : 'month';
+  const showRec = ui.calShowRecurring !== false;
+  const showBacklog = ui.calShowBacklog !== false;
   const monthsFr = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
-  const startDow = (new Date(year, month, 1).getDay() + 6) % 7, daysInMonth = new Date(year, month + 1, 0).getDate(), todayIso = todayIsoStr();
+  const monthsShortFr = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const shortDaysFr = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  const todayIso = todayIsoStr();
+
   const cells = [];
-  for (let i = 0; i < startDow; i++) cells.push(null);
-  for (let d = 1; d <= daysInMonth; d++) cells.push({ day: d, iso: `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}` });
-  while (cells.length % 7 !== 0) cells.push(null);
+  let headerTitle = '';
+  let rangeStartIso = '';
+  let rangeEndIso = '';
+
+  if (mode === 'week') {
+    const anchorIso = ui.calWeekStart || todayIso;
+    const anchor = new Date(anchorIso + 'T12:00:00');
+    const dow = (anchor.getDay() + 6) % 7;
+    anchor.setDate(anchor.getDate() - dow);
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(anchor);
+      d.setDate(anchor.getDate() + i);
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      cells.push({ day: d.getDate(), month: d.getMonth(), year: d.getFullYear(), iso, label: `${shortDaysFr[i]} ${d.getDate()}` });
+    }
+    rangeStartIso = cells[0].iso;
+    rangeEndIso = cells[6].iso;
+    const first = cells[0], last = cells[6];
+    headerTitle = first.month === last.month
+      ? `${first.day} – ${last.day} ${monthsFr[first.month]} ${last.year}`
+      : `${first.day} ${monthsShortFr[first.month]} – ${last.day} ${monthsShortFr[last.month]} ${last.year}`;
+  } else {
+    const year = ui.calYear, month = ui.calMonth;
+    const startDow = (new Date(year, month, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    for (let i = 0; i < startDow; i++) cells.push(null);
+    for (let d = 1; d <= daysInMonth; d++) {
+      cells.push({ day: d, month, iso: `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}` });
+    }
+    while (cells.length % 7 !== 0) cells.push(null);
+    rangeStartIso = `${year}-${String(month + 1).padStart(2, '0')}-01`;
+    rangeEndIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(daysInMonth).padStart(2, '0')}`;
+    headerTitle = `${monthsFr[month]} ${year}`;
+  }
+
+  // Project future recurring task occurrences cleanly onto this visible range
+  const ghostByDate = {};
+  if (showRec && typeof projectRecurringDatesInRange === 'function') {
+    tasks.forEach(t => {
+      if (t.completed || !t.recurrence || t.recurrence === 'none' || !t.dueDate) return;
+      const dates = projectRecurringDatesInRange(t, rangeStartIso, rangeEndIso);
+      dates.forEach(iso => {
+        if (!ghostByDate[iso]) ghostByDate[iso] = [];
+        ghostByDate[iso].push(t);
+      });
+    });
+  }
+
+  const unscheduled = tasks.filter(t => !t.completed && !t.dueDate).slice(0, 30);
 
   return `
     <div class="as-scroll p-5 bg-[var(--stage-bg)] as-view-enter">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex items-center justify-between mb-3.5">
-          <div class="flex items-center gap-3">
-            <h2 class="text-[16px] font-semibold text-[var(--stage-ink)]">${monthsFr[month]} ${year}</h2>
+      <div class="max-w-[1340px] mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-[16px] font-semibold text-[var(--stage-ink)]">${headerTitle}</h2>
             <div class="flex items-center gap-1">
-              <button class="as-btn-outline !h-7 !px-2 text-xs" data-cal-nav="-1">‹</button>
-              <button class="as-btn-outline !h-7 !px-2.5 text-xs" data-cal-nav="0">Aujourd'hui</button>
-              <button class="as-btn-outline !h-7 !px-2 text-xs" data-cal-nav="1">›</button>
+              <button type="button" class="as-btn-outline !h-7 !px-2 text-xs" data-cal-nav="-1" data-tip="Précédent">‹</button>
+              <button type="button" class="as-btn-outline !h-7 !px-2.5 text-xs" data-cal-nav="0">Aujourd'hui</button>
+              <button type="button" class="as-btn-outline !h-7 !px-2 text-xs" data-cal-nav="1" data-tip="Suivant">›</button>
+            </div>
+            <div class="inline-flex items-center p-0.5 rounded-lg bg-[var(--stage-subtle)] border border-[var(--stage-border)]">
+              <button type="button" data-cal-mode="month" class="h-6 px-2.5 rounded-md text-[11.5px] font-semibold cursor-pointer transition ${mode === 'month' ? 'bg-[var(--stage-card)] text-[var(--stage-ink)] shadow-sm' : 'text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">Mois</button>
+              <button type="button" data-cal-mode="week" class="h-6 px-2.5 rounded-md text-[11.5px] font-semibold cursor-pointer transition ${mode === 'week' ? 'bg-[var(--stage-card)] text-[var(--stage-ink)] shadow-sm' : 'text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">Semaine</button>
             </div>
           </div>
-          <span class="text-[12px] text-[var(--stage-muted)]">Cliquez sur « + » dans un jour pour planifier une tâche</span>
-        </div>
-        <div class="border border-[var(--stage-border)] rounded-xl overflow-hidden shadow-sm">
-          <div class="grid grid-cols-7 border-b border-[var(--stage-border)] bg-[var(--stage-subtle)] text-[12px] font-medium text-[var(--stage-muted)]">${['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map(d => `<div class="px-3 py-2 text-center">${d}</div>`).join('')}</div>
-          <div class="grid grid-cols-7 divide-x divide-y divide-[var(--stage-grid)]">
-            ${cells.map(c => {
-              if (!c) return `<div class="min-h-[108px] bg-[var(--stage-subtle)]/50"></div>`;
-              const dayTasks = tasks.filter(t => t.dueDate === c.iso), isToday = c.iso === todayIso;
-              return `
-                <div class="min-h-[108px] p-1.5 flex flex-col gap-1 bg-[var(--stage-bg)] hover:bg-[var(--stage-subtle)]/60 transition">
-                  <div class="flex items-center justify-between"><span class="text-[12px] font-medium tabular-nums ${isToday ? 'px-1.5 py-0.5 rounded-md bg-[var(--asana-blue)] text-white font-semibold' : 'text-[var(--stage-muted)]'}">${c.day}</span><button class="as-btn-ghost !h-5 !px-1 text-xs opacity-60 hover:opacity-100" data-cal-add-date="${c.iso}" data-cal-context="${esc(context.type)}" data-cal-project="${esc(context.projectId || '')}">+</button></div>
-                  <div class="space-y-1 overflow-y-auto max-h-[78px]">
-                    ${dayTasks.map(t => `<div data-open-task="${esc(t.id)}" class="px-1.5 py-1 rounded-md text-[11.5px] truncate cursor-pointer flex items-center gap-1 font-medium text-white shadow-sm ${t.completed ? 'line-through opacity-60' : ''}" style="background:${t.completed ? '#20aa77' : getPrio(t.priority).color};">${t.isMilestone ? '◇ ' : ''}<span class="truncate">${esc(getTaskFirstLine(t.title))}</span></div>`).join('')}
-                  </div>
-                </div>`;
-            }).join('')}
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-cal-toggle-recurring="1" class="as-btn-outline !h-7 !px-2.5 text-[11.5px] ${showRec ? '!border-[var(--asana-blue)] !bg-[var(--stage-selected)] !text-[var(--asana-blue)]' : ''}" data-tip="Projeter les futures occurrences des tâches récurrentes sur le calendrier">
+              ${uiIcon('repeat', 12)}<span>Récurrences futures</span>
+            </button>
+            <button type="button" data-cal-toggle-backlog="1" class="as-btn-outline !h-7 !px-2.5 text-[11.5px] ${showBacklog ? '!border-[var(--asana-blue)] !bg-[var(--stage-selected)] !text-[var(--asana-blue)]' : ''}" data-tip="Afficher les tâches sans date pour les glisser sur un jour">
+              ${uiIcon('calendar', 12)}<span>À planifier (${unscheduled.length})</span>
+            </button>
           </div>
+        </div>
+
+        <div class="flex flex-col xl:flex-row gap-4 items-start">
+          <div class="flex-1 min-w-0 w-full border border-[var(--stage-border)] rounded-xl overflow-hidden shadow-sm">
+            <div class="grid grid-cols-7 border-b border-[var(--stage-border)] bg-[var(--stage-subtle)] text-[12px] font-medium text-[var(--stage-muted)]">
+              ${shortDaysFr.map(d => `<div class="px-3 py-2 text-center">${d}</div>`).join('')}
+            </div>
+            <div class="grid grid-cols-7 divide-x divide-y divide-[var(--stage-grid)]">
+              ${cells.map(c => {
+                if (!c) return `<div class="min-h-[116px] bg-[var(--stage-subtle)]/50"></div>`;
+                const dayTasks = tasks.filter(t => t.dueDate === c.iso);
+                const ghosts = ghostByDate[c.iso] || [];
+                const isToday = c.iso === todayIso;
+                const dayMins = dayTasks.filter(t => !t.completed).reduce((s, t) => s + parseDurationToMinutes(t.duration), 0);
+                const dayDurStr = formatTotalMinutesShort(dayMins);
+                const isQuickAdding = ui.calQuickAddDate === c.iso;
+
+                return `
+                  <div class="as-cal-cell ${mode === 'week' ? 'week-mode' : ''}" data-cal-drop-date="${c.iso}">
+                    <div class="flex items-center justify-between gap-1">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-[12px] font-medium tabular-nums ${isToday ? 'px-1.5 py-0.5 rounded-md bg-[var(--asana-blue)] text-white font-semibold' : 'text-[var(--stage-muted)]'}">${c.day}</span>
+                        ${dayDurStr ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--stage-subtle)] text-[var(--stage-muted)] tabular-nums truncate">${dayDurStr}</span>` : ''}
+                      </div>
+                      <button type="button" class="as-btn-ghost !h-5 !px-1 text-xs opacity-60 hover:opacity-100" data-cal-add-date="${c.iso}" data-cal-context="${esc(context.type)}" data-cal-project="${esc(context.projectId || '')}" data-tip="Ajouter une tâche ce jour">+</button>
+                    </div>
+
+                    ${isQuickAdding ? `
+                      <form class="flex items-center gap-1 p-1 rounded-md border border-[var(--asana-blue)] bg-[var(--stage-card)] shadow-sm" data-cal-quick-form="${c.iso}" data-cal-context="${esc(context.type)}" data-cal-project="${esc(context.projectId || '')}">
+                        <input type="text" name="title" data-cal-quick-input="1" autocomplete="off" placeholder="Nouvelle tâche…" class="w-full min-w-0 bg-transparent text-[11.5px] text-[var(--stage-ink)] outline-none px-1" />
+                        <button type="submit" class="text-[10.5px] font-bold text-[var(--asana-blue)] px-1 cursor-pointer">↵</button>
+                      </form>
+                    ` : ''}
+
+                    <div class="space-y-1 overflow-y-auto ${mode === 'week' ? 'max-h-[410px]' : 'max-h-[92px]'}">
+                      ${dayTasks.map(t => {
+                        const firstProj = (t.projectLinks || []).map(l => state.projects.find(p => p.id === l.projectId)).filter(Boolean)[0] || null;
+                        return `
+                          <div draggable="true" data-cal-drag-task="${esc(t.id)}" data-open-task="${esc(t.id)}" data-ctx-task="${esc(t.id)}"
+                               class="as-cal-pill ${t.completed ? 'line-through opacity-60' : ''}"
+                               style="background:${t.completed ? '#20aa77' : getPrio(t.priority).color};"
+                               data-tip="Glisser vers un autre jour • Clic droit pour options">
+                            <button type="button" class="as-cal-pill-check" data-toggle-task="${esc(t.id)}" data-stop-open="1" data-tip="${t.completed ? 'Rouvrir' : 'Terminer'}">${t.completed ? uiIcon('check', 9) : ''}</button>
+                            ${firstProj ? `<span class="w-1.5 h-1.5 rounded-full bg-white/90 shrink-0" title="${esc(firstProj.name)}"></span>` : ''}
+                            <span class="truncate flex-1">${t.isMilestone ? '◇ ' : ''}${t.recurrence && t.recurrence !== 'none' ? '↻ ' : ''}${esc(getTaskFirstLine(t.title))}</span>
+                          </div>`;
+                      }).join('')}
+                      ${ghosts.map(gt => {
+                        const recMeta = RECURRENCES.find(r => r.id === gt.recurrence);
+                        return `
+                          <div data-open-task="${esc(gt.id)}" class="as-cal-pill ghost"
+                               data-tip="Occurrence récurrente prévue (${esc(recMeta?.label || gt.recurrence)}) — cliquez pour ouvrir la tâche">
+                            <span class="text-[var(--asana-blue)] shrink-0">${uiIcon('repeat', 10)}</span>
+                            <span class="truncate flex-1">${esc(getTaskFirstLine(gt.title))}</span>
+                          </div>`;
+                      }).join('')}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${showBacklog ? `
+            <aside class="w-full xl:w-[272px] shrink-0 as-card overflow-hidden">
+              <div class="px-3.5 py-2.5 border-b border-[var(--stage-grid)] bg-[var(--stage-subtle)] flex items-center justify-between">
+                <div class="text-[12.5px] font-semibold text-[var(--stage-ink)]">À planifier (${unscheduled.length})</div>
+                <span class="text-[10.5px] text-[var(--stage-muted)]">Glisser → un jour</span>
+              </div>
+              <div class="p-2.5 space-y-1.5 max-h-[540px] overflow-y-auto">
+                ${unscheduled.length ? unscheduled.map(ut => `
+                  <div draggable="true" data-cal-drag-task="${esc(ut.id)}" data-open-task="${esc(ut.id)}" data-ctx-task="${esc(ut.id)}"
+                       class="as-hover-group p-2 rounded-lg border border-[var(--stage-grid)] bg-[var(--stage-bg)] hover:border-[var(--asana-blue)] cursor-grab flex items-center gap-2 transition">
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${getPrio(ut.priority).color};"></span>
+                    <span class="text-[12px] font-medium text-[var(--stage-ink)] truncate flex-1">${esc(getTaskFirstLine(ut.title))}</span>
+                    <button type="button" class="as-cell-quick shrink-0" data-quick-set-today="${esc(ut.id)}" data-stop-open="1" data-tip="Planifier aujourd'hui">Auj.</button>
+                  </div>`).join('') : `<div class="py-8 text-center text-[12px] text-[var(--stage-muted)]">✓ Toutes vos tâches ont déjà une date !</div>`}
+              </div>
+            </aside>
+          ` : ''}
         </div>
       </div>
     </div>`;
@@ -6023,29 +6507,204 @@ function renderGanttView(state, ui, project, tasks) {
     </div>`;
 }
 
-function renderKnowledgeView(notes, context) {
+function renderNoteRichPreviewHtml(note, context) {
+  const ctxAttr = `data-note-context="${esc(context.type)}" data-note-project="${esc(context.projectId || '')}" data-note-id="${esc(note.id)}"`;
+  const rawLines = String(note.content || '').split('\n');
+  function fmtInline(str) {
+    return esc(str).replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[var(--stage-ink)]">$1</strong>');
+  }
+  return rawLines.map((raw, idx) => {
+    const trimmed = raw.trim();
+    if (!trimmed) return `<div class="h-2.5"></div>`;
+    if (/^---+$/.test(trimmed)) return `<hr class="my-3 border-[var(--stage-grid)]" />`;
+    if (/^###\s+/.test(trimmed)) return `<h4 class="text-[13.5px] font-bold text-[var(--stage-ink)] mt-3 mb-1">${fmtInline(trimmed.replace(/^###\s+/, ''))}</h4>`;
+    if (/^##\s+/.test(trimmed)) return `<h3 class="text-[15.5px] font-bold text-[var(--stage-ink)] mt-4 mb-1.5 pb-1 border-b border-[var(--stage-grid)]">${fmtInline(trimmed.replace(/^##\s+/, ''))}</h3>`;
+    if (/^#\s+/.test(trimmed)) return `<h2 class="text-[17.5px] font-bold text-[var(--stage-ink)] mt-4 mb-2">${fmtInline(trimmed.replace(/^#\s+/, ''))}</h2>`;
+
+    const chkMatch = trimmed.match(/^-\s*\[([ xX])\]\s*(.*)$/);
+    if (chkMatch) {
+      const done = chkMatch[1].toLowerCase() === 'x';
+      const txt = chkMatch[2] || '';
+      return `
+        <div class="as-note-check-row">
+          <button type="button" class="as-check !w-[18px] !h-[18px] ${done ? 'done' : ''}" data-toggle-note-check="${idx}" ${ctxAttr} data-tip="${done ? 'Décocher' : 'Cocher cette étape'}">
+            ${uiIcon('check', 10)}
+          </button>
+          <span class="flex-1 text-[13.5px] leading-relaxed ${done ? 'line-through text-[var(--stage-muted)]' : 'text-[var(--stage-ink)]'}">${fmtInline(txt)}</span>
+          ${!done ? `<button type="button" class="as-note-to-task as-cell-quick shrink-0" data-note-line-to-task="${idx}" ${ctxAttr} data-tip="Créer une vraie tâche depuis ce point">→ Tâche</button>` : ''}
+        </div>`;
+    }
+
+    const bulletMatch = trimmed.match(/^[•\-*]\s+(.*)$/);
+    if (bulletMatch) {
+      return `
+        <div class="as-note-check-row !py-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--asana-blue)] shrink-0 ml-1"></span>
+          <span class="flex-1 text-[13.5px] leading-relaxed text-[var(--stage-ink)]">${fmtInline(bulletMatch[1])}</span>
+          <button type="button" class="as-note-to-task as-cell-quick shrink-0" data-note-line-to-task="${idx}" ${ctxAttr} data-tip="Transformer en tâche">→ Tâche</button>
+        </div>`;
+    }
+
+    return `<p class="text-[13.5px] leading-relaxed text-[var(--stage-ink)] px-1 py-0.5">${fmtInline(trimmed)}</p>`;
+  }).join('');
+}
+
+function renderKnowledgeView(state, ui, notes, context) {
+  const list = Array.isArray(notes) ? notes : [];
+  const q = (ui.noteSearch || '').trim().toLowerCase();
+  const catFilter = ui.noteCategory || 'all';
+  const ctxAttr = `data-note-context="${esc(context.type)}" data-note-project="${esc(context.projectId || '')}"`;
+
+  const filtered = list
+    .filter(n => {
+      if (catFilter !== 'all' && (n.category || 'general') !== catFilter) return false;
+      if (q && !`${n.title || ''} ${n.content || ''}`.toLowerCase().includes(q)) return false;
+      return true;
+    })
+    .sort((a, b) => {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+    });
+
+  const activeNote = filtered.find(n => n.id === ui.noteSelectedId) || filtered[0] || null;
+  const mode = ui.noteMode === 'preview' ? 'preview' : 'edit';
+
+  let wordCount = 0, chkTotal = 0, chkDone = 0;
+  if (activeNote) {
+    const body = String(activeNote.content || '');
+    wordCount = body.trim() ? body.trim().split(/\s+/).length : 0;
+    const allChk = body.match(/^-\s*\[[ xX]\]/gm) || [];
+    const doneChk = body.match(/^-\s*\[[xX]\]/gm) || [];
+    chkTotal = allChk.length;
+    chkDone = doneChk.length;
+  }
+
   return `
-    <div class="as-scroll as-canvas p-6 as-view-enter">
-      <div class="max-w-5xl mx-auto space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            ${studioEmoji3d('bulb', 28)}
-            <div><h2 class="text-[17px] font-semibold text-[var(--stage-ink)]">Connaissances & Notes</h2><p class="text-[12.5px] text-[var(--stage-muted)]">Centralisez vos procédures SOP, checklists et liens importants.</p></div>
+    <div class="flex-1 min-h-0 as-notes-studio as-view-enter">
+      <!-- LEFT PANE: Notes & SOP Library -->
+      <aside class="as-notes-sidebar">
+        <div class="p-3 border-b border-[var(--stage-grid)] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              ${studioEmoji3d('bulb', 20)}
+              <span class="text-[13.5px] font-bold text-[var(--stage-ink)] truncate">Notes & SOP (${list.length})</span>
+            </div>
+            <button type="button" class="as-btn-blue !h-7 !px-2.5 text-[11.5px] shrink-0" data-action="add-note" ${ctxAttr}>
+              ${uiIcon('plus', 12)}<span>Nouvelle</span>
+            </button>
           </div>
-          <button class="as-btn-blue" data-action="add-note" data-note-context="${esc(context.type)}" data-note-project="${esc(context.projectId || '')}">${uiIcon('plus', 13)}<span>Nouvelle note</span></button>
+          <div class="relative">
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--stage-muted)] pointer-events-none">${uiIcon('search', 12)}</span>
+            <input type="text" value="${esc(ui.noteSearch || '')}" data-note-search="1" placeholder="Chercher dans vos notes…"
+                   class="as-input w-full !h-8 !pl-7 !pr-2.5 text-[12px]" />
+          </div>
+          <div class="flex flex-wrap items-center gap-1">
+            <button type="button" data-note-cat-filter="all" class="px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer shrink-0 transition ${catFilter === 'all' ? 'bg-[#1e1f21] text-white' : 'bg-[var(--stage-card)] border border-[var(--stage-grid)] text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">Toutes</button>
+            ${NOTE_CATEGORIES.slice(0, 5).map(c => `
+              <button type="button" data-note-cat-filter="${c.id}" class="px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer shrink-0 transition ${catFilter === c.id ? 'text-white' : 'bg-[var(--stage-card)] border border-[var(--stage-grid)] text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}"
+                      style="${catFilter === c.id ? `background:${c.color};` : ''}">${esc(c.label.split(' ')[0])}</button>`).join('')}
+          </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${notes.length ? notes.map(n => `
-            <div class="as-card p-5 flex flex-col gap-3">
-              <div class="flex items-start justify-between gap-2">
-                <input type="text" value="${esc(n.title)}" data-edit-note-title="${esc(n.id)}" data-note-context="${esc(context.type)}" data-note-project="${esc(context.projectId || '')}" class="bg-transparent text-[14px] font-semibold text-[var(--stage-ink)] outline-none flex-1 border-b border-transparent focus:border-[var(--asana-blue)] pb-0.5" />
-                <button class="as-btn-ghost !h-6 !px-1.5 text-[var(--asana-danger)]" data-delete-note="${esc(n.id)}" data-note-context="${esc(context.type)}" data-note-project="${esc(context.projectId || '')}">${uiIcon('close', 13)}</button>
+
+        <div class="flex-1 overflow-y-auto p-2 space-y-1">
+          ${filtered.length ? filtered.map(n => {
+            const cat = getNoteCategory(n.category);
+            const snippet = String(n.content || '').replace(/^#+\s*/gm, '').replace(/^-\s*\[[ xX]\]\s*/gm, '☐ ').split('\n').map(s => s.trim()).find(Boolean) || 'Note vide…';
+            const isSel = activeNote && activeNote.id === n.id;
+            return `
+              <button type="button" class="as-note-card ${isSel ? 'active' : ''}" data-select-note="${esc(n.id)}">
+                <div class="flex items-center justify-between gap-1.5 mb-1">
+                  <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full" style="background:${cat.bg};color:${cat.color};border:1px solid ${cat.border};">${esc(cat.label)}</span>
+                  <div class="flex items-center gap-1 text-[10.5px] text-[var(--stage-muted)] shrink-0">
+                    ${n.pinned ? `<span class="text-[#f59e0b]">${uiIcon('starFilled', 11)}</span>` : ''}
+                    <span class="tabular-nums">${esc(formatShortDate(n.updatedAt) || 'Auj.')}</span>
+                  </div>
+                </div>
+                <div class="text-[13px] font-semibold text-[var(--stage-ink)] truncate">${esc(n.title || 'Sans titre')}</div>
+                <div class="text-[11.5px] text-[var(--stage-muted)] truncate mt-0.5">${esc(snippet)}</div>
+              </button>`;
+          }).join('') : `<div class="p-6 text-center text-[12px] text-[var(--stage-muted)]">Aucune note trouvée.</div>`}
+        </div>
+
+        <!-- 1-Click Note Templates Footer -->
+        <div class="p-2.5 border-t border-[var(--stage-grid)] bg-[var(--stage-card)] space-y-1.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--stage-muted)] px-1">Modèles en 1 clic</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${NOTE_TEMPLATES.map(tpl => `
+              <button type="button" data-add-note-template="${esc(tpl.id)}" ${ctxAttr}
+                      class="h-7 px-2 rounded-lg border border-[var(--stage-grid)] bg-[var(--stage-subtle)] hover:border-[var(--asana-blue)] hover:bg-[var(--stage-selected)] text-[11px] font-medium text-[var(--stage-ink)] truncate cursor-pointer text-left transition">
+                + ${esc(tpl.label)}
+              </button>`).join('')}
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANE: Rich Writing & Interactive Checklist Studio -->
+      <section class="flex flex-col min-h-0 overflow-hidden bg-[var(--stage-bg)]">
+        ${activeNote ? `
+          <div class="px-5 py-3 border-b border-[var(--stage-grid)] flex flex-wrap items-center justify-between gap-2.5 bg-[var(--stage-bg)]">
+            <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+              <button type="button" class="as-btn-ghost !h-7 !px-1.5 ${activeNote.pinned ? '!text-[#f59e0b]' : ''}" data-toggle-note-pin="${esc(activeNote.id)}" ${ctxAttr} data-tip="${activeNote.pinned ? 'Désépingler' : 'Épingler en haut'}">
+                ${activeNote.pinned ? uiIcon('starFilled', 14) : uiIcon('star', 14)}
+              </button>
+              <input type="text" value="${esc(activeNote.title)}" data-edit-note-title="${esc(activeNote.id)}" ${ctxAttr}
+                     placeholder="Titre de la note ou procédure SOP…"
+                     class="bg-transparent text-[16.5px] font-bold text-[var(--stage-ink)] outline-none flex-1 min-w-0 border-b border-transparent focus:border-[var(--asana-blue)] py-0.5" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <select data-note-category="${esc(activeNote.id)}" ${ctxAttr} class="as-input !h-7 !py-0 !px-2 text-[11.5px] font-medium cursor-pointer">
+                ${NOTE_CATEGORIES.map(c => `<option value="${c.id}" ${(activeNote.category || 'general') === c.id ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}
+              </select>
+              <div class="inline-flex items-center p-0.5 rounded-lg bg-[var(--stage-subtle)] border border-[var(--stage-border)]">
+                <button type="button" data-toggle-note-mode="edit" class="h-6 px-2.5 rounded-md text-[11.5px] font-semibold cursor-pointer transition ${mode === 'edit' ? 'bg-[var(--stage-card)] text-[var(--stage-ink)] shadow-sm' : 'text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">Écrire</button>
+                <button type="button" data-toggle-note-mode="preview" class="h-6 px-2.5 rounded-md text-[11.5px] font-semibold cursor-pointer transition inline-flex items-center gap-1 ${mode === 'preview' ? 'bg-[var(--stage-card)] text-[var(--asana-blue)] shadow-sm' : 'text-[var(--stage-muted)] hover:text-[var(--stage-ink)]'}">
+                  ${uiIcon('checkSquare', 11)}<span>Checklist${chkTotal ? ` (${chkDone}/${chkTotal})` : ''}</span>
+                </button>
               </div>
-              <textarea rows="6" data-edit-note-body="${esc(n.id)}" data-note-context="${esc(context.type)}" data-note-project="${esc(context.projectId || '')}" class="as-input text-[12.5px] leading-relaxed resize-y w-full">${esc(n.content)}</textarea>
-              <div class="text-[11.5px] text-[var(--stage-muted)]">Mis à jour : ${esc(n.updatedAt || 'Aujourd\'hui')}</div>
-            </div>`).join('') : `<div class="md:col-span-2 as-card p-10 text-center text-[13px] text-[var(--stage-muted)]">Aucune note pour l'instant.</div>`}
-        </div>
-      </div>
+              <button type="button" class="as-btn-ghost !h-7 !px-1.5" data-dup-note="${esc(activeNote.id)}" ${ctxAttr} data-tip="Dupliquer cette note">${uiIcon('copy', 13)}</button>
+              <button type="button" class="as-btn-ghost !h-7 !px-1.5 text-[var(--asana-danger)]" data-delete-note="${esc(activeNote.id)}" ${ctxAttr} data-tip="Supprimer la note">${uiIcon('trash', 13)}</button>
+            </div>
+          </div>
+
+          ${mode === 'edit' ? `
+            <div class="as-note-toolbar">
+              <button type="button" class="as-note-fmt-btn" data-note-fmt="h2" ${ctxAttr} data-tip="Insérer un titre de section">H2 Titre</button>
+              <button type="button" class="as-note-fmt-btn" data-note-fmt="bold" ${ctxAttr} data-tip="Mettre en gras"><strong>G</strong> Gras</button>
+              <button type="button" class="as-note-fmt-btn" data-note-fmt="check" ${ctxAttr} data-tip="Insérer une case à cocher interactive">${uiIcon('checkSquare', 12)} Case à cocher</button>
+              <button type="button" class="as-note-fmt-btn" data-note-fmt="bullet" ${ctxAttr} data-tip="Insérer une puce">• Liste</button>
+              <button type="button" class="as-note-fmt-btn" data-note-fmt="hr" ${ctxAttr} data-tip="Séparateur visuel">— Séparateur</button>
+              <button type="button" class="as-note-fmt-btn" data-note-fmt="date" ${ctxAttr} data-tip="Insérer la date du jour">${uiIcon('calendar', 12)} Date</button>
+              ${chkTotal > 0 ? `<button type="button" data-toggle-note-mode="preview" class="ml-auto as-cell-quick !h-6">Cocher en direct (${chkDone}/${chkTotal}) →</button>` : ''}
+            </div>
+            <div class="flex-1 min-h-0 p-5 overflow-y-auto">
+              <textarea id="as-note-editor-body" data-edit-note-body="${esc(activeNote.id)}" ${ctxAttr}
+                        placeholder="Écrivez librement vos procédures SOP, stratégies, scripts, idées ou checklists (- [ ] Étape 1)…"
+                        class="w-full h-full min-h-[380px] bg-transparent text-[13.5px] leading-relaxed text-[var(--stage-ink)] placeholder-[var(--stage-placeholder)] outline-none resize-none font-sans">${esc(activeNote.content || '')}</textarea>
+            </div>
+          ` : `
+            <div class="px-5 py-2 border-b border-[var(--stage-grid)] bg-[var(--stage-subtle)] flex items-center justify-between text-[11.5px] text-[var(--stage-muted)]">
+              <span>Mode interactif : cochez vos étapes directement ou survolez une ligne pour cliquer sur <strong>→ Tâche</strong>.</span>
+              ${chkTotal > 0 ? `<span class="font-semibold text-[#16a34a] tabular-nums">${chkDone}/${chkTotal} validées</span>` : ''}
+            </div>
+            <div class="flex-1 min-h-0 p-6 overflow-y-auto max-w-3xl">
+              ${renderNoteRichPreviewHtml(activeNote, context)}
+            </div>
+          `}
+
+          <div class="px-5 py-2 border-t border-[var(--stage-grid)] bg-[var(--stage-subtle)] flex items-center justify-between text-[11px] text-[var(--stage-muted)]">
+            <span id="as-note-stats" class="tabular-nums">${wordCount} mot${wordCount > 1 ? 's' : ''}${chkTotal ? ` • ${chkDone}/${chkTotal} cases cochées` : ''}</span>
+            <span>Sauvegarde automatique • Mis à jour ${esc(formatShortDate(activeNote.updatedAt) || 'aujourd\'hui')}</span>
+          </div>
+        ` : `
+          <div class="flex-1 flex flex-col items-center justify-center p-10 text-center gap-3">
+            ${studioEmoji3d('bulb', 42)}
+            <div class="text-[15.5px] font-semibold text-[var(--stage-ink)]">Créez votre première note ou SOP</div>
+            <p class="text-[12.5px] text-[var(--stage-muted)] max-w-sm">Centralisez vos procédures, idées de produits, checklists de lancement et transformez chaque ligne en tâche en 1 clic.</p>
+            <button type="button" class="as-btn-blue mt-1" data-action="add-note" ${ctxAttr}>${uiIcon('plus', 13)}<span>Nouvelle note</span></button>
+          </div>
+        `}
+      </section>
     </div>`;
 }
 
@@ -6089,11 +6748,26 @@ function renderMyTasksView(state, ui) {
   const dailyPct = Math.min(100, Math.round((dailyDone / dailyGoal) * 100));
   const briefingOpen = state.myBriefingOpen !== false;
 
-  const filteredDirect = applyTaskFiltersAndSort(myDirect, ui, state, myCfs);
-  const filteredProjAssigned = applyTaskFiltersAndSort(myProjectAssigned, ui, state, myCfs);
+  const bizFilter = ui.myBusinessFilter || 'all';
+  const isSpecificBiz = bizFilter !== 'all' && bizFilter !== 'none';
+  function matchesBiz(t) {
+    if (bizFilter === 'all') return true;
+    const links = t.projectLinks || [];
+    if (bizFilter === 'none') return links.length === 0;
+    return links.some(l => l.projectId === bizFilter);
+  }
+  const activeProjectsForBiz = state.projects.filter(p => !p.archived);
+  const persoOpenCount = allMine.filter(t => !t.completed && !(t.projectLinks || []).length).length;
+  const projPool = isSpecificBiz
+    ? state.tasks.filter(t => !t.myTaskSectionId && (t.projectLinks || []).some(l => l.projectId === bizFilter))
+    : myProjectAssigned.filter(matchesBiz);
+
+  const filteredDirect = applyTaskFiltersAndSort(myDirect.filter(matchesBiz), ui, state, myCfs);
+  const filteredProjAssigned = applyTaskFiltersAndSort(projPool, ui, state, myCfs);
   const projDueCount = filteredProjAssigned.filter(t => !t.completed && (isOverdue(t.dueDate, false) || isDueToday(t.dueDate, false))).length;
   const subView = ui.myTasksTab || 'list';
   const useDynGroup = ui.groupBy && ui.groupBy !== 'sections';
+  const selectedBizObj = isSpecificBiz ? activeProjectsForBiz.find(p => p.id === bizFilter) : null;
 
   function tasksForMySec(secId) {
     return filteredDirect.filter(t => t.myTaskSectionId === secId);
@@ -6116,6 +6790,9 @@ function renderMyTasksView(state, ui) {
             <button type="button" class="as-btn-ghost text-xs ${briefingOpen ? 'active-filter' : ''}" data-toggle-briefing="1" data-tip="${briefingOpen ? 'Replier le briefing du matin' : 'Afficher mon briefing du matin'}">
               ${uiIcon('sparkles', 13)}<span>Briefing</span>
             </button>
+            <button type="button" class="as-btn-outline text-xs" data-open-shutdown="1" data-tip="Rituel de fin de journée : bilan, tri rapide des retards et cap n°1 de demain (D)">
+              ${uiIcon('moon', 13)}<span class="hidden md:inline">Clôturer</span>
+            </button>
             <button class="as-btn-outline text-xs" data-action="export-csv" data-csv-scope="my_tasks" data-tip="Exporter Mes tâches en CSV">${uiIcon('download', 13)}<span class="hidden sm:inline">CSV</span></button>
             <button class="as-btn-outline text-xs" data-open-field-popover="my_tasks" data-field-initial-mode="columns" data-tip="Choisir les colonnes visibles">${uiIcon('sliders', 13)}<span>Personnaliser</span></button>
           </div>
@@ -6127,7 +6804,7 @@ function renderMyTasksView(state, ui) {
             { id: 'matrix', label: 'Matrice' },
             { id: 'calendar', label: 'Calendrier' },
             { id: 'planning', label: 'Planning du jour' },
-            { id: 'knowledge', label: 'Connaissances' }
+            { id: 'knowledge', label: 'Notes & SOP' }
           ].map(t => `<button class="as-tab ${subView === t.id ? 'active' : ''}" data-mytasks-tab="${t.id}">${t.label}</button>`).join('')}
         </div>
       </div>
@@ -6194,6 +6871,28 @@ function renderMyTasksView(state, ui) {
         </div>
       ` : ''}
 
+      <!-- MULTI-BUSINESS FILTER STRIP (Isolate any website/business in 1 click) -->
+      ${!['knowledge', 'planning'].includes(subView) && activeProjectsForBiz.length > 0 ? `
+        <div class="as-biz-strip">
+          <span class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)] mr-0.5 shrink-0">Business :</span>
+          <button type="button" data-set-biz-filter="all" class="as-biz-pill ${bizFilter === 'all' ? 'active' : ''}">
+            <span>Tous</span><span class="tabular-nums opacity-75">${openMine.length}</span>
+          </button>
+          <button type="button" data-set-biz-filter="none" class="as-biz-pill ${bizFilter === 'none' ? 'active' : ''}" data-tip="Afficher uniquement vos tâches personnelles / hors projet">
+            <span>Perso</span><span class="tabular-nums opacity-75">${persoOpenCount}</span>
+          </button>
+          ${activeProjectsForBiz.map(p => {
+            const cnt = state.tasks.filter(t => !t.completed && (t.projectLinks || []).some(l => l.projectId === p.id)).length;
+            return `
+              <button type="button" data-set-biz-filter="${esc(p.id)}" class="as-biz-pill ${bizFilter === p.id ? 'active' : ''}" data-tip="Afficher uniquement les tâches de ${esc(p.name)}">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${getProjColor(p.color).bg};"></span>
+                <span class="max-w-[130px] truncate">${esc(p.name)}</span>
+                <span class="tabular-nums opacity-75">${cnt}</span>
+              </button>`;
+          }).join('')}
+        </div>
+      ` : ''}
+
       ${!['knowledge', 'planning'].includes(subView) ? renderToolbar(state, ui, { type: 'my_tasks' }) : ''}
 
       ${subView === 'list' ? `
@@ -6217,7 +6916,7 @@ function renderMyTasksView(state, ui) {
                   ${renderTaskRowsForSection(state, ui, grp.tasks, { type: 'my_tasks' })}
                   ${renderSectionRollupRow(grp.tasks, state, 'my_tasks', null)}
                 </div>`).join('')}
-            ` : state.myTaskSections.map(sec => {
+            ` : (!isSpecificBiz || filteredDirect.length > 0 ? state.myTaskSections.map(sec => {
               const rows = tasksForMySec(sec.id);
               const isMenuOpen = ui.secPopover?.sectionId === sec.id && ui.secPopover?.context === 'my_tasks';
               return `
@@ -6254,19 +6953,20 @@ function renderMyTasksView(state, ui) {
                     </div>
                   ` : ''}
                 </div>`;
-            }).join('')}
+            }).join('') : '')}
 
             ${filteredProjAssigned.length ? `
               <div>
                 <div class="flex items-center justify-between gap-2 px-3 pt-5 pb-1.5 border-b border-[var(--stage-grid)]">
                   <button class="flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--stage-muted)] hover:text-[var(--stage-ink)] cursor-pointer" data-action="toggle-my-proj-tasks">
-                    <span>${ui.showMyProjTasks ? '▾' : '▸'}</span>
+                    <span>${(ui.showMyProjTasks || isSpecificBiz) ? '▾' : '▸'}</span>
                     <span>${uiIcon('folder', 14)}</span>
-                    <span>Assignées dans mes projets (${filteredProjAssigned.length})</span>
+                    <span>${selectedBizObj ? `Tâches de ${esc(selectedBizObj.name)} (${filteredProjAssigned.length})` : `Assignées dans mes projets (${filteredProjAssigned.length})`}</span>
                     ${projDueCount > 0 ? `<span class="text-[10.5px] font-bold px-1.5 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626] tabular-nums">${projDueCount} à traiter</span>` : ''}
                   </button>
+                  ${selectedBizObj ? `<button type="button" data-open-project="${esc(selectedBizObj.id)}" class="as-btn-ghost !h-6 text-[11.5px] !text-[var(--asana-blue)]">Ouvrir le projet →</button>` : ''}
                 </div>
-                ${ui.showMyProjTasks ? renderTaskRowsForSection(state, ui, filteredProjAssigned, { type: 'my_tasks' }) : ''}
+                ${(ui.showMyProjTasks || isSpecificBiz) ? renderTaskRowsForSection(state, ui, filteredProjAssigned, { type: 'my_tasks' }) : ''}
               </div>
             ` : ''}
 
@@ -6279,7 +6979,7 @@ function renderMyTasksView(state, ui) {
         : subView === 'matrix' ? (typeof renderEisenhowerMatrixView === 'function' ? renderEisenhowerMatrixView(state, ui, [...filteredDirect, ...filteredProjAssigned], { type: 'my_tasks' }) : '')
         : subView === 'calendar' ? renderCalendarView(state, ui, [...filteredDirect, ...filteredProjAssigned], { type: 'my_tasks' })
         : subView === 'planning' ? renderTimeBlockingView(state, ui)
-        : renderKnowledgeView(state.myKnowledgeNotes || [], { type: 'my_tasks' })}
+        : renderKnowledgeView(state, ui, state.myKnowledgeNotes || [], { type: 'my_tasks' })}
     </div>`;
 }
 
@@ -6440,12 +7140,24 @@ function renderProjectView(state, ui, project) {
                 </button>
               </div>
               <button class="as-btn-ghost !px-1.5 shrink-0" style="color:${project.favorite ? '#4573d2' : 'var(--stage-muted)'};" data-star-project="${esc(project.id)}" title="Favori">${project.favorite ? uiIcon('starFilled', 14) : uiIcon('star', 14)}</button>
-              ${!drawerOpen ? `
-                <button class="as-btn-ghost text-[12.5px] shrink-0 hidden md:inline-flex" data-action="open-status-modal">
-                  <span class="w-2 h-2 rounded-full" style="background:${st.color};"></span>
-                  <span>${esc(st.label)}</span>
-                </button>
-              ` : ''}
+              ${!drawerOpen ? (() => {
+                const pTot = projTasksAll.length;
+                const pDone = projTasksAll.filter(x => x.completed).length;
+                const pPct = pTot ? Math.round((pDone / pTot) * 100) : 0;
+                const pOver = projTasksAll.filter(x => isOverdue(x.dueDate, x.completed)).length;
+                return `
+                  <button class="as-btn-ghost text-[12.5px] shrink-0 hidden md:inline-flex" data-action="open-status-modal">
+                    <span class="w-2 h-2 rounded-full" style="background:${st.color};"></span>
+                    <span>${esc(st.label)}</span>
+                  </button>
+                  <div class="as-proj-health hidden lg:inline-flex" data-tip="Progression du projet : ${pDone}/${pTot} tâches terminées">
+                    <span class="w-14 h-1.5 rounded-full bg-[var(--stage-grid)] overflow-hidden inline-block"><span class="block h-full rounded-full bg-[#20aa77] transition-all" style="width:${pPct}%;"></span></span>
+                    <span class="font-semibold text-[var(--stage-ink)] tabular-nums">${pPct}%</span>
+                    <span class="tabular-nums opacity-80">${pTot - pDone} rest.</span>
+                  </div>
+                  ${pOver > 0 ? `<button type="button" data-set-filter="${ui.filter === 'overdue' ? 'all' : 'overdue'}" class="h-6 px-2 rounded-full text-[11px] font-semibold bg-[#fef2f2] text-[#dc2626] border border-[#fecaca] cursor-pointer hidden xl:inline-flex items-center gap-1 tabular-nums" data-tip="Filtrer les tâches en retard de ce projet">${pOver} en retard</button>` : ''}
+                `;
+              })() : ''}
             </div>
           </div>
 
@@ -6469,7 +7181,7 @@ function renderProjectView(state, ui, project) {
             { id: 'dashboard', label: 'Tableau de bord' },
             { id: 'messages', label: 'Messages' },
             { id: 'files', label: 'Fichiers' },
-            { id: 'knowledge', label: 'Connaissances' },
+            { id: 'knowledge', label: 'Notes & SOP' },
             { id: 'automation', label: 'Workflow & Formulaires' }
           ].map(t => `<button class="as-tab ${tab === t.id ? 'active' : ''}" data-project-tab="${t.id}">${t.label}</button>`).join('')}
         </div>
@@ -6550,7 +7262,7 @@ function renderProjectView(state, ui, project) {
         : tab === 'dashboard' ? renderProjectDashboard(state, project, projTasksAll)
         : tab === 'messages' ? (typeof renderProjectMessagesView === 'function' ? renderProjectMessagesView(state, project) : '')
         : tab === 'files' ? renderProjectFilesView(state, project, projTasksAll)
-        : tab === 'knowledge' ? renderKnowledgeView(project.notes || [], { type: 'project', projectId: project.id })
+        : tab === 'knowledge' ? renderKnowledgeView(state, ui, project.notes || [], { type: 'project', projectId: project.id })
         : (typeof renderProjectWorkflowView === 'function' ? renderProjectWorkflowView(state, project, ui) : renderProjectAutomationView(state, project))}
     </div>`;
 }
@@ -8940,64 +9652,132 @@ function renderAIMeetingsView(state, ui) {
 }
 
 /* ==========================================================================
-   GAME-CHANGER: PLANNING HORAIRE (TIME-BLOCKING 08H-20H)
+   GAME-CHANGER 2027: PLANNING HORAIRE DRAG-AND-DROP + AUTO-PLANIFIER
    ========================================================================== */
 function renderTimeBlockingView(state, ui) {
   const today = todayIsoStr();
   const blocks = (state.timeBlocks || []).filter(b => b.date === today);
+  const blockedTaskIds = new Set(blocks.map(b => b.taskId).filter(Boolean));
   const hours = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
-  const openTasks = state.tasks.filter(t => !t.completed).sort((a, b) => getPrio(a.priority).rank - getPrio(b.priority).rank).slice(0, 12);
+  const currentHr = new Date().getHours();
   const totalBlockedHrs = blocks.reduce((s, b) => s + (Number(b.durationHours) || 1), 0);
+  const capacityPct = Math.min(100, Math.round((totalBlockedHrs / 8) * 100));
+
+  const priorityQueue = state.tasks
+    .filter(t => !t.completed && !blockedTaskIds.has(t.id))
+    .sort((a, b) => {
+      const am = a.isMit ? 0 : 1, bm = b.isMit ? 0 : 1;
+      if (am !== bm) return am - bm;
+      const ao = isOverdue(a.dueDate, false) ? 0 : isDueToday(a.dueDate, false) ? 1 : 2;
+      const bo = isOverdue(b.dueDate, false) ? 0 : isDueToday(b.dueDate, false) ? 1 : 2;
+      if (ao !== bo) return ao - bo;
+      return getPrio(a.priority).rank - getPrio(b.priority).rank;
+    })
+    .slice(0, 14);
 
   return `
-    <div class="as-scroll as-canvas p-6 as-view-enter">
+    <div class="as-scroll as-canvas p-5 as-view-enter">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Left: Hour-by-Hour Day Plan -->
+        <!-- Left: Hour-by-Hour Drag-and-Drop Day Plan -->
         <div class="lg:col-span-8 as-card overflow-hidden">
-          <div class="px-5 py-4 border-b border-[var(--stage-grid)] flex flex-wrap items-center justify-between gap-2">
+          <div class="px-5 py-3.5 border-b border-[var(--stage-grid)] flex flex-wrap items-center justify-between gap-2.5 bg-[var(--stage-subtle)]">
             <div class="flex items-center gap-2.5">
               ${studioEmoji3d('flame', 22)}
               <div>
-                <h2 class="text-[15.5px] font-bold text-[var(--stage-ink)]">Planning Horaire du Jour (Time-Blocking)</h2>
-                <p class="text-[12px] text-[var(--stage-muted)]">Décidez exactement à quelle heure exécuter vos priorités aujourd'hui.</p>
+                <h2 class="text-[15.5px] font-bold text-[var(--stage-ink)] leading-tight">Planning Horaire du Jour (Time-Blocking)</h2>
+                <p class="text-[11.5px] text-[var(--stage-muted)]">Glissez vos tâches à droite sur un créneau, ou lancez l'Auto-Planification en 1 clic.</p>
               </div>
             </div>
-            <span class="px-3 py-1 rounded-full text-[12px] font-semibold bg-[#eef4fc] text-[var(--asana-blue)] tabular-nums">${totalBlockedHrs} h bloquées</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-auto-plan-day="1" class="as-btn-blue !h-7 !px-3 text-[11.5px]" data-tip="Placer automatiquement vos priorités Top 3 & Aujourd'hui dans les créneaux libres">
+                ${uiIcon('sparkles', 12)}<span>Auto-Planifier</span>
+              </button>
+              <button type="button" data-open-shutdown="1" class="as-btn-outline !h-7 !px-2.5 text-[11.5px]" data-tip="Lancer votre rituel de clôture de fin de journée">
+                ${uiIcon('moon', 12)}<span>Clôturer</span>
+              </button>
+              ${blocks.length ? `<button type="button" data-tb-clear-day="1" class="as-btn-ghost !h-7 !px-2 text-[11.5px] text-[var(--stage-muted)] hover:text-[#dc2626]" data-tip="Vider les créneaux d'aujourd'hui">Vider</button>` : ''}
+            </div>
           </div>
+
+          <!-- Realistic Daily Capacity Bar -->
+          <div class="px-5 py-2 border-b border-[var(--stage-grid)] bg-[var(--stage-bg)] flex items-center justify-between gap-3 text-[11.5px]">
+            <div class="flex items-center gap-2 flex-1 min-w-0">
+              <span class="text-[var(--stage-muted)] font-medium shrink-0">Charge du jour :</span>
+              <div class="flex-1 max-w-[220px] h-1.5 rounded-full bg-[var(--stage-grid)] overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width:${capacityPct}%;background:${totalBlockedHrs > 7.5 ? '#ea580c' : '#20aa77'};"></div>
+              </div>
+              <span class="font-semibold tabular-nums ${totalBlockedHrs > 7.5 ? 'text-[#ea580c]' : 'text-[var(--stage-ink)]'}">${totalBlockedHrs} h / 8 h</span>
+            </div>
+            ${totalBlockedHrs > 7.5 ? `<span class="text-[11px] font-semibold text-[#ea580c]">Journée dense — gardez de la marge</span>` : `<span class="text-[11px] text-[var(--stage-muted)]">Rythme réaliste</span>`}
+          </div>
+
           <div class="px-4 py-2">
             ${hours.map(hr => {
               const slotBlocks = blocks.filter(b => Math.floor(b.startHour) === hr);
+              const isNow = hr === currentHr;
+              const isLunch = hr === 12;
               return `
-                <div class="as-tb-slot">
-                  <div class="as-tb-hour">${String(hr).padStart(2, '0')}:00</div>
-                  <div class="pl-3 py-1.5 flex flex-col gap-1.5">
-                    ${slotBlocks.length ? slotBlocks.map(b => `
-                      <div class="px-3 py-2 rounded-lg text-white flex items-center justify-between gap-2 shadow-sm" style="background:${b.color || '#4573d2'};">
-                        <div class="min-w-0 flex-1">
-                          <div class="text-[12.5px] font-semibold truncate">${esc(b.title)}</div>
-                          <div class="text-[11px] opacity-85 tabular-nums">${String(hr).padStart(2, '0')}:00 • ${b.durationHours} h</div>
-                        </div>
-                        <div class="flex items-center gap-1 shrink-0">
-                          ${b.taskId ? `<button type="button" data-open-focus="${esc(b.taskId)}" class="h-6 px-2 rounded bg-white/20 hover:bg-white/30 text-[11px] font-semibold cursor-pointer">Focus</button>` : ''}
-                          <button type="button" data-del-timeblock="${esc(b.id)}" class="h-6 px-1.5 rounded bg-white/15 hover:bg-white/30 text-xs cursor-pointer">✕</button>
-                        </div>
-                      </div>
-                    `).join('') : `<div class="text-[11.5px] text-[var(--stage-placeholder)] py-1.5">Créneau libre</div>`}
+                <div class="as-tb-slot" data-tb-drop-hour="${hr}">
+                  <div class="as-tb-hour flex flex-col items-end justify-center gap-0.5">
+                    <span class="${isNow ? 'text-[#ef4444] font-bold' : ''}">${String(hr).padStart(2, '0')}:00</span>
+                    ${isNow ? `<span class="as-tb-now-badge"><span class="w-1.5 h-1.5 rounded-full bg-[#ef4444]"></span>Maint.</span>` : ''}
+                  </div>
+                  <div class="pl-3 py-1.5 flex flex-col gap-1.5 min-h-[46px] justify-center">
+                    ${slotBlocks.length ? slotBlocks.map(b => {
+                      const linkedTask = b.taskId ? state.tasks.find(x => x.id === b.taskId) : null;
+                      const isDone = !!linkedTask?.completed;
+                      return `
+                        <div class="px-3 py-2 rounded-lg text-white flex flex-wrap items-center justify-between gap-2 shadow-sm ${isDone ? 'opacity-65' : ''}" style="background:${isDone ? '#20aa77' : (b.color || '#4573d2')};">
+                          <div class="flex items-center gap-2 min-w-0 flex-1">
+                            ${linkedTask ? `<button type="button" data-toggle-task="${esc(linkedTask.id)}" class="as-cal-pill-check !w-4 !h-4" data-tip="${isDone ? 'Rouvrir' : 'Terminer la tâche'}">${isDone ? uiIcon('check', 10) : ''}</button>` : ''}
+                            <div class="min-w-0 flex-1">
+                              <div class="text-[12.5px] font-semibold truncate ${isDone ? 'line-through' : ''} ${linkedTask ? 'cursor-pointer hover:underline' : ''}" ${linkedTask ? `data-open-task="${esc(linkedTask.id)}"` : ''}>${esc(b.title)}</div>
+                              <div class="text-[11px] opacity-85 tabular-nums">${String(hr).padStart(2, '0')}:00 • ${b.durationHours} h</div>
+                            </div>
+                          </div>
+                          <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" data-tb-resize="${esc(b.id)}" class="h-6 px-1.5 rounded bg-white/18 hover:bg-white/30 text-[10.5px] font-semibold cursor-pointer tabular-nums" data-tip="Changer la durée (30m / 1h / 1h30 / 2h)">${b.durationHours}h ↻</button>
+                            ${b.taskId ? `<button type="button" data-open-focus="${esc(b.taskId)}" class="h-6 px-2 rounded bg-white/22 hover:bg-white/35 text-[11px] font-semibold cursor-pointer">Focus</button>` : ''}
+                            <button type="button" data-del-timeblock="${esc(b.id)}" class="h-6 px-1.5 rounded bg-white/15 hover:bg-white/30 text-xs cursor-pointer" data-tip="Retirer du planning">✕</button>
+                          </div>
+                        </div>`;
+                    }).join('') : `<div class="text-[11.5px] text-[var(--stage-placeholder)] py-1 flex items-center justify-between"><span>${isLunch ? 'Pause déjeuner conseillée (ou déposez une tâche ici)' : 'Créneau libre — déposez une tâche ici'}</span></div>`}
                   </div>
                 </div>`;
             }).join('')}
           </div>
         </div>
 
-        <!-- Right: Quick Slot Scheduler -->
+        <!-- Right: Draggable Priority Queue + Quick Custom Block -->
         <div class="lg:col-span-4 space-y-4">
-          <form class="as-card p-5 space-y-3" data-add-timeblock-form="1">
-            <div class="text-[14px] font-semibold text-[var(--stage-ink)]">Bloquer un créneau Focus</div>
-            <select name="taskId" class="as-input w-full text-xs">
-              <option value="">— Choisir une tâche existante —</option>
-              ${openTasks.map(t => `<option value="${esc(t.id)}">${esc(getTaskFirstLine(t.title).slice(0, 52))}</option>`).join('')}
-            </select>
-            <input name="customTitle" placeholder="Ou titre personnalisé (ex. Deep Work Ads)" class="as-input w-full text-xs" />
+          <div class="as-card overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--stage-grid)] bg-[var(--stage-subtle)] flex items-center justify-between">
+              <div class="text-[13px] font-semibold text-[var(--stage-ink)]">À placer aujourd'hui (${priorityQueue.length})</div>
+              <span class="text-[10.5px] text-[var(--stage-muted)]">Glisser → horaire</span>
+            </div>
+            <div class="p-2.5 space-y-1.5 max-h-[380px] overflow-y-auto">
+              ${priorityQueue.length ? priorityQueue.map(tk => {
+                const dur = tk.duration || '1 h';
+                return `
+                  <div draggable="true" data-tb-drag-task="${esc(tk.id)}"
+                       class="as-hover-group p-2.5 rounded-lg border border-[var(--stage-grid)] bg-[var(--stage-bg)] hover:border-[var(--asana-blue)] cursor-grab flex items-center gap-2 transition">
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${getPrio(tk.priority).color};"></span>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-[12px] font-medium text-[var(--stage-ink)] truncate">${tk.isMit ? '★ ' : ''}${esc(getTaskFirstLine(tk.title))}</div>
+                      <div class="text-[10.5px] text-[var(--stage-muted)] flex items-center gap-1.5 mt-0.5">
+                        <span class="tabular-nums">${esc(dur)}</span>
+                        ${isOverdue(tk.dueDate, false) ? `<span class="text-[#dc2626] font-semibold">• En retard</span>` : isDueToday(tk.dueDate, false) ? `<span class="text-[#16a34a] font-semibold">• Aujourd'hui</span>` : ''}
+                      </div>
+                    </div>
+                    <button type="button" data-tb-quick-place="${esc(tk.id)}" class="as-cell-quick shrink-0" data-tip="Placer sur le prochain créneau libre">+ Placer</button>
+                  </div>`;
+              }).join('') : `<div class="py-8 text-center text-[12px] text-[var(--stage-muted)]">✓ Toutes vos tâches prioritaires sont planifiées !</div>`}
+            </div>
+          </div>
+
+          <form class="as-card p-4 space-y-2.5" data-add-timeblock-form="1">
+            <div class="text-[13px] font-semibold text-[var(--stage-ink)]">Ajouter un bloc libre (appel, pause…)</div>
+            <input name="customTitle" placeholder="Ex : Appel fournisseur, Sport, Deep Work Ads…" class="as-input w-full text-xs" />
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="block text-[11px] text-[var(--stage-muted)] mb-1">Heure début</label>
@@ -9016,15 +9796,118 @@ function renderTimeBlockingView(state, ui) {
                 </select>
               </div>
             </div>
-            <button type="submit" class="as-btn-blue w-full">${uiIcon('plus', 13)}<span>Ajouter au planning</span></button>
+            <button type="submit" class="as-btn-outline w-full text-xs font-semibold">${uiIcon('plus', 13)}<span>Bloquer ce créneau</span></button>
           </form>
-
-          <div class="as-card p-4 space-y-2">
-            <div class="text-[12.5px] font-semibold text-[var(--stage-ink)]">Raccourci Saisie Intelligente</div>
-            <p class="text-[11.5px] text-[var(--stage-muted)] leading-relaxed">Dans n'importe quelle liste, tapez par exemple :<br/><code class="px-1.5 py-0.5 rounded bg-[var(--stage-subtle)] text-[var(--asana-blue)]">Pub TikTok #demain !urgent 2h</code><br/>La date, la priorité et la durée se remplissent automatiquement&nbsp;!</p>
-          </div>
         </div>
       </div>
+    </div>`;
+}
+
+/* ==========================================================================
+   GAME-CHANGER 2027: RITUEL DE CLÔTURE DU JOUR (DAILY SHUTDOWN — SUNSAMA GRADE)
+   ========================================================================== */
+function renderDailyShutdownModal(state) {
+  const todayIso = todayIsoStr();
+  const dailyDone = (state.dailyWins && state.dailyWins.date === todayIso) ? (state.dailyWins.count || 0) : 0;
+  const dailyGoal = state.dailyGoal || 5;
+  const goalReached = dailyDone >= dailyGoal;
+  const totalSec = (state.tasks || []).reduce((s, t) => s + (t.trackedSeconds || 0), 0);
+  const remainingToday = (state.tasks || []).filter(t => !t.completed && (t.myTaskSectionId || t.assigneeId === state.currentUserId) && (isDueToday(t.dueDate, false) || isOverdue(t.dueDate, false)));
+  const lastLog = (state.dailyShutdownLog || [])[0] || null;
+  const tomorrowMit = (state.tasks || []).find(t => !t.completed && t.isMit) || null;
+
+  return `
+    <div class="as-modal-backdrop" data-close-modal="1">
+      <form class="as-modal-box max-w-2xl" data-stop-modal="1" data-submit-shutdown="1">
+        <div class="px-5 py-3.5 border-b border-[var(--stage-grid)] flex items-center justify-between bg-[var(--stage-subtle)]">
+          <div class="flex items-center gap-2.5">
+            ${studioEmoji3d('trophy', 24)}
+            <div>
+              <h2 class="text-[15.5px] font-bold text-[var(--stage-ink)]">Clôturer ma journée • Rituel du Soir</h2>
+              <div class="text-[11.5px] text-[var(--stage-muted)]">30 secondes pour célébrer, trier le reste et verrouiller le cap n°1 de demain.</div>
+            </div>
+          </div>
+          <button type="button" class="as-btn-ghost !px-1.5" data-close-modal="1">${uiIcon('close', 15)}</button>
+        </div>
+
+        <div class="p-5 space-y-5 overflow-y-auto max-h-[72vh] bg-[var(--stage-bg)]">
+          <!-- Step 1: Daily Victory Summary -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl border text-center ${goalReached ? 'bg-[#f0fdf4] border-[#bbf7d0]' : 'bg-[var(--stage-subtle)] border-[var(--stage-grid)]'}">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)]">Validées aujourd'hui</div>
+              <div class="text-[24px] font-bold tabular-nums ${goalReached ? 'text-[#15803d]' : 'text-[var(--asana-blue)]'}">${dailyDone} / ${dailyGoal}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-center">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)]">Temps Focus</div>
+              <div class="text-[22px] font-bold text-[var(--stage-ink)] tabular-nums">${formatDurationSeconds(totalSec)}</div>
+            </div>
+            <div class="p-3.5 rounded-xl border text-center ${remainingToday.length === 0 ? 'bg-[#f0fdf4] border-[#bbf7d0]' : 'bg-[#fffbeb] border-[#fde68a]'}">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)]">À trier ce soir</div>
+              <div class="text-[24px] font-bold tabular-nums ${remainingToday.length === 0 ? 'text-[#15803d]' : 'text-[#d97706]'}">${remainingToday.length}</div>
+            </div>
+          </div>
+
+          <!-- Step 2: 1-Click Remaining Task Triage -->
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[13px] font-bold text-[var(--stage-ink)]">1. Trier les tâches en suspens (Aujourd'hui & Retards)</div>
+              ${remainingToday.length > 0 ? `
+                <button type="button" data-shutdown-defer-all="1" class="as-btn-outline !h-7 !px-2.5 text-[11.5px] !text-[var(--asana-blue)] !border-[var(--asana-blue)]/40">
+                  ${uiIcon('repeat', 12)}<span>Tout reporter à demain</span>
+                </button>
+              ` : ''}
+            </div>
+
+            ${remainingToday.length ? `
+              <div class="divide-y divide-[var(--stage-grid)] border border-[var(--stage-grid)] rounded-xl overflow-hidden">
+                ${remainingToday.map(tk => `
+                  <div class="px-3 py-2.5 bg-[var(--stage-card)] flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                      <span class="w-2 h-2 rounded-full shrink-0" style="background:${getPrio(tk.priority).color};"></span>
+                      <span class="text-[12.5px] font-medium text-[var(--stage-ink)] truncate">${esc(getTaskFirstLine(tk.title))}</span>
+                      ${isOverdue(tk.dueDate, false) ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#fee2e2] text-[#dc2626] shrink-0">Retard</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" data-shutdown-triage="done" data-task-id="${esc(tk.id)}" class="as-cell-quick !h-6 hover:!text-[#16a34a] hover:!border-[#16a34a]" data-tip="Marquer terminée">✓ Fait</button>
+                      <button type="button" data-shutdown-triage="tomorrow" data-task-id="${esc(tk.id)}" class="as-cell-quick !h-6" data-tip="Reporter à demain">Demain</button>
+                      <button type="button" data-shutdown-triage="week" data-task-id="${esc(tk.id)}" class="as-cell-quick !h-6" data-tip="Reporter à +7 jours">+7j</button>
+                      <button type="button" data-shutdown-triage="clear" data-task-id="${esc(tk.id)}" class="as-cell-quick !h-6 hover:!text-[#dc2626]" data-tip="Retirer la date">×</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="p-3.5 rounded-xl bg-[#f0fdf4] border border-[#bbf7d0] text-[12.5px] font-semibold text-[#15803d] flex items-center gap-2">
+                ${uiIcon('check', 15)}<span>Journée 100 % propre — aucune tâche en suspens pour aujourd'hui !</span>
+              </div>
+            `}
+          </div>
+
+          <!-- Step 3: Lock Tomorrow's #1 Priority -->
+          <div class="space-y-3 pt-1 border-t border-[var(--stage-grid)]">
+            <div class="text-[13px] font-bold text-[var(--stage-ink)]">2. Verrouiller demain matin (zéro hésitation au réveil)</div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-[var(--stage-muted)] mb-1">Priorité absolue n°1 pour demain (créée & épinglée dans votre Top 3 ★)</label>
+              <input type="text" name="tomorrowTop" placeholder="${tomorrowMit ? `Déjà dans votre Top 3 : ${esc(getTaskFirstLine(tomorrowMit.title).slice(0, 48))}` : 'Ex : Finaliser les 3 créas pub et lancer le test ABO'}"
+                     class="as-input w-full text-[12.5px]" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-[var(--stage-muted)] mb-1">Note rapide de fin de journée (optionnel)</label>
+              <input type="text" name="reflection" value="${esc(lastLog?.date === todayIso ? (lastLog.reflection || '') : '')}"
+                     placeholder="Ex : Belle avancée sur 1 : NEXT, demain focus 100% acquisition dès 9h."
+                     class="as-input w-full text-[12.5px]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="px-5 py-3 border-t border-[var(--stage-grid)] flex items-center justify-between gap-2 bg-[var(--stage-subtle)]">
+          <span class="text-[11.5px] text-[var(--stage-muted)]">Fermez sereinement — demain matin tout est déjà prêt.</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="as-btn-outline" data-close-modal="1">Plus tard</button>
+            <button type="submit" class="as-btn-blue">${uiIcon('moon', 13)}<span>Clôturer ma journée ✓</span></button>
+          </div>
+        </div>
+      </form>
     </div>`;
 }
 
@@ -10094,9 +10977,13 @@ function renderPresentationPortalModal(state, ui) {
 
 function renderShortcutsModal() {
   const list = [
-    ['⌘K / Ctrl+K', 'Recherche avancée & Filtres enregistrés'],
+    ['⌘K / Ctrl+K', 'Palette universelle (Tâches, Notes, Projets, Actions + ↑↓↵)'],
     ['⌘J / Ctrl+J', 'Ouvrir / Fermer Asana Dash (Copilote IA)'],
     ['Q', 'Création rapide d\'une nouvelle tâche'],
+    ['N', 'Ouvrir / Fermer le Bloc-notes éclair'],
+    ['D', 'Lancer le rituel « Clôturer ma journée »'],
+    ['Double-clic', 'Renommer directement le titre d\'une tâche dans la liste'],
+    ['Clic droit', 'Menu rapide sur n\'importe quelle tâche ou carte'],
     ['?', 'Afficher ce guide des raccourcis clavier'],
     ['Échap', 'Fermer le panneau, le menu ou la fenêtre active'],
     ['#demain !urgent 2h', 'Saisie intelligente (date, priorité, durée) dans toute liste']
@@ -10856,6 +11743,10 @@ function renderTaskDrawer(state, ui) {
                 <select data-drawer-field="recurrence" class="as-input !py-1 !px-2 text-[12px] cursor-pointer flex-1 min-w-[138px]">
                   ${RECURRENCES.map(r => `<option value="${r.id}" ${(rootTask.recurrence || 'none') === r.id ? 'selected' : ''}>${esc(r.label)}</option>`).join('')}
                 </select>
+                ${rootTask.recurrence && rootTask.recurrence !== 'none' && typeof computeNextRecurrenceDate === 'function' ? (() => {
+                  const nextIso = computeNextRecurrenceDate(rootTask.dueDate || todayIsoStr(), rootTask.recurrence);
+                  return nextIso ? `<span class="w-full text-[11px] font-medium text-[var(--asana-blue)] inline-flex items-center gap-1 mt-0.5">${uiIcon('repeat', 11)}<span>Auto-création du prochain cycle à la validation : <strong>${esc(formatShortDate(nextIso))}</strong></span></span>` : '';
+                })() : ''}
               ` : ''}
             </div>
           </div>
@@ -11012,10 +11903,17 @@ function renderTaskDrawer(state, ui) {
 
         <!-- DESCRIPTION CARD -->
         <div class="as-drawer-section space-y-2">
-          <div class="flex items-center gap-2 text-[13.5px] font-semibold text-[var(--stage-ink)]">
-            <span class="text-[var(--stage-muted)]">${uiIcon('fileText', 15)}</span><span>Description</span>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-[13.5px] font-semibold text-[var(--stage-ink)]">
+              <span class="text-[var(--stage-muted)]">${uiIcon('fileText', 15)}</span><span>Description</span>
+            </div>
+            ${!isSubtask && String(target.description || '').trim() ? `
+              <button type="button" data-desc-to-subtasks="${esc(rootTask.id)}" class="as-btn-outline !h-6 !px-2 text-[11px] !text-[var(--asana-blue)] !border-[#c8daf8] hover:!bg-[var(--stage-selected)]" data-tip="Transformer chaque ligne de la description en sous-tâche cochable">
+                ${uiIcon('bolt', 11)}<span>Lignes → Sous-tâches</span>
+              </button>
+            ` : ''}
           </div>
-          <textarea rows="3" data-drawer-field="description" placeholder="Ajoutez des détails, instructions, liens ou notes..."
+          <textarea rows="3" data-drawer-field="description" placeholder="Ajoutez des détails, instructions, liens ou collez une liste d'étapes..."
                     class="as-input w-full text-[13px] leading-relaxed resize-y !p-3">${esc(target.description || '')}</textarea>
         </div>
 
@@ -11064,6 +11962,7 @@ function renderTaskDrawer(state, ui) {
                           ${(sub.subtasks || []).length > 0 ? `<span class="text-[11px] text-[var(--stage-muted)] inline-flex items-center gap-0.5">${sub.subtasks.length} ${uiIcon('subtask', 11)}</span>` : ''}
                         </div>
                         <div class="flex items-center gap-1">
+                          ${!isSubtask ? `<button type="button" class="as-btn-ghost !h-6 !px-1.5 text-[11px]" data-promote-subtask="${esc(sub.id)}" data-tip="Promouvoir en tâche indépendante">${uiIcon('arrowUpRight', 12)}</button>` : ''}
                           <button class="as-btn-ghost !h-6 !px-2 text-[11.5px] font-medium" data-drill-subtask="${esc(sub.id)}" data-tip="Ouvrir cette sous-tâche">Ouvrir ${uiIcon('chevronRight', 11)}</button>
                           <button class="as-btn-ghost !h-6 !px-1.5 text-[var(--asana-danger)]" data-drawer-del-sub="${esc(sub.id)}" data-tip="Supprimer">${uiIcon('trash', 12)}</button>
                         </div>
@@ -11175,10 +12074,36 @@ function renderTaskDrawer(state, ui) {
 function renderActiveModal(state, ui) {
   const m = ui.modal;
   if (!m) return '';
+  if (m.type === 'daily_shutdown' && typeof renderDailyShutdownModal === 'function') {
+    return renderDailyShutdownModal(state);
+  }
   if (m.type === 'cmdk') {
-    const q = (ui.cmdQuery || '').trim().toLowerCase();
+    const rawQ = String(ui.cmdQuery || '').trim();
+    const q = rawQ.toLowerCase();
     const flt = ui.cmdFilters || { priority: 'all', status: 'all', overdueOnly: false, milestonesOnly: false };
-    const matchProjs = state.projects.filter(p => !q || `${p.emoji || ''} ${p.name}`.toLowerCase().includes(q)).slice(0, 5);
+    const isTaskFiltered = !!(flt.priority !== 'all' || flt.status !== 'all' || flt.overdueOnly || flt.milestonesOnly);
+
+    const quickCommands = [
+      { id: 'shutdown', label: 'Clôturer ma journée (Rituel du soir)', icon: 'moon', hint: 'D', keywords: 'cloturer soir shutdown rituel bilan' },
+      { id: 'auto-plan', label: 'Auto-Planifier ma journée (Time-Blocking)', icon: 'sparkles', hint: 'Planning', keywords: 'auto planifier planning horaire timeblock' },
+      { id: 'new-sop', label: 'Créer une nouvelle note / SOP', icon: 'fileText', hint: 'Notes', keywords: 'note sop procedure doc ecrire' },
+      { id: 'scratchpad', label: 'Ouvrir le Bloc-notes éclair', icon: 'edit', hint: 'N', keywords: 'bloc notes capture rapide idee' },
+      { id: 'new-task', label: 'Nouvelle tâche dans Mes tâches', icon: 'plus', hint: 'Q', keywords: 'nouvelle tache creer ajouter' },
+      { id: 'new-project', label: 'Créer un nouveau projet / business', icon: 'folder', hint: '', keywords: 'nouveau projet business site' },
+      { id: 'dash', label: 'Ouvrir Asana Dash (Copilote IA)', icon: 'sparkles', hint: '⌘J', keywords: 'ia dash copilote assistant' },
+      { id: 'toggle-theme', label: state.theme === 'dark' ? 'Passer en Mode Clair' : 'Passer en Mode Sombre', icon: 'palette', hint: 'Thème', keywords: 'sombre clair dark light theme' },
+      { id: 'settings', label: 'Ouvrir la Console Administrateur', icon: 'settings', hint: '', keywords: 'console admin parametres reglages' }
+    ];
+    const matchCommands = isTaskFiltered ? [] : quickCommands.filter(c => !q || `${c.label} ${c.keywords}`.toLowerCase().includes(q)).slice(0, q ? 4 : 6);
+
+    const matchProjs = isTaskFiltered ? [] : state.projects.filter(p => !q || `${p.emoji || ''} ${p.name}`.toLowerCase().includes(q)).slice(0, 5);
+
+    const allNotes = [
+      ...(state.myKnowledgeNotes || []).map(n => ({ ...n, _ctx: 'my_tasks', _projId: '', _scopeName: 'Mes tâches' })),
+      ...state.projects.flatMap(p => (p.notes || []).map(n => ({ ...n, _ctx: 'project', _projId: p.id, _scopeName: p.name })))
+    ];
+    const matchNotes = isTaskFiltered ? [] : allNotes.filter(n => !q || `${n.title || ''} ${n.content || ''}`.toLowerCase().includes(q)).slice(0, q ? 5 : 3);
+
     const matchTasks = state.tasks.filter(t => {
       const textOk = !q || (t.title || '').toLowerCase().includes(q) || (t.subtasks || []).some(s => (s.title || '').toLowerCase().includes(q));
       if (!textOk) return false;
@@ -11188,19 +12113,23 @@ function renderActiveModal(state, ui) {
       if (flt.overdueOnly && !isOverdue(t.dueDate, t.completed)) return false;
       if (flt.milestonesOnly && !t.isMilestone) return false;
       return true;
-    }).slice(0, 14);
-    const hasFilter = !!(q || flt.priority !== 'all' || flt.status !== 'all' || flt.overdueOnly || flt.milestonesOnly);
+    }).slice(0, 12);
+
+    const hasFilter = !!(q || isTaskFiltered);
+    let navIdx = 0;
+    const totalNavItems = (rawQ ? 1 : 0) + matchCommands.length + matchProjs.length + matchNotes.length + matchTasks.length;
+    const selIdx = totalNavItems > 0 ? Math.max(0, Math.min(ui.cmdSelectedIdx || 0, totalNavItems - 1)) : -1;
 
     return `
       <div class="as-modal-backdrop" data-close-modal="1">
         <div class="as-modal-box max-w-2xl" data-stop-modal="1">
           <div class="p-3.5 border-b border-[var(--stage-grid)] flex items-center gap-2.5">
-            <span class="text-[var(--stage-muted)]">${uiIcon('search', 16)}</span>
-            <input id="cmdk-input" autofocus type="text" value="${esc(ui.cmdQuery || '')}" data-cmdk-input="1" placeholder="Recherche avancée : tâches, sous-tâches, projets..." class="bg-transparent text-[14px] text-[var(--stage-ink)] outline-none flex-1" />
-            ${hasFilter ? `<button type="button" data-save-current-search="1" class="as-btn-outline !h-7 !px-2.5 text-[11.5px] shrink-0">${uiIcon('star', 12)}<span>Enregistrer cette recherche</span></button>` : ''}
+            <span class="text-[var(--asana-blue)]">${uiIcon('search', 16)}</span>
+            <input id="cmdk-input" autofocus type="text" value="${esc(ui.cmdQuery || '')}" data-cmdk-input="1" placeholder="Tapez une tâche, note, projet ou action… (ex. Appeler client #demain !urgent)" class="bg-transparent text-[14px] text-[var(--stage-ink)] outline-none flex-1" />
+            ${hasFilter ? `<button type="button" data-save-current-search="1" class="as-btn-outline !h-7 !px-2.5 text-[11.5px] shrink-0">${uiIcon('star', 12)}<span>Enregistrer</span></button>` : ''}
             <span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-muted)]">Échap</span>
           </div>
-          <!-- Advanced Search Filter Bar (Official Asana Saved Search Criteria) -->
+          <!-- Advanced Search Filter Bar -->
           <div class="px-3.5 py-2 border-b border-[var(--stage-grid)] bg-[var(--stage-subtle)] flex flex-wrap items-center gap-1.5 text-[11.5px]">
             <span class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)] mr-1">Filtres :</span>
             ${[
@@ -11218,30 +12147,100 @@ function renderActiveModal(state, ui) {
             <button type="button" data-cmd-filter-overdue="1" class="px-2 py-0.5 rounded-full cursor-pointer transition ${flt.overdueOnly ? 'bg-[#dc2626] text-white font-semibold' : 'bg-[var(--stage-bg)] border border-[var(--stage-grid)] text-[var(--stage-muted)] hover:text-[#dc2626]'}">En retard</button>
             <button type="button" data-cmd-filter-milestone="1" class="px-2 py-0.5 rounded-full cursor-pointer transition ${flt.milestonesOnly ? 'bg-[#0f766e] text-white font-semibold' : 'bg-[var(--stage-bg)] border border-[var(--stage-grid)] text-[var(--stage-muted)] hover:text-[#0f766e]'}">Jalons ◇</button>
           </div>
-          <div class="p-3 overflow-y-auto max-h-[60vh] space-y-3">
-            ${!hasFilter ? `
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                <button class="as-btn-outline justify-start text-xs" data-cmdk-act="new-task">${uiIcon('plus', 13)}<span>Nouvelle tâche</span></button>
-                <button class="as-btn-outline justify-start text-xs" data-cmdk-act="new-project">${uiIcon('folder', 13)}<span>Nouveau projet</span></button>
-                <button class="as-btn-outline justify-start text-xs" data-cmdk-act="dash">${uiIcon('sparkles', 13)}<span>Asana Dash</span></button>
-                <button class="as-btn-outline justify-start text-xs" data-cmdk-act="settings">${uiIcon('settings', 13)}<span>Console Admin</span></button>
+
+          <div id="as-cmdk-list" class="p-3 overflow-y-auto max-h-[58vh] space-y-3">
+            ${rawQ ? (() => {
+              const idx = navIdx++;
+              return `
+                <button type="button" data-cmdk-create="1" data-cmdk-idx="${idx}"
+                        class="as-cmdk-row ${idx === selIdx ? 'active' : ''} w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg cursor-pointer text-left">
+                  <span class="flex items-center gap-2 text-[13px] font-semibold text-[var(--asana-blue)] min-w-0">
+                    ${uiIcon('plus', 14)}
+                    <span class="truncate">Créer la tâche « ${esc(rawQ)} » dans Mes tâches</span>
+                  </span>
+                  <span class="text-[11px] text-[var(--stage-muted)] shrink-0">Saisie intelligente ↵</span>
+                </button>`;
+            })() : ''}
+
+            ${matchCommands.length ? `
+              <div>
+                <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)] px-2 mb-1">Actions rapides</div>
+                <div class="space-y-0.5">
+                  ${matchCommands.map(c => {
+                    const idx = navIdx++;
+                    return `
+                      <button type="button" data-cmdk-act="${esc(c.id)}" data-cmdk-idx="${idx}"
+                              class="as-cmdk-row ${idx === selIdx ? 'active' : ''} w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg cursor-pointer text-[13px] text-[var(--stage-ink)]">
+                        <span class="flex items-center gap-2.5 min-w-0"><span class="text-[var(--asana-blue)] shrink-0">${uiIcon(c.icon, 14)}</span><span class="truncate font-medium">${esc(c.label)}</span></span>
+                        ${c.hint ? `<span class="text-[10.5px] font-mono px-1.5 py-0.5 rounded bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-muted)] shrink-0">${esc(c.hint)}</span>` : ''}
+                      </button>`;
+                  }).join('')}
+                </div>
               </div>
-              ${(state.savedSearches || []).length ? `
-                <div>
-                  <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)] px-2 mb-1">Recherches enregistrées</div>
-                  <div class="flex flex-wrap gap-1.5 px-1">
-                    ${state.savedSearches.map(ss => `<button type="button" data-run-saved-search="${esc(ss.id)}" class="px-2.5 py-1 rounded-full text-[12px] font-medium bg-[var(--stage-subtle)] border border-[var(--stage-grid)] hover:border-[var(--asana-blue)] text-[var(--stage-ink)] cursor-pointer transition">${uiIcon('search', 11)} <span class="ml-1">${esc(ss.name)}</span></button>`).join('')}
-                  </div>
-                </div>` : ''}
             ` : ''}
-            ${matchProjs.length && !flt.overdueOnly && !flt.milestonesOnly && flt.priority === 'all' && flt.status === 'all' ? `<div><div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)] px-2 mb-1">Projets</div>${matchProjs.map(p => `<div data-cmdk-project="${esc(p.id)}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-[var(--stage-subtle)] cursor-pointer text-[13px]">${projBadgeHtml(p, 22)}<span class="font-medium text-[var(--stage-ink)] flex items-center gap-1.5 min-w-0">${p.emoji ? renderEmoji(p.emoji, 15) : ''}<span class="truncate">${esc(p.name)}</span></span></div>`).join('')}</div>` : ''}
+
+            ${!hasFilter && (state.savedSearches || []).length ? `
+              <div>
+                <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)] px-2 mb-1">Recherches enregistrées</div>
+                <div class="flex flex-wrap gap-1.5 px-1">
+                  ${state.savedSearches.map(ss => `<button type="button" data-run-saved-search="${esc(ss.id)}" class="px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[var(--stage-subtle)] border border-[var(--stage-grid)] hover:border-[var(--asana-blue)] text-[var(--stage-ink)] cursor-pointer transition">${uiIcon('search', 11)} <span class="ml-1">${esc(ss.name)}</span></button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${matchProjs.length ? `
+              <div>
+                <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)] px-2 mb-1">Projets & Business</div>
+                <div class="space-y-0.5">
+                  ${matchProjs.map(p => {
+                    const idx = navIdx++;
+                    return `
+                      <div data-cmdk-project="${esc(p.id)}" data-cmdk-idx="${idx}" class="as-cmdk-row ${idx === selIdx ? 'active' : ''} flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer text-[13px]">
+                        <div class="flex items-center gap-2.5 min-w-0">${projBadgeHtml(p, 22)}<span class="font-medium text-[var(--stage-ink)] flex items-center gap-1.5 min-w-0">${p.emoji ? renderEmoji(p.emoji, 15) : ''}<span class="truncate">${esc(p.name)}</span></span></div>
+                        <span class="text-[11px] text-[var(--stage-muted)] shrink-0">Projet</span>
+                      </div>`;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${matchNotes.length ? `
+              <div>
+                <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)] px-2 mb-1">Notes & SOP</div>
+                <div class="space-y-0.5">
+                  ${matchNotes.map(n => {
+                    const idx = navIdx++;
+                    const cat = typeof getNoteCategory === 'function' ? getNoteCategory(n.category) : { label: 'Note', color: '#475569' };
+                    return `
+                      <div data-cmdk-note="${esc(n.id)}" data-cmdk-note-ctx="${esc(n._ctx)}" data-cmdk-note-proj="${esc(n._projId)}" data-cmdk-idx="${idx}"
+                           class="as-cmdk-row ${idx === selIdx ? 'active' : ''} flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg cursor-pointer text-[13px]">
+                        <span class="flex items-center gap-2 min-w-0"><span style="color:${cat.color};">${uiIcon('fileText', 14)}</span><span class="truncate font-medium text-[var(--stage-ink)]">${esc(n.title || 'Sans titre')}</span></span>
+                        <span class="text-[11px] text-[var(--stage-muted)] shrink-0">${esc(n._scopeName)}</span>
+                      </div>`;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
             <div>
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--stage-muted)] px-2 mb-1">Tâches correspondantes (${matchTasks.length})</div>
-              ${matchTasks.length ? matchTasks.map(t => {
-                const df = formatAsanaDate(t.dueDate, t.completed);
-                return `<div data-cmdk-task="${esc(t.id)}" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--stage-subtle)] cursor-pointer text-[13px]"><span class="truncate text-[var(--stage-ink)] flex items-center gap-1.5 min-w-0 ${t.completed ? 'line-through opacity-60' : ''}">${t.isMilestone ? `<span class="text-[#0f766e]">◇</span>` : ''}<span class="truncate">${esc(getTaskFirstLine(t.title))}</span></span><div class="flex items-center gap-1.5 shrink-0">${!df.isEmpty ? `<span class="text-[11px] ${df.cls === 'is-overdue' ? 'text-[#dc2626] font-semibold' : 'text-[var(--stage-muted)]'}">${esc(df.text)}</span>` : ''}<span class="as-prio ${getPrio(t.priority).cls} !h-5 !text-[11px] !px-2">${esc(getPrio(t.priority).short)}</span></div></div>`;
-              }).join('') : `<div class="py-6 text-center text-xs text-[var(--stage-muted)]">Aucune tâche ne correspond à ces critères.</div>`}
+              <div class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--stage-muted)] px-2 mb-1">Tâches (${matchTasks.length})</div>
+              <div class="space-y-0.5">
+                ${matchTasks.length ? matchTasks.map(t => {
+                  const idx = navIdx++;
+                  const df = formatAsanaDate(t.dueDate, t.completed);
+                  return `
+                    <div data-cmdk-task="${esc(t.id)}" data-cmdk-idx="${idx}" class="as-cmdk-row ${idx === selIdx ? 'active' : ''} flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg cursor-pointer text-[13px]">
+                      <span class="truncate text-[var(--stage-ink)] flex items-center gap-1.5 min-w-0 ${t.completed ? 'line-through opacity-60' : ''}">${t.isMit ? '<span class="text-[#f59e0b]">★</span>' : ''}${t.isMilestone ? '<span class="text-[#0f766e]">◇</span>' : ''}<span class="truncate">${esc(getTaskFirstLine(t.title))}</span></span>
+                      <div class="flex items-center gap-1.5 shrink-0">${!df.isEmpty ? `<span class="text-[11px] ${df.cls === 'is-overdue' ? 'text-[#dc2626] font-semibold' : 'text-[var(--stage-muted)]'}">${esc(df.text)}</span>` : ''}<span class="as-prio ${getPrio(t.priority).cls} !h-5 !text-[11px] !px-2">${esc(getPrio(t.priority).short)}</span></div>
+                    </div>`;
+                }).join('') : `<div class="py-4 text-center text-xs text-[var(--stage-muted)]">Aucune tâche ne correspond à ces critères.</div>`}
+              </div>
             </div>
+          </div>
+
+          <div class="px-4 py-2 border-t border-[var(--stage-grid)] bg-[var(--stage-subtle)] flex items-center justify-between text-[11px] text-[var(--stage-muted)]">
+            <span><strong>↑↓</strong> Naviguer • <strong>↵</strong> Ouvrir / Exécuter • <strong>Échap</strong> Fermer</span>
+            <span class="hidden sm:inline">Raccourcis : <strong>Q</strong> Tâche • <strong>N</strong> Bloc-notes • <strong>D</strong> Clôturer</span>
           </div>
         </div>
       </div>`;
@@ -11922,9 +12921,20 @@ function renderAccountMenuPopover(state, ui) {
     templateCat: 'Tous',
     calYear: now.getFullYear(),
     calMonth: now.getMonth(),
+    calMode: 'month',
+    calWeekStart: todayIsoStr(),
+    calShowRecurring: true,
+    calShowBacklog: true,
+    calQuickAddDate: null,
+    myBusinessFilter: 'all',
+    noteSelectedId: null,
+    noteSearch: '',
+    noteCategory: 'all',
+    noteMode: 'edit',
     ganttZoom: 'month',
     modal: null,
     cmdQuery: '',
+    cmdSelectedIdx: 0,
     cmdFilters: { priority: 'all', status: 'all', overdueOnly: false, milestonesOnly: false },
     createMenuOpen: false,
     activeTimerTaskId: null,
@@ -12596,6 +13606,10 @@ function renderAccountMenuPopover(state, ui) {
       ui._focusInlineRename = null;
       const renInp = rootEl.querySelector(`input[data-inline-rename-input="${rid}"]`);
       if (renInp) { renInp.focus(); renInp.select(); }
+    } else if (ui._focusCalQuickInput) {
+      ui._focusCalQuickInput = false;
+      const calInp = rootEl.querySelector('[data-cal-quick-input]');
+      if (calInp) calInp.focus();
     }
   }
 
@@ -13021,13 +14035,155 @@ function renderAccountMenuPopover(state, ui) {
     }
   }
 
-  function cloneSubtasksFresh(list) {
-    return (list || []).map(s => ({
-      ...JSON.parse(JSON.stringify(s)),
-      id: uid('sub'),
-      completed: false,
-      subtasks: cloneSubtasksFresh(s.subtasks)
-    }));
+  function cloneSubtasksFresh(list, deltaDays = 0) {
+    return (list || []).map(s => {
+      const copy = JSON.parse(JSON.stringify(s));
+      return {
+        ...copy,
+        id: uid('sub'),
+        completed: false,
+        dueDate: copy.dueDate && deltaDays && typeof shiftIsoDateByDays === 'function' ? shiftIsoDateByDays(copy.dueDate, deltaDays) : (copy.dueDate || ''),
+        subtasks: cloneSubtasksFresh(s.subtasks, deltaDays)
+      };
+    });
+  }
+
+  function completeTaskWithRecurrence(task, anchorEl, opts = {}) {
+    if (!task) return;
+    const prevCompleted = !!task.completed;
+    task.completed = opts.forceComplete ? true : !prevCompleted;
+    if (task.isApproval) task.approvalStatus = task.completed ? 'approved' : 'pending';
+    addTaskActivity(task, opts.activityText || (task.completed ? (task.isApproval ? 'Demande approuvée' : 'Tâche marquée comme terminée') : 'Tâche rouverte'));
+
+    let spawned = null;
+    let nextDue = '';
+    if (!prevCompleted && task.completed) {
+      (task.projectLinks || []).forEach(l => runAutomationRules(l.projectId, 'task_completed', task));
+
+      // True 2027 Recurring Engine: automatically spawns the next cycle + resets & shifts subtasks!
+      if (task.recurrence && task.recurrence !== 'none' && typeof computeNextRecurrenceDate === 'function') {
+        const baseDue = task.dueDate || todayIsoStr();
+        nextDue = computeNextRecurrenceDate(baseDue, task.recurrence);
+        if (nextDue) {
+          const deltaDays = Math.round((new Date(nextDue + 'T12:00:00') - new Date(baseDue + 'T12:00:00')) / 86400000);
+          const idx = state.tasks.findIndex(x => x.id === task.id);
+          const copy = JSON.parse(JSON.stringify(task));
+          copy.id = uid('task');
+          copy.completed = false;
+          if (copy.isApproval) copy.approvalStatus = 'pending';
+          copy.isMit = false;
+          copy.trackedSeconds = 0;
+          copy.dueDate = nextDue;
+          copy.startDate = copy.startDate && typeof shiftIsoDateByDays === 'function' ? shiftIsoDateByDays(copy.startDate, deltaDays) : nextDue;
+          copy.subtasks = cloneSubtasksFresh(task.subtasks, deltaDays);
+          copy.comments = [];
+          copy.activity = [{ id: uid('act'), text: `Cycle récurrent généré automatiquement (${formatShortDate(nextDue)})`, createdAt: 'À l\'instant' }];
+          copy.createdAt = new Date().toISOString();
+          spawned = copy;
+          state.tasks.splice(idx >= 0 ? idx + 1 : 0, 0, spawned);
+        }
+      }
+
+      const celebTitle = spawned
+        ? `${getTaskFirstLine(task.title)} • ↻ Prochain : ${formatShortDate(nextDue)}`
+        : getTaskFirstLine(task.title);
+
+      fireCelebration(anchorEl || null, celebTitle, {
+        kind: task.isMilestone || task.isApproval ? 'milestone' : 'task',
+        taskId: task.id,
+        onUndo: () => {
+          task.completed = false;
+          if (task.isApproval) task.approvalStatus = 'pending';
+          if (spawned) state.tasks = state.tasks.filter(x => x.id !== spawned.id);
+          if (state.dailyWins && state.dailyWins.count > 0) state.dailyWins.count -= 1;
+          ui.winStreak = Math.max(0, (ui.winStreak || 1) - 1);
+          addTaskActivity(task, 'Validation annulée');
+          persist();
+          render();
+        }
+      });
+    }
+    persist();
+    render();
+  }
+
+  function autoPlanToday() {
+    const today = todayIsoStr();
+    state.timeBlocks = state.timeBlocks || [];
+    const prevBlocks = JSON.parse(JSON.stringify(state.timeBlocks));
+    const existingToday = state.timeBlocks.filter(b => b.date === today);
+    const occupiedHours = new Set();
+    existingToday.forEach(b => {
+      const h0 = Math.floor(Number(b.startHour) || 9);
+      const span = Math.max(1, Math.ceil(Number(b.durationHours) || 1));
+      for (let h = h0; h < h0 + span; h++) occupiedHours.add(h);
+    });
+    const blockedIds = new Set(existingToday.map(b => b.taskId).filter(Boolean));
+    const candidates = state.tasks
+      .filter(t => !t.completed && !blockedIds.has(t.id) && (t.myTaskSectionId || t.assigneeId === state.currentUserId))
+      .sort((a, b) => {
+        const am = a.isMit ? 0 : 1, bm = b.isMit ? 0 : 1;
+        if (am !== bm) return am - bm;
+        const ao = isOverdue(a.dueDate, false) ? 0 : isDueToday(a.dueDate, false) ? 1 : 2;
+        const bo = isOverdue(b.dueDate, false) ? 0 : isDueToday(b.dueDate, false) ? 1 : 2;
+        if (ao !== bo) return ao - bo;
+        return getPrio(a.priority).rank - getPrio(b.priority).rank;
+      })
+      .slice(0, 6);
+
+    const preferredSlots = [9, 10, 11, 14, 15, 16, 17, 18, 8, 13, 19];
+    const palette = ['#4573d2', '#f06a6a', '#16a34a', '#d97706', '#7c3aed', '#0d9488'];
+    let added = 0;
+
+    for (const tk of candidates) {
+      const mins = typeof parseDurationToMinutes === 'function' ? parseDurationToMinutes(tk.duration) : 60;
+      const durH = mins > 0 ? Math.min(2, Math.max(0.5, Math.round((mins / 60) * 2) / 2)) : 1;
+      const span = Math.max(1, Math.ceil(durH));
+      const freeHr = preferredSlots.find(h => {
+        for (let k = 0; k < span; k++) {
+          if (h + k > 19 || occupiedHours.has(h + k)) return false;
+          if (span > 1 && h + k === 12) return false;
+        }
+        return true;
+      });
+      if (freeHr === undefined) break;
+      for (let k = 0; k < span; k++) occupiedHours.add(freeHr + k);
+      state.timeBlocks.push({
+        id: uid('tb'),
+        taskId: tk.id,
+        title: getTaskFirstLine(tk.title),
+        date: today,
+        startHour: freeHr,
+        durationHours: durH,
+        color: tk.isMit ? '#d97706' : palette[added % palette.length]
+      });
+      added++;
+    }
+
+    if (!added) {
+      showToast('Aucun créneau libre ou tâche prioritaire restante à placer');
+      return;
+    }
+    persist();
+    showToast(`✨ ${added} bloc${added > 1 ? 's' : ''} planifié${added > 1 ? 's' : ''} automatiquement pour aujourd'hui`, {
+      onUndo: () => {
+        state.timeBlocks = prevBlocks;
+        persist();
+        render();
+      }
+    });
+    render();
+  }
+
+  function getNotesListForContext(ctx, pid) {
+    if (ctx === 'my_tasks') {
+      state.myKnowledgeNotes = state.myKnowledgeNotes || [];
+      return state.myKnowledgeNotes;
+    }
+    const p = state.projects.find(x => x.id === pid);
+    if (!p) return null;
+    p.notes = p.notes || [];
+    return p.notes;
   }
 
   function deleteTaskWithUndo(tid) {
@@ -13398,19 +14554,9 @@ function renderAccountMenuPopover(state, ui) {
       ui.ctxMenu = null;
       if (!tk) { renderOverlays(); return; }
       if (act === 'toggle') {
-        tk.completed = !tk.completed;
-        if (tk.isApproval) tk.approvalStatus = tk.completed ? 'approved' : 'pending';
-        addTaskActivity(tk, tk.completed ? (tk.isApproval ? 'Demande approuvée' : 'Tâche marquée comme terminée') : 'Tâche rouverte');
-        if (tk.completed) {
-          (tk.projectLinks || []).forEach(l => runAutomationRules(l.projectId, 'task_completed', tk));
-          const anchor = rootEl.querySelector(`[data-ctx-task="${tk.id}"] .as-check`) || ctxBtn;
-          fireCelebration(anchor, getTaskFirstLine(tk.title), {
-            kind: tk.isMilestone || tk.isApproval ? 'milestone' : 'task',
-            taskId: tk.id,
-            onUndo: () => { tk.completed = false; if (tk.isApproval) tk.approvalStatus = 'pending'; if (state.dailyWins && state.dailyWins.count > 0) state.dailyWins.count -= 1; ui.winStreak = Math.max(0, (ui.winStreak || 1) - 1); addTaskActivity(tk, 'Validation annulée'); persist(); render(); }
-          });
-        }
-        persist(); render(); return;
+        const anchor = rootEl.querySelector(`[data-ctx-task="${tk.id}"] .as-check`) || ctxBtn;
+        completeTaskWithRecurrence(tk, anchor);
+        return;
       }
       if (act === 'mit') { toggleTaskMit(tk.id); return; }
       if (act === 'rename') {
@@ -13450,6 +14596,321 @@ function renderAccountMenuPopover(state, ui) {
       if (act === 'duplicate') { duplicateTaskById(tk.id, false); return; }
       if (act === 'delete') { deleteTaskWithUndo(tk.id); return; }
       renderOverlays(); return;
+    }
+
+    /* ---------- ASANA 2027 UPGRADES: MULTI-BUSINESS, SHUTDOWN, TIME-BLOCKING, CALENDAR & NOTES STUDIO ---------- */
+    const bizBtn = t.closest('[data-set-biz-filter]');
+    if (bizBtn) {
+      ui.myBusinessFilter = bizBtn.getAttribute('data-set-biz-filter') || 'all';
+      render(); return;
+    }
+
+    if (t.closest('[data-open-shutdown]')) {
+      e.stopPropagation();
+      closeAllPopovers();
+      ui.modal = { type: 'daily_shutdown' };
+      renderOverlays(); return;
+    }
+
+    const sdTriage = t.closest('[data-shutdown-triage]');
+    if (sdTriage) {
+      e.stopPropagation();
+      const mode = sdTriage.getAttribute('data-shutdown-triage');
+      const tk = state.tasks.find(x => x.id === sdTriage.getAttribute('data-task-id'));
+      if (tk) {
+        if (mode === 'done') {
+          completeTaskWithRecurrence(tk, sdTriage, { forceComplete: true, activityText: 'Validée pendant la clôture du jour' });
+          return;
+        }
+        const prev = tk.dueDate;
+        tk.dueDate = mode === 'tomorrow' ? offsetIsoStr(1) : mode === 'week' ? offsetIsoStr(7) : '';
+        persist();
+        showToast(mode === 'tomorrow' ? 'Reportée à demain' : mode === 'week' ? 'Reportée à +7 jours' : 'Date retirée', {
+          onUndo: () => { tk.dueDate = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    if (t.closest('[data-shutdown-defer-all]')) {
+      e.stopPropagation();
+      const tom = offsetIsoStr(1);
+      const list = state.tasks.filter(tk => !tk.completed && (tk.myTaskSectionId || tk.assigneeId === state.currentUserId) && (isDueToday(tk.dueDate, false) || isOverdue(tk.dueDate, false)));
+      if (!list.length) return;
+      const snap = list.map(tk => ({ tk, prev: tk.dueDate }));
+      list.forEach(tk => { tk.dueDate = tom; });
+      persist();
+      showToast(`${list.length} tâche${list.length > 1 ? 's' : ''} reportée${list.length > 1 ? 's' : ''} à demain`, {
+        onUndo: () => { snap.forEach(s => { s.tk.dueDate = s.prev; }); persist(); render(); }
+      });
+      render(); return;
+    }
+
+    if (t.closest('[data-auto-plan-day]')) {
+      e.stopPropagation();
+      autoPlanToday();
+      return;
+    }
+
+    if (t.closest('[data-tb-clear-day]')) {
+      e.stopPropagation();
+      const today = todayIsoStr();
+      const prev = JSON.parse(JSON.stringify(state.timeBlocks || []));
+      state.timeBlocks = (state.timeBlocks || []).filter(b => b.date !== today);
+      persist();
+      showToast('Planning du jour vidé', { onUndo: () => { state.timeBlocks = prev; persist(); render(); } });
+      render(); return;
+    }
+
+    const tbQuickPlace = t.closest('[data-tb-quick-place]');
+    if (tbQuickPlace) {
+      e.stopPropagation();
+      const tk = state.tasks.find(x => x.id === tbQuickPlace.getAttribute('data-tb-quick-place'));
+      if (tk) {
+        const today = todayIsoStr();
+        state.timeBlocks = state.timeBlocks || [];
+        const occupied = new Set(state.timeBlocks.filter(b => b.date === today).map(b => Math.floor(Number(b.startHour) || 9)));
+        const slot = [9, 10, 11, 14, 15, 16, 17, 18, 8, 13, 19, 12].find(h => !occupied.has(h)) ?? 10;
+        const mins = typeof parseDurationToMinutes === 'function' ? parseDurationToMinutes(tk.duration) : 60;
+        const durH = mins > 0 ? Math.min(2, Math.max(0.5, Math.round((mins / 60) * 2) / 2)) : 1;
+        const palette = ['#4573d2', '#f06a6a', '#16a34a', '#d97706', '#7c3aed'];
+        state.timeBlocks.push({
+          id: uid('tb'), taskId: tk.id, title: getTaskFirstLine(tk.title),
+          date: today, startHour: slot, durationHours: durH,
+          color: tk.isMit ? '#d97706' : palette[state.timeBlocks.length % palette.length]
+        });
+        persist(); showToast(`Placée à ${String(slot).padStart(2, '0')}h00 (${durH} h)`); render();
+      }
+      return;
+    }
+
+    const tbResize = t.closest('[data-tb-resize]');
+    if (tbResize) {
+      e.stopPropagation();
+      const b = (state.timeBlocks || []).find(x => x.id === tbResize.getAttribute('data-tb-resize'));
+      if (b) {
+        const steps = [0.5, 1, 1.5, 2, 3];
+        const idx = steps.indexOf(Number(b.durationHours) || 1);
+        b.durationHours = steps[(idx + 1) % steps.length];
+        persist(); render();
+      }
+      return;
+    }
+
+    const calModeBtn = t.closest('[data-cal-mode]');
+    if (calModeBtn) {
+      ui.calMode = calModeBtn.getAttribute('data-cal-mode') || 'month';
+      ui.calQuickAddDate = null;
+      render(); return;
+    }
+    if (t.closest('[data-cal-toggle-recurring]')) {
+      ui.calShowRecurring = ui.calShowRecurring === false ? true : false;
+      render(); return;
+    }
+    if (t.closest('[data-cal-toggle-backlog]')) {
+      ui.calShowBacklog = ui.calShowBacklog === false ? true : false;
+      render(); return;
+    }
+
+    // Notes & SOP Studio Interactions
+    const selNoteBtn = t.closest('[data-select-note]');
+    if (selNoteBtn) {
+      ui.noteSelectedId = selNoteBtn.getAttribute('data-select-note');
+      render(); return;
+    }
+    const noteCatBtn = t.closest('[data-note-cat-filter]');
+    if (noteCatBtn) {
+      ui.noteCategory = noteCatBtn.getAttribute('data-note-cat-filter') || 'all';
+      render(); return;
+    }
+    const noteModeBtn = t.closest('[data-toggle-note-mode]');
+    if (noteModeBtn) {
+      ui.noteMode = noteModeBtn.getAttribute('data-toggle-note-mode') || 'edit';
+      render(); return;
+    }
+    const addTplNote = t.closest('[data-add-note-template]');
+    if (addTplNote) {
+      const tpl = NOTE_TEMPLATES.find(x => x.id === addTplNote.getAttribute('data-add-note-template'));
+      const list = getNotesListForContext(addTplNote.getAttribute('data-note-context'), addTplNote.getAttribute('data-note-project'));
+      if (tpl && list) {
+        const nt = { id: uid('note'), title: tpl.title, category: tpl.category, pinned: false, content: tpl.content, updatedAt: todayIsoStr() };
+        list.unshift(nt);
+        ui.noteSelectedId = nt.id;
+        ui.noteCategory = 'all';
+        ui.noteMode = 'edit';
+        persist(); showToast(`Modèle « ${tpl.label} » créé`); render();
+      }
+      return;
+    }
+    const pinNoteBtn = t.closest('[data-toggle-note-pin]');
+    if (pinNoteBtn) {
+      const list = getNotesListForContext(pinNoteBtn.getAttribute('data-note-context'), pinNoteBtn.getAttribute('data-note-project'));
+      const n = (list || []).find(x => x.id === pinNoteBtn.getAttribute('data-toggle-note-pin'));
+      if (n) { n.pinned = !n.pinned; persist(); showToast(n.pinned ? 'Note épinglée ★' : 'Note désépinglée'); render(); }
+      return;
+    }
+    const dupNoteBtn = t.closest('[data-dup-note]');
+    if (dupNoteBtn) {
+      const list = getNotesListForContext(dupNoteBtn.getAttribute('data-note-context'), dupNoteBtn.getAttribute('data-note-project'));
+      const n = (list || []).find(x => x.id === dupNoteBtn.getAttribute('data-dup-note'));
+      if (n) {
+        const copy = { ...JSON.parse(JSON.stringify(n)), id: uid('note'), title: `${n.title || 'Note'} (copie)`, pinned: false, updatedAt: todayIsoStr() };
+        list.unshift(copy);
+        ui.noteSelectedId = copy.id;
+        persist(); showToast('Note dupliquée'); render();
+      }
+      return;
+    }
+    const fmtBtn = t.closest('[data-note-fmt]');
+    if (fmtBtn) {
+      const fmt = fmtBtn.getAttribute('data-note-fmt');
+      const ta = document.getElementById('as-note-editor-body');
+      const list = getNotesListForContext(fmtBtn.getAttribute('data-note-context'), fmtBtn.getAttribute('data-note-project'));
+      const n = ta && (list || []).find(x => x.id === ta.getAttribute('data-edit-note-body'));
+      if (ta && n) {
+        const s = ta.selectionStart ?? ta.value.length;
+        const end = ta.selectionEnd ?? ta.value.length;
+        const sel = ta.value.slice(s, end);
+        const prefix = (s > 0 && ta.value[s - 1] !== '\n') ? '\n' : '';
+        let ins = '';
+        if (fmt === 'h2') ins = `${prefix}## ${sel || 'Titre de section'}\n`;
+        else if (fmt === 'bold') ins = `**${sel || 'texte important'}**`;
+        else if (fmt === 'check') ins = `${prefix}- [ ] ${sel || 'Nouvelle étape'}\n`;
+        else if (fmt === 'bullet') ins = `${prefix}• ${sel || 'Point clé'}\n`;
+        else if (fmt === 'hr') ins = `${prefix}---\n`;
+        else if (fmt === 'date') ins = formatShortDate(todayIsoStr());
+        ta.value = ta.value.slice(0, s) + ins + ta.value.slice(end);
+        n.content = ta.value;
+        n.updatedAt = todayIsoStr();
+        persist();
+        ta.focus();
+        const nextPos = s + ins.length;
+        ta.setSelectionRange(nextPos, nextPos);
+        const wc = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+        const allC = (ta.value.match(/^-\s*\[[ xX]\]/gm) || []).length;
+        const doneC = (ta.value.match(/^-\s*\[[xX]\]/gm) || []).length;
+        const stEl = document.getElementById('as-note-stats');
+        if (stEl) stEl.textContent = `${wc} mot${wc > 1 ? 's' : ''}${allC ? ` • ${doneC}/${allC} cases cochées` : ''}`;
+      }
+      return;
+    }
+    const chkNoteBtn = t.closest('[data-toggle-note-check]');
+    if (chkNoteBtn) {
+      const lineIdx = Number(chkNoteBtn.getAttribute('data-toggle-note-check'));
+      const list = getNotesListForContext(chkNoteBtn.getAttribute('data-note-context'), chkNoteBtn.getAttribute('data-note-project'));
+      const n = (list || []).find(x => x.id === chkNoteBtn.getAttribute('data-note-id'));
+      if (n && !Number.isNaN(lineIdx)) {
+        const lines = String(n.content || '').split('\n');
+        if (lines[lineIdx] !== undefined) {
+          if (/^(\s*-\s*\[)\s(\])/.test(lines[lineIdx])) {
+            lines[lineIdx] = lines[lineIdx].replace(/^(\s*-\s*\[)\s(\])/, '$1x$2');
+          } else {
+            lines[lineIdx] = lines[lineIdx].replace(/^(\s*-\s*\[)[xX](\])/, '$1 $2');
+          }
+          n.content = lines.join('\n');
+          n.updatedAt = todayIsoStr();
+          persist(); render();
+        }
+      }
+      return;
+    }
+    const noteToTaskBtn = t.closest('[data-note-line-to-task]');
+    if (noteToTaskBtn) {
+      e.stopPropagation();
+      const lineIdx = Number(noteToTaskBtn.getAttribute('data-note-line-to-task'));
+      const ctx = noteToTaskBtn.getAttribute('data-note-context');
+      const pid = noteToTaskBtn.getAttribute('data-note-project') || '';
+      const list = getNotesListForContext(ctx, pid);
+      const n = (list || []).find(x => x.id === noteToTaskBtn.getAttribute('data-note-id'));
+      if (n && !Number.isNaN(lineIdx)) {
+        const rawLine = String(n.content || '').split('\n')[lineIdx] || '';
+        const clean = rawLine.trim().replace(/^-\s*\[[ xX]\]\s*/, '').replace(/^[•\-*]\s*/, '').replace(/\*\*(.+?)\*\*/g, '$1').trim();
+        if (!clean) return;
+        const parsed = typeof parseSmartTaskInput === 'function' ? parseSmartTaskInput(clean, state) : { title: clean, dueDate: '', priority: null, duration: '', assigneeId: null };
+        const proj = ctx === 'project' && pid ? state.projects.find(p => p.id === pid) : null;
+        const nt = {
+          id: uid('task'), title: parsed.title || clean, completed: false,
+          assigneeId: parsed.assigneeId || state.currentUserId,
+          myTaskSectionId: proj ? null : (state.myTaskSections[0]?.id || null),
+          projectLinks: proj ? [{ projectId: proj.id, sectionId: proj.sections[0]?.id }] : [],
+          startDate: todayIsoStr(), dueDate: parsed.dueDate || todayIsoStr(), recurrence: 'none',
+          priority: parsed.priority || 'important', duration: parsed.duration || '', trackedSeconds: 0,
+          isMilestone: false, isPrivate: !proj, likes: 0, reactions: {}, dependencies: [], customValues: {},
+          description: `Extraite de la note « ${n.title || 'Note'} »`, subtasks: [], attachments: [], comments: [],
+          activity: [{ id: uid('act'), text: `Créée depuis la note « ${n.title || 'Note'} »`, createdAt: 'À l\'instant' }],
+          createdAt: new Date().toISOString()
+        };
+        state.tasks.unshift(nt);
+        persist();
+        showToast(`Tâche créée dans ${proj ? proj.name : 'Mes tâches'} : « ${getTaskFirstLine(nt.title).slice(0, 30)} »`, {
+          onUndo: () => { state.tasks = state.tasks.filter(x => x.id !== nt.id); persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    // Task Drawer Power Tools: Description lines -> Subtasks & Promote Subtask -> Standalone Task
+    const descToSubBtn = t.closest('[data-desc-to-subtasks]');
+    if (descToSubBtn) {
+      e.stopPropagation();
+      const tk = state.tasks.find(x => x.id === descToSubBtn.getAttribute('data-desc-to-subtasks'));
+      if (tk && String(tk.description || '').trim()) {
+        const lines = String(tk.description).split('\n')
+          .map(l => l.trim().replace(/^-\s*\[[ xX]\]\s*/, '').replace(/^([•\-*]|\d+[.)])\s*/, '').trim())
+          .filter(l => l.length > 1 && !l.startsWith('#'));
+        if (!lines.length) { showToast('Aucune ligne exploitable trouvée'); return; }
+        tk.subtasks = tk.subtasks || [];
+        const prevLen = tk.subtasks.length;
+        const created = lines.slice(0, 15).map(title => ({ id: uid('sub'), title, completed: false, dueDate: '', assigneeId: state.currentUserId, subtasks: [] }));
+        tk.subtasks.push(...created);
+        addTaskActivity(tk, `${created.length} sous-tâches créées depuis la description`);
+        persist();
+        showToast(`⚡ ${created.length} sous-tâche${created.length > 1 ? 's' : ''} créée${created.length > 1 ? 's' : ''} depuis la description`, {
+          onUndo: () => { tk.subtasks.splice(prevLen, created.length); persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    const promoteSubBtn = t.closest('[data-promote-subtask]');
+    if (promoteSubBtn && ui.selectedTaskId) {
+      e.stopPropagation();
+      const root = state.tasks.find(x => x.id === ui.selectedTaskId);
+      const subId = promoteSubBtn.getAttribute('data-promote-subtask');
+      if (root && Array.isArray(root.subtasks)) {
+        const sIdx = root.subtasks.findIndex(s => s.id === subId);
+        if (sIdx >= 0) {
+          const [sub] = root.subtasks.splice(sIdx, 1);
+          const promoted = {
+            id: uid('task'), title: sub.title, completed: !!sub.completed,
+            assigneeId: sub.assigneeId || root.assigneeId || state.currentUserId,
+            myTaskSectionId: root.myTaskSectionId || null,
+            projectLinks: JSON.parse(JSON.stringify(root.projectLinks || [])),
+            startDate: todayIsoStr(), dueDate: sub.dueDate || root.dueDate || '', recurrence: 'none',
+            priority: root.priority || 'important', duration: '', trackedSeconds: 0,
+            isMilestone: false, isPrivate: !!root.isPrivate, likes: 0, reactions: {}, dependencies: [], customValues: {},
+            description: `Promue depuis la tâche « ${getTaskFirstLine(root.title)} »`,
+            subtasks: cloneSubtasksFresh(sub.subtasks || []), attachments: [], comments: [],
+            activity: [{ id: uid('act'), text: `Promue depuis « ${getTaskFirstLine(root.title)} »`, createdAt: 'À l\'instant' }],
+            createdAt: new Date().toISOString()
+          };
+          const rIdx = state.tasks.findIndex(x => x.id === root.id);
+          state.tasks.splice(rIdx >= 0 ? rIdx + 1 : 0, 0, promoted);
+          persist();
+          showToast(`Sous-tâche promue en tâche indépendante`, {
+            onUndo: () => {
+              state.tasks = state.tasks.filter(x => x.id !== promoted.id);
+              root.subtasks.splice(sIdx, 0, sub);
+              persist(); render();
+            }
+          });
+          render();
+        }
+      }
+      return;
     }
 
     /* ---------- OFFICIAL ASANA ACCOUNT MENU, CONSOLE ADMIN & MEMBER MANAGEMENT ---------- */
@@ -14851,16 +16312,8 @@ function renderAccountMenuPopover(state, ui) {
       stopFocusAudio();
       ui.modal = null;
       if (tk && !tk.completed) {
-        tk.completed = true;
-        if (tk.isApproval) tk.approvalStatus = 'approved';
-        addTaskActivity(tk, 'Validée depuis le Mode Focus');
-        (tk.projectLinks || []).forEach(l => runAutomationRules(l.projectId, 'task_completed', tk));
-        fireCelebration(focusCompleteBtn, getTaskFirstLine(tk.title), {
-          kind: tk.isMilestone || tk.isApproval ? 'milestone' : 'task',
-          taskId: tk.id,
-          onUndo: () => { tk.completed = false; if (tk.isApproval) tk.approvalStatus = 'pending'; if (state.dailyWins && state.dailyWins.count > 0) state.dailyWins.count -= 1; persist(); render(); }
-        });
-        persist();
+        completeTaskWithRecurrence(tk, focusCompleteBtn, { forceComplete: true, activityText: 'Validée depuis le Mode Focus' });
+        return;
       }
       render(); return;
     }
@@ -15411,15 +16864,23 @@ function renderAccountMenuPopover(state, ui) {
     const calNav = t.closest('[data-cal-nav]');
     if (calNav) {
       const d = Number(calNav.getAttribute('data-cal-nav'));
-      if (d === 0) { const n = new Date(); ui.calYear = n.getFullYear(); ui.calMonth = n.getMonth(); }
-      else { ui.calMonth += d; if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear -= 1; } if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear += 1; } }
+      ui.calQuickAddDate = null;
+      if (ui.calMode === 'week') {
+        if (d === 0) ui.calWeekStart = todayIsoStr();
+        else ui.calWeekStart = shiftIsoDateByDays(ui.calWeekStart || todayIsoStr(), d * 7);
+      } else {
+        if (d === 0) { const n = new Date(); ui.calYear = n.getFullYear(); ui.calMonth = n.getMonth(); }
+        else { ui.calMonth += d; if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear -= 1; } if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear += 1; } }
+      }
       render(); return;
     }
     const calAdd = t.closest('[data-cal-add-date]');
     if (calAdd) {
-      const iso = calAdd.getAttribute('data-cal-add-date'), ctx = calAdd.getAttribute('data-cal-context'), pid = calAdd.getAttribute('data-cal-project');
-      const nt = { id: uid('task'), title: 'Nouvelle tâche', completed: false, assigneeId: state.currentUserId, myTaskSectionId: ctx === 'my_tasks' ? state.myTaskSections[0]?.id : null, projectLinks: ctx === 'project' && pid ? [{ projectId: pid, sectionId: state.projects.find(p => p.id === pid)?.sections[0]?.id }] : [], startDate: iso, dueDate: iso, recurrence: 'none', priority: 'important', duration: '', trackedSeconds: 0, isMilestone: false, isPrivate: ctx === 'my_tasks', likes: 0, reactions: {}, dependencies: [], customValues: {}, description: '', subtasks: [], attachments: [], comments: [], activity: [{ id: uid('act'), text: `Planifiée pour le ${formatShortDate(iso)}`, createdAt: 'À l\'instant' }], createdAt: new Date().toISOString() };
-      state.tasks.unshift(nt); ui.selectedTaskId = nt.id; ui.subtaskPath = []; persist(); render(); return;
+      e.stopPropagation();
+      const iso = calAdd.getAttribute('data-cal-add-date');
+      ui.calQuickAddDate = ui.calQuickAddDate === iso ? null : iso;
+      if (ui.calQuickAddDate) ui._focusCalQuickInput = true;
+      render(); return;
     }
 
     const expBtn = t.closest('[data-expand-task]');
@@ -15429,20 +16890,7 @@ function renderAccountMenuPopover(state, ui) {
     if (togTask) {
       e.stopPropagation();
       const task = state.tasks.find(x => x.id === togTask.getAttribute('data-toggle-task'));
-      if (task) {
-        task.completed = !task.completed;
-        if (task.isApproval) task.approvalStatus = task.completed ? 'approved' : 'pending';
-        addTaskActivity(task, task.completed ? (task.isApproval ? 'Demande approuvée' : 'Tâche marquée comme terminée') : 'Tâche rouverte');
-        if (task.completed) {
-          (task.projectLinks || []).forEach(l => runAutomationRules(l.projectId, 'task_completed', task));
-          fireCelebration(togTask, getTaskFirstLine(task.title), {
-            kind: task.isMilestone || task.isApproval ? 'milestone' : 'task',
-            taskId: task.id,
-            onUndo: () => { task.completed = false; if (task.isApproval) task.approvalStatus = 'pending'; if (state.dailyWins && state.dailyWins.count > 0) state.dailyWins.count -= 1; ui.winStreak = Math.max(0, (ui.winStreak || 1) - 1); addTaskActivity(task, 'Validation annulée'); persist(); render(); }
-          });
-        }
-        persist(); render();
-      }
+      if (task) completeTaskWithRecurrence(task, togTask);
       return;
     }
 
@@ -15503,21 +16951,16 @@ function renderAccountMenuPopover(state, ui) {
       const root = state.tasks.find(x => x.id === ui.selectedTaskId);
       if (root) {
         const { target, isSubtask } = findSubtaskByPath(root, ui.subtaskPath);
+        if (!isSubtask) {
+          completeTaskWithRecurrence(root, dTogDone);
+          return;
+        }
         target.completed = !target.completed;
         if (target.completed) {
-          if (!isSubtask) {
-            addTaskActivity(root, 'Tâche marquée comme terminée');
-            (root.projectLinks || []).forEach(l => runAutomationRules(l.projectId, 'task_completed', root));
-          }
           fireCelebration(dTogDone, getTaskFirstLine(target.title), {
-            kind: isSubtask ? 'subtask' : (root.isMilestone ? 'milestone' : 'task'),
-            taskId: !isSubtask ? root.id : null,
-            onUndo: () => {
-              target.completed = false;
-              if (!isSubtask && state.dailyWins && state.dailyWins.count > 0) state.dailyWins.count -= 1;
-              if (!isSubtask) ui.winStreak = Math.max(0, (ui.winStreak || 1) - 1);
-              persist(); render();
-            }
+            kind: 'subtask',
+            taskId: null,
+            onUndo: () => { target.completed = false; persist(); render(); }
           });
         }
         persist(); render();
@@ -15615,7 +17058,26 @@ function renderAccountMenuPopover(state, ui) {
       }
       return;
     }
-    const delNote = t.closest('[data-delete-note]'); if (delNote) { const nid = delNote.getAttribute('data-delete-note'); if (delNote.getAttribute('data-note-context') === 'my_tasks') state.myKnowledgeNotes = (state.myKnowledgeNotes || []).filter(n => n.id !== nid); else { const p = state.projects.find(x => x.id === delNote.getAttribute('data-note-project')); if (p) p.notes = (p.notes || []).filter(n => n.id !== nid); } persist(); render(); return; }
+    const delNote = t.closest('[data-delete-note]');
+    if (delNote) {
+      const nid = delNote.getAttribute('data-delete-note');
+      const ctx = delNote.getAttribute('data-note-context');
+      const pid = delNote.getAttribute('data-note-project') || '';
+      const list = getNotesListForContext(ctx, pid);
+      if (list) {
+        const idx = list.findIndex(n => n.id === nid);
+        if (idx >= 0) {
+          const [removed] = list.splice(idx, 1);
+          if (ui.noteSelectedId === nid) ui.noteSelectedId = list[0]?.id || null;
+          persist();
+          showToast(`Note « ${removed.title || 'Sans titre'} » supprimée`, {
+            onUndo: () => { list.splice(idx, 0, removed); ui.noteSelectedId = removed.id; persist(); render(); }
+          });
+          render();
+        }
+      }
+      return;
+    }
     const delPort = t.closest('[data-delete-portfolio]'); if (delPort) { state.portfolios = state.portfolios.filter(x => x.id !== delPort.getAttribute('data-delete-portfolio')); persist(); render(); return; }
     const delGoal = t.closest('[data-delete-goal]'); if (delGoal) { state.goals = state.goals.filter(x => x.id !== delGoal.getAttribute('data-delete-goal')); persist(); render(); return; }
     const delCf = t.closest('[data-del-cf]');
@@ -15671,10 +17133,51 @@ function renderAccountMenuPopover(state, ui) {
       render(); return;
     }
 
+    if (t.closest('[data-cmdk-create]')) {
+      const raw = String(ui.cmdQuery || '').trim();
+      ui.modal = null;
+      if (raw) {
+        const parsed = typeof parseSmartTaskInput === 'function' ? parseSmartTaskInput(raw, state) : { title: raw, dueDate: '', priority: null, duration: '', assigneeId: null };
+        const nt = {
+          id: uid('task'), title: parsed.title || raw, completed: false,
+          assigneeId: parsed.assigneeId || state.currentUserId,
+          myTaskSectionId: state.myTaskSections[0]?.id || null,
+          projectLinks: [], startDate: todayIsoStr(), dueDate: parsed.dueDate || todayIsoStr(),
+          recurrence: 'none', priority: parsed.priority || 'important', duration: parsed.duration || '',
+          trackedSeconds: 0, isMilestone: false, isPrivate: true, likes: 0, reactions: {}, dependencies: [],
+          customValues: {}, description: '', subtasks: [], attachments: [], comments: [],
+          activity: [{ id: uid('act'), text: 'Créée via Palette ⌘K', createdAt: 'À l\'instant' }],
+          createdAt: new Date().toISOString()
+        };
+        state.tasks.unshift(nt);
+        ui.view = 'my_tasks';
+        ui.myTasksTab = 'list';
+        persist();
+        showToast(`Tâche créée : « ${getTaskFirstLine(nt.title).slice(0, 34)} »`);
+        render();
+      } else { renderOverlays(); }
+      return;
+    }
+
     const cmdAct = t.closest('[data-cmdk-act]');
     if (cmdAct) {
       const a = cmdAct.getAttribute('data-cmdk-act'); ui.modal = null;
       if (a === 'new-project') { ui.modal = { type: 'new_project' }; renderOverlays(); return; }
+      else if (a === 'shutdown') { ui.modal = { type: 'daily_shutdown' }; renderOverlays(); return; }
+      else if (a === 'auto-plan') { ui.view = 'my_tasks'; ui.myTasksTab = 'planning'; autoPlanToday(); return; }
+      else if (a === 'new-sop') {
+        const tpl = NOTE_TEMPLATES[0];
+        const nt = { id: uid('note'), title: tpl.title, category: tpl.category, pinned: false, content: tpl.content, updatedAt: todayIsoStr() };
+        state.myKnowledgeNotes = state.myKnowledgeNotes || [];
+        state.myKnowledgeNotes.unshift(nt);
+        ui.view = 'my_tasks'; ui.myTasksTab = 'knowledge'; ui.noteSelectedId = nt.id; ui.noteCategory = 'all'; ui.noteMode = 'edit';
+        persist(); showToast('Nouvelle note SOP créée'); render(); return;
+      }
+      else if (a === 'scratchpad') { closeAllPopovers(); ui.scratchpadOpen = true; renderOverlays(); return; }
+      else if (a === 'toggle-theme') {
+        state.theme = state.theme === 'dark' ? 'asana' : 'dark';
+        syncRootAttrs(); persist(); showToast(state.theme === 'dark' ? 'Mode Sombre activé' : 'Mode Clair activé'); render(); return;
+      }
       else if (a === 'templates') ui.view = 'templates';
       else if (a === 'settings') { ui.view = 'admin_console'; ui.adminTab = 'overview'; }
       else if (a === 'dash') {
@@ -15689,6 +17192,19 @@ function renderAccountMenuPopover(state, ui) {
       render(); return;
     }
     const cmdProj = t.closest('[data-cmdk-project]'); if (cmdProj) { ui.modal = null; ui.view = 'project'; ui.activeProjectId = cmdProj.getAttribute('data-cmdk-project'); render(); return; }
+    const cmdNote = t.closest('[data-cmdk-note]');
+    if (cmdNote) {
+      ui.modal = null;
+      const nid = cmdNote.getAttribute('data-cmdk-note');
+      const nctx = cmdNote.getAttribute('data-cmdk-note-ctx');
+      const npid = cmdNote.getAttribute('data-cmdk-note-proj');
+      ui.noteSelectedId = nid;
+      ui.noteCategory = 'all';
+      ui.noteSearch = '';
+      if (nctx === 'project' && npid) { ui.view = 'project'; ui.activeProjectId = npid; ui.projectTab = 'knowledge'; }
+      else { ui.view = 'my_tasks'; ui.myTasksTab = 'knowledge'; }
+      render(); return;
+    }
     const cmdTask = t.closest('[data-cmdk-task]'); if (cmdTask) { ui.modal = null; ui.selectedTaskId = cmdTask.getAttribute('data-cmdk-task'); ui.subtaskPath = []; render(); return; }
 
     if ((t.closest('[data-close-modal]') && !t.closest('[data-stop-modal]')) || t.matches('[data-close-modal]') || t.closest('button[data-close-modal]')) {
@@ -15731,7 +17247,7 @@ function renderAccountMenuPopover(state, ui) {
         pts.forEach(tk => { tk.assigneeId = state.currentUserId; });
         persist(); showToast(`${pts.length} tâche${pts.length > 1 ? 's' : ''} assignée${pts.length > 1 ? 's' : ''} à Valentin`); render();
       }
-      else if (act === 'open-cmdk') { closeAllPopovers(); ui.cmdQuery = ''; ui.cmdFilters = { priority: 'all', status: 'all', overdueOnly: false, milestonesOnly: false }; ui.modal = { type: 'cmdk' }; renderOverlays(); }
+      else if (act === 'open-cmdk') { closeAllPopovers(); ui.cmdQuery = ''; ui.cmdSelectedIdx = 0; ui.cmdFilters = { priority: 'all', status: 'all', overdueOnly: false, milestonesOnly: false }; ui.modal = { type: 'cmdk' }; renderOverlays(); }
       else if (act === 'open-new-project') { closeAllPopovers(); ui.modal = { type: 'new_project' }; renderOverlays(); }
       else if (act === 'open-customize-project') { closeAllPopovers(); ui.modal = { type: 'customize_project' }; renderOverlays(); }
       else if (act === 'open-status-modal') { closeAllPopovers(); ui.modal = { type: 'status_modal' }; renderOverlays(); }
@@ -15763,9 +17279,13 @@ function renderAccountMenuPopover(state, ui) {
         ui._focusSectionRename = newSec.id;
         persist(); render();
       } else if (act === 'add-note') {
-        const note = { id: uid('note'), title: 'Nouvelle note', content: '', updatedAt: todayIsoStr() };
-        if (actEl.getAttribute('data-note-context') === 'my_tasks') { state.myKnowledgeNotes = state.myKnowledgeNotes || []; state.myKnowledgeNotes.unshift(note); }
-        else { const p = state.projects.find(x => x.id === actEl.getAttribute('data-note-project')); if (p) { p.notes = p.notes || []; p.notes.unshift(note); } }
+        const ctx = actEl.getAttribute('data-note-context');
+        const pid = actEl.getAttribute('data-note-project') || '';
+        const list = getNotesListForContext(ctx, pid);
+        const note = { id: uid('note'), title: 'Nouvelle note', category: ui.noteCategory !== 'all' ? ui.noteCategory : 'general', pinned: false, content: '', updatedAt: todayIsoStr() };
+        if (list) list.unshift(note);
+        ui.noteSelectedId = note.id;
+        ui.noteMode = 'edit';
         persist(); render();
       } else if (act === 'save-as-template') {
         const p = state.projects.find(x => x.id === ui.activeProjectId);
@@ -16180,6 +17700,64 @@ function renderAccountMenuPopover(state, ui) {
       ui.modal = null;
       persist(); showToast('Revue de la semaine enregistrée !'); render(); return;
     }
+    if (form.hasAttribute('data-cal-quick-form')) {
+      e.preventDefault();
+      const rawTitle = (form.querySelector('[name="title"]')?.value || '').trim();
+      const iso = form.getAttribute('data-cal-quick-form');
+      const ctx = form.getAttribute('data-cal-context');
+      const pid = form.getAttribute('data-cal-project') || '';
+      ui.calQuickAddDate = null;
+      if (!rawTitle || !iso) { render(); return; }
+      const parsed = typeof parseSmartTaskInput === 'function' ? parseSmartTaskInput(rawTitle, state) : { title: rawTitle, dueDate: '', priority: null, duration: '', assigneeId: null };
+      const proj = ctx === 'project' && pid ? state.projects.find(p => p.id === pid) : null;
+      const nt = {
+        id: uid('task'), title: parsed.title || rawTitle, completed: false,
+        assigneeId: parsed.assigneeId || state.currentUserId,
+        myTaskSectionId: proj ? null : (state.myTaskSections[0]?.id || null),
+        projectLinks: proj ? [{ projectId: proj.id, sectionId: proj.sections[0]?.id }] : [],
+        startDate: iso, dueDate: iso, recurrence: 'none',
+        priority: parsed.priority || 'important', duration: parsed.duration || '',
+        trackedSeconds: 0, isMilestone: false, isPrivate: !proj,
+        likes: 0, reactions: {}, dependencies: [], customValues: {}, description: '',
+        subtasks: [], attachments: [], comments: [],
+        activity: [{ id: uid('act'), text: `Planifiée au calendrier (${formatShortDate(iso)})`, createdAt: 'À l\'instant' }],
+        createdAt: new Date().toISOString()
+      };
+      state.tasks.unshift(nt);
+      if (proj) runAutomationRules(proj.id, 'task_created', nt);
+      persist(); showToast(`Planifiée pour le ${formatShortDate(iso)}`); render(); return;
+    }
+    if (form.hasAttribute('data-submit-shutdown')) {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const tomorrowTop = String(fd.get('tomorrowTop') || '').trim();
+      const reflection = String(fd.get('reflection') || '').trim();
+      if (tomorrowTop) {
+        const parsed = typeof parseSmartTaskInput === 'function' ? parseSmartTaskInput(tomorrowTop, state) : { title: tomorrowTop, dueDate: '', priority: null, duration: '', assigneeId: null };
+        const openMits = state.tasks.filter(x => !x.completed && x.isMit);
+        const nt = {
+          id: uid('task'), title: parsed.title || tomorrowTop, completed: false,
+          assigneeId: parsed.assigneeId || state.currentUserId,
+          myTaskSectionId: state.myTaskSections[0]?.id || null,
+          projectLinks: [], startDate: offsetIsoStr(1), dueDate: parsed.dueDate || offsetIsoStr(1),
+          recurrence: 'none', priority: parsed.priority || 'urgent', duration: parsed.duration || '',
+          trackedSeconds: 0, isMilestone: false, isPrivate: true, isMit: openMits.length < 3,
+          likes: 0, reactions: {}, dependencies: [], customValues: {},
+          description: 'Verrouillée lors du rituel de clôture du soir',
+          subtasks: [], attachments: [], comments: [],
+          activity: [{ id: uid('act'), text: 'Priorité n°1 verrouillée pour demain', createdAt: 'À l\'instant' }],
+          createdAt: new Date().toISOString()
+        };
+        state.tasks.unshift(nt);
+      }
+      state.dailyShutdownLog = state.dailyShutdownLog || [];
+      state.dailyShutdownLog.unshift({ id: uid('sd'), date: todayIsoStr(), tomorrowTop, reflection });
+      if (state.dailyShutdownLog.length > 30) state.dailyShutdownLog.length = 30;
+      ui.modal = null;
+      persist();
+      showToast('🌙 Journée clôturée ! Demain matin est déjà prêt.');
+      render(); return;
+    }
     if (form.hasAttribute('data-drawer-add-sub')) {
       e.preventDefault();
       const val = (form.querySelector('[name="subTitle"]')?.value || '').trim(); if (!val) return;
@@ -16442,10 +18020,19 @@ function renderAccountMenuPopover(state, ui) {
 
     if (t.hasAttribute('data-cmdk-input')) {
       ui.cmdQuery = t.value;
+      ui.cmdSelectedIdx = 0;
       const pos = t.selectionStart;
       renderOverlays();
       const inp = document.getElementById('cmdk-input');
       if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+      return;
+    }
+    if (t.hasAttribute('data-note-search')) {
+      ui.noteSearch = t.value;
+      const pos = t.selectionStart;
+      render();
+      const el = rootEl.querySelector('[data-note-search]');
+      if (el) { el.focus(); el.setSelectionRange(pos, pos); }
       return;
     }
     if (t.hasAttribute('data-admin-member-search')) {
@@ -16477,14 +18064,36 @@ function renderAccountMenuPopover(state, ui) {
 
     if (t.hasAttribute('data-edit-note-title') || t.hasAttribute('data-edit-note-body')) {
       const nid = t.getAttribute('data-edit-note-title') || t.getAttribute('data-edit-note-body');
-      const list = t.getAttribute('data-note-context') === 'my_tasks' ? state.myKnowledgeNotes : state.projects.find(p => p.id === t.getAttribute('data-note-project'))?.notes;
+      const list = getNotesListForContext(t.getAttribute('data-note-context'), t.getAttribute('data-note-project') || '');
       const n = (list || []).find(x => x.id === nid);
-      if (n) { if (t.hasAttribute('data-edit-note-title')) n.title = t.value; else n.content = t.value; n.updatedAt = todayIsoStr(); persist(); }
+      if (n) {
+        if (t.hasAttribute('data-edit-note-title')) {
+          n.title = t.value;
+          const cardTitle = rootEl.querySelector(`[data-select-note="${nid}"] .font-semibold`);
+          if (cardTitle) cardTitle.textContent = t.value || 'Sans titre';
+        } else {
+          n.content = t.value;
+          const wc = t.value.trim() ? t.value.trim().split(/\s+/).length : 0;
+          const allC = (t.value.match(/^-\s*\[[ xX]\]/gm) || []).length;
+          const doneC = (t.value.match(/^-\s*\[[xX]\]/gm) || []).length;
+          const stEl = document.getElementById('as-note-stats');
+          if (stEl) stEl.textContent = `${wc} mot${wc > 1 ? 's' : ''}${allC ? ` • ${doneC}/${allC} cases cochées` : ''}`;
+        }
+        n.updatedAt = todayIsoStr();
+        persist();
+      }
     }
   });
 
   rootEl.addEventListener('change', async (e) => {
     const t = e.target;
+    if (t.hasAttribute('data-note-category')) {
+      const nid = t.getAttribute('data-note-category');
+      const list = getNotesListForContext(t.getAttribute('data-note-context'), t.getAttribute('data-note-project') || '');
+      const n = (list || []).find(x => x.id === nid);
+      if (n) { n.category = t.value || 'general'; n.updatedAt = todayIsoStr(); persist(); render(); }
+      return;
+    }
     if (t.hasAttribute('data-edit-cf-name')) { render(); return; }
     if (t.hasAttribute('data-edit-opt-label')) {
       const cid = t.getAttribute('data-edit-opt-label');
@@ -16695,8 +18304,8 @@ function renderAccountMenuPopover(state, ui) {
 
   /* Complete Asana 6-Dot Drag & Drop Reordering Engine (Tasks, Sections, Subtasks, Sidebar Projects & Eisenhower Matrix) */
   function clearDropIndicators() {
-    rootEl.querySelectorAll('.drop-before, .drop-after, .drop-left, .drop-right, .drag-over').forEach(el => {
-      el.classList.remove('drop-before', 'drop-after', 'drop-left', 'drop-right', 'drag-over');
+    rootEl.querySelectorAll('.drop-before, .drop-after, .drop-left, .drop-right, .drag-over, .as-cal-drop-over, .as-tb-drop-over').forEach(el => {
+      el.classList.remove('drop-before', 'drop-after', 'drop-left', 'drop-right', 'drag-over', 'as-cal-drop-over', 'as-tb-drop-over');
     });
   }
 
@@ -16720,6 +18329,22 @@ function renderAccountMenuPopover(state, ui) {
   }
 
   rootEl.addEventListener('dragstart', (e) => {
+    const calEl = e.target.closest('[data-cal-drag-task]');
+    if (calEl) {
+      ui.drag = { kind: 'cal_task', id: calEl.getAttribute('data-cal-drag-task'), el: calEl };
+      calEl.classList.add('dragging');
+      e.dataTransfer?.setData('text/plain', ui.drag.id);
+      if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+      return;
+    }
+    const tbEl = e.target.closest('[data-tb-drag-task]');
+    if (tbEl) {
+      ui.drag = { kind: 'tb_task', id: tbEl.getAttribute('data-tb-drag-task'), el: tbEl };
+      tbEl.classList.add('dragging');
+      e.dataTransfer?.setData('text/plain', ui.drag.id);
+      if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+      return;
+    }
     const matEl = e.target.closest('[data-drag-matrix-task]');
     if (matEl) {
       ui.drag = { kind: 'matrix_task', id: matEl.getAttribute('data-drag-matrix-task'), el: matEl };
@@ -16780,6 +18405,24 @@ function renderAccountMenuPopover(state, ui) {
     const fdz = e.target.closest('[data-drawer-file-drop]');
     if (fdz && !ui.drag) { e.preventDefault(); fdz.classList.add('drag-over'); return; }
     if (!ui.drag) return;
+
+    if (ui.drag.kind === 'cal_task') {
+      const dayCell = e.target.closest('[data-cal-drop-date]');
+      if (!dayCell) return;
+      e.preventDefault();
+      clearDropIndicators();
+      dayCell.classList.add('as-cal-drop-over');
+      return;
+    }
+
+    if (ui.drag.kind === 'tb_task') {
+      const slot = e.target.closest('[data-tb-drop-hour]');
+      if (!slot) return;
+      e.preventDefault();
+      clearDropIndicators();
+      slot.classList.add('as-tb-drop-over');
+      return;
+    }
 
     if (ui.drag.kind === 'matrix_task') {
       const quad = e.target.closest('[data-drop-priority]');
@@ -16894,6 +18537,49 @@ function renderAccountMenuPopover(state, ui) {
     ui.dragTaskId = null;
     clearDropIndicators();
     rootEl.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging'));
+
+    if (drag.kind === 'cal_task') {
+      const dayCell = e.target.closest('[data-cal-drop-date]');
+      if (!dayCell) return;
+      e.preventDefault();
+      const targetIso = dayCell.getAttribute('data-cal-drop-date');
+      const tk = state.tasks.find(x => x.id === drag.id);
+      if (tk && targetIso && tk.dueDate !== targetIso) {
+        const prev = tk.dueDate;
+        tk.dueDate = targetIso;
+        addTaskActivity(tk, `Replanifiée au calendrier : ${formatShortDate(targetIso)}`);
+        persist();
+        showToast(`Planifiée le ${formatShortDate(targetIso)}`, {
+          onUndo: () => { tk.dueDate = prev; persist(); render(); }
+        });
+        render();
+      }
+      return;
+    }
+
+    if (drag.kind === 'tb_task') {
+      const slot = e.target.closest('[data-tb-drop-hour]');
+      if (!slot) return;
+      e.preventDefault();
+      const hr = Number(slot.getAttribute('data-tb-drop-hour'));
+      const tk = state.tasks.find(x => x.id === drag.id);
+      if (tk && !Number.isNaN(hr)) {
+        const today = todayIsoStr();
+        const mins = typeof parseDurationToMinutes === 'function' ? parseDurationToMinutes(tk.duration) : 60;
+        const durH = mins > 0 ? Math.min(2, Math.max(0.5, Math.round((mins / 60) * 2) / 2)) : 1;
+        const palette = ['#4573d2', '#f06a6a', '#16a34a', '#d97706', '#7c3aed'];
+        state.timeBlocks = state.timeBlocks || [];
+        state.timeBlocks.push({
+          id: uid('tb'), taskId: tk.id, title: getTaskFirstLine(tk.title),
+          date: today, startHour: hr, durationHours: durH,
+          color: tk.isMit ? '#d97706' : palette[state.timeBlocks.length % palette.length]
+        });
+        persist();
+        showToast(`Bloc placé à ${String(hr).padStart(2, '0')}h00 (${durH} h)`);
+        render();
+      }
+      return;
+    }
 
     if (drag.kind === 'matrix_task') {
       const quad = e.target.closest('[data-drop-priority]');
@@ -17025,8 +18711,34 @@ function renderAccountMenuPopover(state, ui) {
 
   window.addEventListener('keydown', (e) => {
     const inEditable = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable);
+
+    // Universal Cmd+K Keyboard Navigation (↑ / ↓ / Enter)
+    if (ui.modal?.type === 'cmdk') {
+      const items = Array.from(document.querySelectorAll('#as-cmdk-list [data-cmdk-idx]'));
+      if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        ui.cmdSelectedIdx = ((ui.cmdSelectedIdx || 0) + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === ui.cmdSelectedIdx));
+        items[ui.cmdSelectedIdx]?.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        ui.cmdSelectedIdx = ((ui.cmdSelectedIdx || 0) - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === ui.cmdSelectedIdx));
+        items[ui.cmdSelectedIdx]?.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      if (e.key === 'Enter' && items.length) {
+        e.preventDefault();
+        const target = items[Math.max(0, Math.min(ui.cmdSelectedIdx || 0, items.length - 1))];
+        if (target) target.click();
+        return;
+      }
+    }
+
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault(); closeAllPopovers(); ui.cmdQuery = ''; ui.cmdFilters = { priority: 'all', status: 'all', overdueOnly: false, milestonesOnly: false }; ui.modal = { type: 'cmdk' }; renderOverlays();
+      e.preventDefault(); closeAllPopovers(); ui.cmdQuery = ''; ui.cmdSelectedIdx = 0; ui.cmdFilters = { priority: 'all', status: 'all', overdueOnly: false, milestonesOnly: false }; ui.modal = { type: 'cmdk' }; renderOverlays();
     } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j') {
       e.preventDefault();
       ui.dashOpen = !ui.dashOpen;
@@ -17036,6 +18748,20 @@ function renderAccountMenuPopover(state, ui) {
       renderOverlays();
     } else if (!inEditable && !e.metaKey && !e.ctrlKey && !e.altKey && e.key === '?' && !ui.modal) {
       e.preventDefault(); closeAllPopovers(); ui.modal = { type: 'shortcuts' }; renderOverlays();
+    } else if (!inEditable && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'n' && !ui.modal) {
+      e.preventDefault();
+      const next = !ui.scratchpadOpen;
+      closeAllPopovers();
+      ui.scratchpadOpen = next;
+      renderOverlays();
+      if (next) {
+        requestAnimationFrame(() => {
+          const ta = document.querySelector('#as-scratchpad-pop [data-private-notepad]');
+          if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+        });
+      }
+    } else if (!inEditable && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'd' && !ui.modal) {
+      e.preventDefault(); closeAllPopovers(); ui.modal = { type: 'daily_shutdown' }; renderOverlays();
     } else if (!inEditable && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'q' && !ui.modal) {
       e.preventDefault();
       const nt = { id: uid('task'), title: 'Nouvelle tâche', completed: false, assigneeId: state.currentUserId, myTaskSectionId: ui.view === 'project' ? null : (state.myTaskSections[0]?.id || null), projectLinks: ui.view === 'project' ? [{ projectId: ui.activeProjectId, sectionId: state.projects.find(p => p.id === ui.activeProjectId)?.sections[0]?.id }] : [], startDate: todayIsoStr(), dueDate: '', recurrence: 'none', priority: 'important', duration: '', trackedSeconds: 0, isMilestone: false, isPrivate: false, likes: 0, reactions: {}, dependencies: [], customValues: {}, description: '', subtasks: [], attachments: [], comments: [], activity: [{ id: uid('act'), text: 'Créée via raccourci Q', createdAt: 'À l\'instant' }], createdAt: new Date().toISOString() };
@@ -17052,6 +18778,7 @@ function renderAccountMenuPopover(state, ui) {
     }
     else if (e.key === 'Escape') {
       if (ui.inlineRenameTaskId) { ui.inlineRenameTaskId = null; render(); }
+      else if (ui.calQuickAddDate) { ui.calQuickAddDate = null; render(); }
       else if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover || ui.ctxMenu || ui.scratchpadOpen) {
         closeAllPopovers();
         renderOverlays();
@@ -17137,6 +18864,10 @@ function renderAccountMenuPopover(state, ui) {
     if (!Array.isArray(state.timeBlocks)) state.timeBlocks = def.timeBlocks;
     if (!state.projectFinance) state.projectFinance = def.projectFinance;
     if (!Array.isArray(state.weeklyReviews)) state.weeklyReviews = [];
+    if (!Array.isArray(state.dailyShutdownLog)) state.dailyShutdownLog = [];
+    if (!Array.isArray(state.myKnowledgeNotes)) state.myKnowledgeNotes = def.myKnowledgeNotes;
+    state.myKnowledgeNotes.forEach(n => { if (!n.category) n.category = 'sop'; if (typeof n.pinned !== 'boolean') n.pinned = false; });
+    (state.projects || []).forEach(p => { (p.notes || []).forEach(n => { if (!n.category) n.category = 'business'; if (typeof n.pinned !== 'boolean') n.pinned = false; }); });
     if (!Array.isArray(state.aiTeammates)) state.aiTeammates = def.aiTeammates;
     if (!Array.isArray(state.aiStudioWorkflows)) state.aiStudioWorkflows = def.aiStudioWorkflows;
     if (!Array.isArray(state.workflowBundles)) state.workflowBundles = def.workflowBundles;
