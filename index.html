@@ -2487,6 +2487,120 @@ body.as-col-resizing * {
   border-bottom-color: #1e1f21;
 }
 
+/* ==========================================================================
+   MORNING BRIEFING HUD, TOP 3 MIT, CONTEXT MENU & QUICK SCRATCHPAD (2026)
+   ========================================================================== */
+.as-briefing-bar {
+  background: linear-gradient(135deg, var(--stage-subtle) 0%, var(--stage-bg) 60%, var(--stage-selected) 100%);
+  border-bottom: 1px solid var(--stage-grid);
+  padding: 10px 20px;
+}
+.as-briefing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--stage-border);
+  background: var(--stage-card);
+  color: var(--stage-ink);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.1s ease;
+}
+.as-briefing-pill:hover {
+  border-color: var(--asana-blue);
+  transform: translateY(-0.5px);
+}
+.as-briefing-pill.active {
+  border-color: var(--asana-blue);
+  background: var(--stage-selected);
+  color: var(--asana-blue);
+  font-weight: 650;
+}
+.as-briefing-pill.overdue {
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #dc2626;
+}
+.as-briefing-pill.overdue:hover {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: #dc2626;
+}
+
+/* Subtle Gold Left Accent on Top 3 MIT Pinned Tasks */
+.as-task-row.as-mit-row {
+  box-shadow: inset 3px 0 0 #f59e0b;
+  background: rgba(245, 158, 11, 0.035);
+}
+.as-task-row.as-mit-row.selected {
+  box-shadow: inset 3px 0 0 var(--asana-blue);
+}
+
+/* Authentic Asana Right-Click Context Menu */
+.as-ctx-menu {
+  position: fixed;
+  z-index: 150;
+  width: 256px;
+  background: var(--stage-card);
+  border: 1px solid var(--stage-border);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18), 0 3px 10px rgba(15, 23, 42, 0.08);
+  padding: 6px;
+  color: var(--stage-ink);
+}
+#asana-root.anim-popover .as-ctx-menu {
+  animation: asPopIn 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Topbar Floating Quick Scratchpad (Bloc-Notes Éclair) */
+.as-scratchpad-pop {
+  position: fixed;
+  top: 54px;
+  right: 16px;
+  z-index: 135;
+  width: min(360px, calc(100vw - 24px));
+  background: var(--stage-card);
+  border: 1px solid var(--stage-border);
+  border-radius: 14px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.2), 0 4px 12px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  color: var(--stage-ink);
+}
+#asana-root.anim-popover .as-scratchpad-pop {
+  animation: asPopIn 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Live Pulsing Topbar Timer Pill */
+.as-live-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(240, 106, 106, 0.2);
+  border: 1px solid rgba(240, 106, 106, 0.45);
+  color: #fecaca;
+  font-size: 11.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+.as-live-timer-pill:hover {
+  background: rgba(240, 106, 106, 0.32);
+  color: #ffffff;
+}
+.as-live-timer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #f06a6a;
+  box-shadow: 0 0 0 3px rgba(240, 106, 106, 0.28);
+}
+
 /* Responsive Mobile Support */
 @media (max-width: 860px) {
   .as-rail { display: none; }
@@ -2523,7 +2637,6 @@ body.as-col-resizing * {
 <body>
   <div id="asana-root" data-theme="asana" data-density="comfort" data-accent="blue" data-font="system" data-text-size="md"></div>
   <script>
-/* === assets.js === */
 /* Bespoke 2026 Porcelain Studio Artwork & Sculpted 3D Emojis (inline WebP) */
 const ASANA_ART = {
   HOME_STUDIO_ART: "data:image/webp;base64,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",
@@ -2551,7 +2664,6 @@ if (typeof ASANA_3D_EMOJIS !== 'undefined') {
 }
 
 
-/* === data.js === */
 /* ==========================================================================
    ASANA — Complete Data Layer, IndexedDB Storage, Templates & Valentin's Seed
    ========================================================================== */
@@ -3052,10 +3164,11 @@ function createDefaultWorkspace() {
     security: { lockCustomFields: false, guestReadOnly: true, twoFactorLabel: 'Activé (Local Chiffré)' },
     strategyMission: 'Construire un portefeuille rentable de marques e-commerce et de systèmes automatisés à forte marge.',
     sidebarSections: {
+      strategyOpen: false,
       favoritesOpen: true,
-      projectsOpen: false, // Matches Capture 1344-1348 where ▸ Travail starts cleanly collapsible!
-      searchesOpen: false
+      projectsOpen: false // Matches Capture 1344-1348 where ▸ Travail starts cleanly collapsible!
     },
+    myBriefingOpen: true,
     homeWidgets: {
       focusToday: true,
       projects: true,
@@ -3066,8 +3179,8 @@ function createDefaultWorkspace() {
     },
     dailyGoal: 5,
     columnWidths: {
-      project: { name: 420, due: 126, priority: 228, assignee: 142, duration: 88 },
-      my_tasks: { name: 440, due: 128, priority: 228, projects: 196, assignee: 142, duration: 88 },
+      project: { name: 420, due: 146, priority: 228, assignee: 142, duration: 88 },
+      my_tasks: { name: 440, due: 146, priority: 228, projects: 196, assignee: 142, duration: 88 },
       custom: {}
     },
     myHiddenColumns: ['duration', 'assignee'],
@@ -3098,8 +3211,8 @@ const STANDARD_COLUMNS = {
 };
 
 const DEFAULT_COL_WIDTHS = {
-  project: { name: 420, due: 126, priority: 228, assignee: 142, duration: 88 },
-  my_tasks: { name: 440, due: 128, priority: 228, projects: 196, assignee: 142, duration: 88 },
+  project: { name: 420, due: 146, priority: 228, assignee: 142, duration: 88 },
+  my_tasks: { name: 440, due: 146, priority: 228, projects: 196, assignee: 142, duration: 88 },
   custom: {}
 };
 const COL_WIDTH_BOUNDS = {
@@ -3198,7 +3311,6 @@ const AsanaDB = (() => {
 })();
 
 
-/* === engine3d.js === */
 /* ==========================================================================
    ASANA — 2026 Porcelain-Studio 3D Visualization Engine (Zero Dependencies)
    Renders museum-grade architectural 3D prisms, bevel specular highlights,
@@ -3928,7 +4040,6 @@ const Asana3D = (() => {
 })();
 
 
-/* === celebrate.js === */
 /* ==========================================================================
    ASANA — 2026 Visceral Task Completion & Celebration Creature Engine
    Hand-crafted vector Asana Celebration Creatures (Licorne, Narval, Phénix,
@@ -4516,7 +4627,6 @@ const AsanaCelebrate = (() => {
 })();
 
 
-/* === views.js === */
 /* ==========================================================================
    ASANA — 2026 High-Craft Human View Renderers
    Unified SVG Iconography, French Natural Dates, Home "Focus du jour" Hero
@@ -4878,6 +4988,27 @@ function getTaskSortComparable(task, sortKey, state, allCfs = []) {
   return '';
 }
 
+function parseDurationToMinutes(durStr) {
+  const s = String(durStr || '').trim().toLowerCase();
+  if (!s) return 0;
+  let total = 0;
+  const dayM = s.match(/(\d+(?:[.,]\d+)?)\s*j/);
+  const hrM = s.match(/(\d+(?:[.,]\d+)?)\s*h/);
+  const minM = s.match(/(\d+(?:[.,]\d+)?)\s*m/);
+  if (dayM) total += parseFloat(dayM[1].replace(',', '.')) * 480;
+  if (hrM) total += parseFloat(hrM[1].replace(',', '.')) * 60;
+  if (minM) total += parseFloat(minM[1].replace(',', '.'));
+  return Math.round(total);
+}
+
+function formatTotalMinutesShort(mins) {
+  if (!mins || mins <= 0) return '';
+  const h = Math.floor(mins / 60), m = mins % 60;
+  if (h && m) return `${h}h${String(m).padStart(2, '0')}`;
+  if (h) return `${h} h`;
+  return `${m} min`;
+}
+
 function applyTaskFiltersAndSort(tasks, ui, state = null, allCfs = []) {
   let list = tasks.slice();
   if (ui.filter === 'incomplete') list = list.filter(t => !t.completed);
@@ -4886,6 +5017,7 @@ function applyTaskFiltersAndSort(tasks, ui, state = null, allCfs = []) {
   else if (ui.filter === 'overdue') list = list.filter(t => isOverdue(t.dueDate, t.completed));
   else if (ui.filter === 'today') list = list.filter(t => isDueToday(t.dueDate, t.completed));
   else if (ui.filter === 'week') list = list.filter(t => isDueThisWeek(t.dueDate, t.completed));
+  else if (ui.filter === 'mit') list = list.filter(t => !!t.isMit && !t.completed);
 
   // Column-specific filter (from Column Header Dropdown → Filtrer)
   if (ui.colFilter && ui.colFilter.key) {
@@ -5284,7 +5416,7 @@ function renderHomeView(state, ui) {
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="text-[15px] font-semibold text-[var(--stage-ink)]">${ui.home3dMode === 'graph' ? 'Work Graph 3D Interactif' : 'Vue 3D d\'avancement des projets'}</h2>
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#eef4fc] text-[var(--asana-blue)]">Studio 3D</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--stage-selected)] text-[var(--asana-blue)]">Studio 3D</span>
               </div>
               <p class="text-[12px] text-[var(--stage-muted)]">Faites pivoter librement en 3D • Cliquez un élément pour l'ouvrir instantanément.</p>
             </div>
@@ -5574,8 +5706,9 @@ function renderTaskRowsForSection(state, ui, tasks, context) {
     const projBadges = (task.projectLinks || []).map(l => state.projects.find(p => p.id === l.projectId)).filter(Boolean);
     const appState = task.approvalStatus || (task.completed ? 'approved' : 'pending');
 
+    const isRenaming = ui.inlineRenameTaskId === task.id;
     const mainRow = `
-      <div class="as-task-row ${isSelected ? 'selected' : ''} ${isBulk ? 'bulk-selected' : ''} ${ui.justCompletedId === task.id ? 'just-completed' : ''}" draggable="true" data-drag-task="${esc(task.id)}" data-open-task="${esc(task.id)}">
+      <div class="as-task-row ${isSelected ? 'selected' : ''} ${isBulk ? 'bulk-selected' : ''} ${task.isMit && !task.completed ? 'as-mit-row' : ''} ${ui.justCompletedId === task.id ? 'just-completed' : ''}" draggable="${isRenaming ? 'false' : 'true'}" data-drag-task="${esc(task.id)}" data-open-task="${esc(task.id)}" data-ctx-task="${esc(task.id)}">
         <div class="tabular-nums" data-stop-open="1">
           <div class="as-row-idx-wrap">
             <span class="as-row-num">${index + 1}</span>
@@ -5586,7 +5719,7 @@ function renderTaskRowsForSection(state, ui, tasks, context) {
           </div>
         </div>
 
-        <!-- Nom + Hover Quick-Action Pill -->
+        <!-- Nom + Double-Clic Renommer + Hover Quick-Action Pill -->
         <div class="gap-1.5">
           ${subCount > 0 ? `<button class="as-btn-ghost !h-5 !px-1 text-[11px] shrink-0" data-expand-task="${esc(task.id)}" data-tip="Déplier les sous-tâches">${isExpanded ? '▾' : '▸'}</button>` : `<span class="w-4 shrink-0"></span>`}
           ${task.isMilestone
@@ -5594,17 +5727,26 @@ function renderTaskRowsForSection(state, ui, tasks, context) {
             : task.isApproval
               ? `<button class="as-approval ${appState !== 'pending' ? appState : ''}" data-toggle-task="${esc(task.id)}" data-tip="Approbation (${appState === 'approved' ? 'Approuvée' : appState === 'changes' ? 'Modifs demandées' : appState === 'rejected' ? 'Rejetée' : 'En attente'})">${uiIcon('shieldCheck', 11)}</button>`
               : `<button class="as-check ${task.completed ? 'done' : ''}" data-toggle-task="${esc(task.id)}" data-tip="${task.completed ? 'Rouvrir la tâche' : 'Terminer la tâche'}">${uiIcon('check', 10)}</button>`}
-          <span class="truncate text-[13.5px] ml-0.5 flex-1 min-w-0 ${task.completed ? 'line-through text-[var(--stage-muted)]' : 'text-[var(--stage-ink)]'}">${esc(getTaskFirstLine(task.title))}</span>
+          ${task.isMit && !task.completed ? `<span class="text-[#f59e0b] shrink-0 inline-flex" data-tip="Épinglée dans mon Top 3 du jour">${uiIcon('starFilled', 12)}</span>` : ''}
+          ${isRenaming ? `
+            <input type="text" value="${esc(getTaskFirstLine(task.title))}" data-inline-rename-input="${esc(task.id)}" data-stop-open="1"
+                   class="flex-1 min-w-0 h-7 px-2 rounded-md border-2 border-[var(--asana-blue)] bg-[var(--stage-bg)] text-[13.5px] font-medium text-[var(--stage-ink)] outline-none" />
+          ` : `
+            <span class="truncate text-[13.5px] ml-0.5 flex-1 min-w-0 ${task.completed ? 'line-through text-[var(--stage-muted)]' : 'text-[var(--stage-ink)]'}" data-dbl-rename-task="${esc(task.id)}" title="Double-cliquer pour renommer rapidement • Clic droit pour plus d'options">${esc(getTaskFirstLine(task.title))}</span>
+          `}
           ${task.isApproval ? `<span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${appState === 'approved' ? 'bg-[#dcfce7] text-[#15803d]' : appState === 'changes' ? 'bg-[#ffedd5] text-[#c2410c]' : appState === 'rejected' ? 'bg-[#fee2e2] text-[#dc2626]' : 'bg-[#fef3c7] text-[#b45309]'}">${appState === 'approved' ? 'Approuvé' : appState === 'changes' ? 'À ajuster' : appState === 'rejected' ? 'Rejeté' : 'Approbation'}</span>` : ''}
           ${subCount > 0 ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--stage-muted)] tabular-nums shrink-0 px-1.5 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)]" data-tip="${subDone}/${subCount} sous-tâches validées"><span>${subDone}/${subCount}</span><span class="w-5 h-1 rounded-full bg-[var(--stage-border)] overflow-hidden hidden sm:inline-block"><span class="block h-full bg-[#1ea672]" style="width:${subPct}%;"></span></span></span>` : ''}
           ${(task.attachments || []).length > 0 ? `<span class="inline-flex items-center gap-0.5 text-[11px] text-[var(--stage-muted)] shrink-0 ml-0.5" data-tip="${task.attachments.length} pièce(s) jointe(s)">${uiIcon('paperclip', 11)}${task.attachments.length}</span>` : ''}
-          <div class="as-row-actions" data-stop-open="1">
-            ${!task.dueDate ? `<button type="button" class="as-row-act-btn" data-quick-set-today="${esc(task.id)}" data-tip="Planifier aujourd'hui">${uiIcon('calendar', 12)}</button>` : ''}
-            <button type="button" class="as-row-act-btn" data-open-focus="${esc(task.id)}" data-tip="Mode Focus">${uiIcon('focus', 12)}</button>
-            <button type="button" class="as-row-act-btn" data-quick-open-sub="${esc(task.id)}" data-tip="Ajouter une sous-tâche">${uiIcon('subtask', 12)}</button>
-            <button type="button" class="as-row-act-btn" data-quick-dup-task="${esc(task.id)}" data-tip="Dupliquer">${uiIcon('copy', 12)}</button>
-            <button type="button" class="as-row-act-btn danger" data-quick-del-task="${esc(task.id)}" data-tip="Supprimer">${uiIcon('trash', 12)}</button>
-          </div>
+          ${!isRenaming ? `
+            <div class="as-row-actions" data-stop-open="1">
+              <button type="button" class="as-row-act-btn ${task.isMit ? '!text-[#f59e0b]' : ''}" data-toggle-mit="${esc(task.id)}" data-tip="${task.isMit ? 'Retirer du Top 3' : 'Épingler dans mon Top 3'}">${task.isMit ? uiIcon('starFilled', 12) : uiIcon('star', 12)}</button>
+              ${!task.dueDate ? `<button type="button" class="as-row-act-btn" data-quick-set-today="${esc(task.id)}" data-tip="Planifier aujourd'hui">${uiIcon('calendar', 12)}</button>` : ''}
+              <button type="button" class="as-row-act-btn" data-open-focus="${esc(task.id)}" data-tip="Mode Focus">${uiIcon('focus', 12)}</button>
+              <button type="button" class="as-row-act-btn" data-quick-open-sub="${esc(task.id)}" data-tip="Ajouter une sous-tâche">${uiIcon('subtask', 12)}</button>
+              <button type="button" class="as-row-act-btn" data-quick-dup-task="${esc(task.id)}" data-tip="Dupliquer">${uiIcon('copy', 12)}</button>
+              <button type="button" class="as-row-act-btn danger" data-quick-del-task="${esc(task.id)}" data-tip="Supprimer">${uiIcon('trash', 12)}</button>
+            </div>
+          ` : ''}
         </div>
 
         <!-- Dynamic Visible & Ordered Columns (Standard + Custom Fields) -->
@@ -5707,8 +5849,9 @@ function renderKanbanView(state, ui, sections, getSectionTasks, context) {
                   const df = formatAsanaDate(t.dueDate, t.completed);
                   const coverImg = (t.attachments || []).map(a => resolveAttachmentThumb(a)).find(Boolean) || null;
                   return `
-                    <div class="as-kanban-card ${ui.justCompletedId === t.id ? 'just-completed' : ''}" draggable="true" data-drag-task="${esc(t.id)}" data-open-task="${esc(t.id)}">
+                    <div class="as-kanban-card ${t.isMit && !t.completed ? '!border-[#f59e0b]/60' : ''} ${ui.justCompletedId === t.id ? 'just-completed' : ''}" draggable="true" data-drag-task="${esc(t.id)}" data-open-task="${esc(t.id)}" data-ctx-task="${esc(t.id)}">
                       <div class="as-kanban-hover-bar" data-stop-open="1">
+                        <button type="button" class="as-row-act-btn ${t.isMit ? '!text-[#f59e0b]' : ''}" data-toggle-mit="${esc(t.id)}" data-tip="${t.isMit ? 'Retirer du Top 3' : 'Épingler dans mon Top 3'}">${t.isMit ? uiIcon('starFilled', 12) : uiIcon('star', 12)}</button>
                         ${!t.dueDate ? `<button type="button" class="as-row-act-btn" data-quick-set-today="${esc(t.id)}" data-tip="Planifier aujourd'hui">${uiIcon('calendar', 12)}</button>` : ''}
                         <button type="button" class="as-row-act-btn" data-open-focus="${esc(t.id)}" data-tip="Mode Focus">${uiIcon('focus', 12)}</button>
                         <button type="button" class="as-row-act-btn" data-quick-dup-task="${esc(t.id)}" data-tip="Dupliquer">${uiIcon('copy', 12)}</button>
@@ -5911,12 +6054,44 @@ function renderKnowledgeView(notes, context) {
    ========================================================================== */
 function renderMyTasksView(state, ui) {
   const me = getUser(state, state.currentUserId) || state.users[0];
+  const firstName = (me?.name || 'Valentin').split(' ')[0];
   const myCfs = state.myCustomFields || [];
   const visCols = getVisibleScopeColumns(state, 'my_tasks', null);
   const myDirect = state.tasks.filter(t => t.myTaskSectionId);
   const myProjectAssigned = state.tasks.filter(t => !t.myTaskSectionId && t.assigneeId === state.currentUserId);
+  const allMine = [...myDirect, ...myProjectAssigned];
+  const openMine = allMine.filter(t => !t.completed);
+  const overdueMine = openMine.filter(t => isOverdue(t.dueDate, false));
+  const todayMine = openMine.filter(t => isDueToday(t.dueDate, false));
+  const urgentMine = openMine.filter(t => t.priority === 'urgent');
+  const mitMine = openMine.filter(t => !!t.isMit).slice(0, 3);
+  const todayMins = todayMine.reduce((acc, t) => acc + parseDurationToMinutes(t.duration), 0);
+  const todayDurLabel = formatTotalMinutesShort(todayMins);
+
+  const topFocusTask = openMine.slice().sort((a, b) => {
+    const am = a.isMit ? 0 : 1, bm = b.isMit ? 0 : 1;
+    if (am !== bm) return am - bm;
+    const ao = isOverdue(a.dueDate, false) ? 0 : 1, bo = isOverdue(b.dueDate, false) ? 0 : 1;
+    if (ao !== bo) return ao - bo;
+    const pr = getPrio(a.priority).rank - getPrio(b.priority).rank;
+    if (pr !== 0) return pr;
+    return (a.dueDate || '9999-99-99').localeCompare(b.dueDate || '9999-99-99');
+  })[0] || null;
+
+  const now = new Date();
+  const hr = now.getHours();
+  const greetWord = hr < 12 ? 'Bonjour' : hr < 18 ? 'Bon après-midi' : 'Bonsoir';
+  const daysFr = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  const monthsFr = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const dateLabel = `${daysFr[now.getDay()]} ${now.getDate()} ${monthsFr[now.getMonth()]}`;
+  const dailyDone = (state.dailyWins && state.dailyWins.date === todayIsoStr()) ? state.dailyWins.count : 0;
+  const dailyGoal = state.dailyGoal || 5;
+  const dailyPct = Math.min(100, Math.round((dailyDone / dailyGoal) * 100));
+  const briefingOpen = state.myBriefingOpen !== false;
+
   const filteredDirect = applyTaskFiltersAndSort(myDirect, ui, state, myCfs);
   const filteredProjAssigned = applyTaskFiltersAndSort(myProjectAssigned, ui, state, myCfs);
+  const projDueCount = filteredProjAssigned.filter(t => !t.completed && (isOverdue(t.dueDate, false) || isDueToday(t.dueDate, false))).length;
   const subView = ui.myTasksTab || 'list';
   const useDynGroup = ui.groupBy && ui.groupBy !== 'sections';
 
@@ -5930,11 +6105,19 @@ function renderMyTasksView(state, ui) {
         <div class="flex flex-wrap items-center justify-between gap-3 mb-1.5">
           <div class="flex items-center gap-2.5">
             ${avatarHtml(me, 32)}
-            <h1 class="text-[19px] font-semibold text-[var(--stage-ink)]">Mes tâches</h1>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-[19px] font-semibold text-[var(--stage-ink)] leading-tight">Mes tâches</h1>
+                <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[var(--stage-muted)]">${dateLabel}</span>
+              </div>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button class="as-btn-outline text-xs" data-action="export-csv" data-csv-scope="my_tasks">${uiIcon('download', 13)}<span>Exporter CSV</span></button>
-            <button class="as-btn-outline text-xs" data-open-field-popover="my_tasks" data-field-initial-mode="columns" title="Choisir les colonnes visibles et personnaliser">${uiIcon('sliders', 13)}<span>Personnaliser</span></button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" class="as-btn-ghost text-xs ${briefingOpen ? 'active-filter' : ''}" data-toggle-briefing="1" data-tip="${briefingOpen ? 'Replier le briefing du matin' : 'Afficher mon briefing du matin'}">
+              ${uiIcon('sparkles', 13)}<span>Briefing</span>
+            </button>
+            <button class="as-btn-outline text-xs" data-action="export-csv" data-csv-scope="my_tasks" data-tip="Exporter Mes tâches en CSV">${uiIcon('download', 13)}<span class="hidden sm:inline">CSV</span></button>
+            <button class="as-btn-outline text-xs" data-open-field-popover="my_tasks" data-field-initial-mode="columns" data-tip="Choisir les colonnes visibles">${uiIcon('sliders', 13)}<span>Personnaliser</span></button>
           </div>
         </div>
         <div class="flex items-center gap-6 overflow-x-auto">
@@ -5949,6 +6132,68 @@ function renderMyTasksView(state, ui) {
         </div>
       </div>
 
+      <!-- COLLAPSIBLE MORNING BRIEFING HUD (Founder Morning Cockpit — Zero Clutter) -->
+      ${briefingOpen && !['knowledge', 'planning'].includes(subView) ? `
+        <div class="as-briefing-bar">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <div class="flex items-center gap-2 pr-1">
+                <span class="text-[13.5px] font-semibold text-[var(--stage-ink)]">${greetWord} ${esc(firstName)}</span>
+                <div class="hidden md:flex items-center gap-1.5 text-[11.5px] text-[var(--stage-muted)]">
+                  <div class="w-16 h-1.5 rounded-full bg-[var(--stage-grid)] overflow-hidden"><div class="h-full rounded-full bg-[#20aa77] transition-all" style="width:${dailyPct}%;"></div></div>
+                  <span class="tabular-nums font-semibold text-[var(--stage-ink)]">${dailyDone}/${dailyGoal}</span>
+                </div>
+              </div>
+
+              ${overdueMine.length > 0 ? `
+                <button type="button" data-set-filter="${ui.filter === 'overdue' ? 'all' : 'overdue'}" class="as-briefing-pill overdue ${ui.filter === 'overdue' ? 'active' : ''}" data-tip="Filtrer les tâches en retard">
+                  <span class="w-2 h-2 rounded-full bg-[#dc2626] shrink-0"></span>
+                  <span class="tabular-nums">${overdueMine.length} en retard</span>
+                </button>
+                <button type="button" data-reschedule-overdue="1" class="as-briefing-pill !text-[var(--asana-blue)] !border-[var(--asana-blue)]/35 hover:!bg-[var(--stage-selected)]" data-tip="Décaler toutes les tâches en retard à aujourd'hui en 1 clic">
+                  ${uiIcon('repeat', 12)}<span>Reporter à aujourd'hui</span>
+                </button>
+              ` : ''}
+
+              <button type="button" data-set-filter="${ui.filter === 'today' ? 'all' : 'today'}" class="as-briefing-pill ${ui.filter === 'today' ? 'active' : ''}" data-tip="Voir uniquement ce qui est prévu aujourd'hui">
+                <span class="w-2 h-2 rounded-full bg-[#16a34a] shrink-0"></span>
+                <span class="tabular-nums">${todayMine.length} aujourd'hui${todayDurLabel ? ` · ${todayDurLabel}` : ''}</span>
+              </button>
+
+              <button type="button" data-set-filter="${ui.filter === 'urgent' ? 'all' : 'urgent'}" class="as-briefing-pill ${ui.filter === 'urgent' ? 'active' : ''}" data-tip="Voir les tâches urgentes">
+                <span class="w-2 h-2 rounded-full bg-[#ea580c] shrink-0"></span>
+                <span class="tabular-nums">${urgentMine.length} urgente${urgentMine.length > 1 ? 's' : ''}</span>
+              </button>
+
+              <button type="button" data-set-filter="${ui.filter === 'mit' ? 'all' : 'mit'}" class="as-briefing-pill ${ui.filter === 'mit' ? 'active' : ''}" data-tip="Épinglez jusqu'à 3 tâches clés avec ★ au survol">
+                <span class="text-[#f59e0b]">${uiIcon('starFilled', 12)}</span>
+                <span class="tabular-nums">Top 3 (${mitMine.length}/3)</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${topFocusTask ? `
+                <button type="button" data-open-focus="${esc(topFocusTask.id)}" class="as-btn-blue !h-[29px] !px-3 text-[12px]" data-tip="Lancer votre priorité n°1 en Mode Focus sans distraction">
+                  ${uiIcon('focus', 12)}<span class="max-w-[160px] truncate">Focus : ${esc(getTaskFirstLine(topFocusTask.title))}</span>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          ${mitMine.length ? `
+            <div class="mt-2 pt-2 border-t border-[var(--stage-grid)]/70 flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#d97706] inline-flex items-center gap-1 shrink-0">${uiIcon('starFilled', 11)}<span>Top 3 du jour</span></span>
+              ${mitMine.map(mt => `
+                <div class="as-hover-chip inline-flex items-center gap-1.5 h-7 pl-2 pr-1.5 rounded-lg bg-[var(--stage-card)] border border-[#f59e0b]/45 text-[12px] shadow-sm max-w-[260px]">
+                  <button type="button" class="as-check !w-[15px] !h-[15px] ${mt.completed ? 'done' : ''}" data-toggle-task="${esc(mt.id)}" data-tip="Valider">${uiIcon('check', 9)}</button>
+                  <button type="button" class="truncate font-medium text-[var(--stage-ink)] hover:text-[var(--asana-blue)] cursor-pointer bg-transparent border-none p-0 text-left" data-open-task="${esc(mt.id)}">${esc(getTaskFirstLine(mt.title))}</button>
+                  <button type="button" class="as-chip-clear" data-toggle-mit="${esc(mt.id)}" data-tip="Retirer du Top 3">${uiIcon('close', 10)}</button>
+                </div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : ''}
+
       ${!['knowledge', 'planning'].includes(subView) ? renderToolbar(state, ui, { type: 'my_tasks' }) : ''}
 
       ${subView === 'list' ? `
@@ -5958,7 +6203,7 @@ function renderMyTasksView(state, ui) {
               <div>#</div>
               <div><span>Nom</span><span class="as-col-resizer" data-col-resize="name" data-col-scope="my_tasks" title="Glisser pour redimensionner • Double-clic pour réinitialiser"></span></div>
               ${visCols.map(col => renderColumnHeaderCell(state, ui, col, 'my_tasks', '')).join('')}
-              <div class="justify-start pl-2"><button type="button" class="as-btn-ghost !h-6 !px-1.5" data-open-field-popover="my_tasks" data-field-initial-mode="columns" title="Choisir les colonnes ou créer un champ">${uiIcon('plus', 14)}</button></div>
+              <div class="justify-start pl-2"><button type="button" class="as-btn-ghost !h-6 !px-1.5" data-open-field-popover="my_tasks" data-field-initial-mode="columns" data-tip="Choisir les colonnes ou créer un champ">${uiIcon('plus', 14)}</button></div>
             </div>
 
             ${useDynGroup ? `
@@ -5979,16 +6224,16 @@ function renderMyTasksView(state, ui) {
                 <div class="section-dropzone" data-drop-section="${esc(sec.id)}" data-drop-context="my_tasks">
                   <div class="as-sec-header ${isMenuOpen ? 'menu-open' : ''} flex items-center gap-1 px-2 pt-3.5 pb-1.5 border-b border-[var(--stage-grid)]"
                        draggable="true" data-drag-section="${esc(sec.id)}" data-section-context="my_tasks">
-                    <span class="as-sec-grip" title="Maintenir et glisser pour déplacer la section">${uiIcon('grip', 14)}</span>
-                    <button class="as-btn-ghost !h-6 !px-1 text-xs shrink-0" data-toggle-section="${esc(sec.id)}" data-section-context="my_tasks" title="${sec.collapsed ? 'Déplier la section' : 'Replier la section'}">${sec.collapsed ? '▸' : '▾'}</button>
+                    <span class="as-sec-grip" data-tip="Glisser pour déplacer la section">${uiIcon('grip', 14)}</span>
+                    <button class="as-btn-ghost !h-6 !px-1 text-xs shrink-0" data-toggle-section="${esc(sec.id)}" data-section-context="my_tasks" data-tip="${sec.collapsed ? 'Déplier' : 'Replier'}">${sec.collapsed ? '▸' : '▾'}</button>
                     <input type="text" value="${esc(sec.title)}" data-rename-section="${esc(sec.id)}" data-section-context="my_tasks"
                            style="width:${Math.min(84, Math.max(12, (sec.title || '').length + 2))}ch;"
                            class="bg-transparent font-bold text-[14px] text-[var(--stage-ink)] outline-none max-w-[calc(100%-190px)] truncate border-b border-transparent focus:border-[var(--asana-blue)] focus:bg-[var(--stage-bg)] rounded px-1 py-0.5 transition" />
                     <span class="text-[11.5px] font-medium text-[var(--stage-muted)] tabular-nums shrink-0">${rows.length}</span>
                     <div class="as-sec-actions flex items-center gap-0.5 ml-1 shrink-0">
-                      <button class="as-sec-icon-btn" data-sec-quick-add="${esc(sec.id)}" data-section-context="my_tasks" title="Ajouter une tâche dans cette section">${uiIcon('plus', 14)}</button>
-                      <button class="as-sec-icon-btn" data-open-emoji-picker="section" data-emoji-target="${esc(sec.id)}" data-section-context="my_tasks" title="Ajouter / changer l'émoji de section">${uiIcon('smile', 14)}</button>
-                      <button class="as-sec-icon-btn" data-open-sec-menu="${esc(sec.id)}" data-section-context="my_tasks" title="Actions de la section" aria-haspopup="menu" aria-expanded="${isMenuOpen ? 'true' : 'false'}">${uiIcon('more', 14)}</button>
+                      <button class="as-sec-icon-btn" data-sec-quick-add="${esc(sec.id)}" data-section-context="my_tasks" data-tip="Ajouter une tâche ici">${uiIcon('plus', 14)}</button>
+                      <button class="as-sec-icon-btn" data-open-emoji-picker="section" data-emoji-target="${esc(sec.id)}" data-section-context="my_tasks" data-tip="Émoji de section">${uiIcon('smile', 14)}</button>
+                      <button class="as-sec-icon-btn" data-open-sec-menu="${esc(sec.id)}" data-section-context="my_tasks" data-tip="Actions de la section" aria-haspopup="menu" aria-expanded="${isMenuOpen ? 'true' : 'false'}">${uiIcon('more', 14)}</button>
                     </div>
                   </div>
                   ${!sec.collapsed ? `
@@ -5998,7 +6243,7 @@ function renderMyTasksView(state, ui) {
                           <span class="w-[17px] h-[17px] rounded-full border border-dashed border-[var(--asana-blue)] shrink-0"></span>
                           <input type="text" name="title" data-top-quick-add-input="${esc(sec.id)}" autocomplete="off" placeholder="Nom de la nouvelle tâche… (ex. #demain !urgent 2h)" class="bg-transparent text-[13px] font-medium text-[var(--stage-ink)] placeholder-[var(--stage-muted)] outline-none flex-1 min-w-0" />
                           <button type="submit" class="as-btn-blue !h-6 !px-2.5 !text-[11.5px] shrink-0">Ajouter</button>
-                          <button type="button" class="as-btn-ghost !h-6 !px-1.5 shrink-0" data-close-top-quick-add="1" title="Fermer (Échap)">${uiIcon('close', 12)}</button>
+                          <button type="button" class="as-btn-ghost !h-6 !px-1.5 shrink-0" data-close-top-quick-add="1" data-tip="Fermer">${uiIcon('close', 12)}</button>
                         </form>
                       ` : ''}
                       ${renderTaskRowsForSection(state, ui, rows, { type: 'my_tasks' })}
@@ -6018,6 +6263,7 @@ function renderMyTasksView(state, ui) {
                     <span>${ui.showMyProjTasks ? '▾' : '▸'}</span>
                     <span>${uiIcon('folder', 14)}</span>
                     <span>Assignées dans mes projets (${filteredProjAssigned.length})</span>
+                    ${projDueCount > 0 ? `<span class="text-[10.5px] font-bold px-1.5 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626] tabular-nums">${projDueCount} à traiter</span>` : ''}
                   </button>
                 </div>
                 ${ui.showMyProjTasks ? renderTaskRowsForSection(state, ui, filteredProjAssigned, { type: 'my_tasks' }) : ''}
@@ -6724,7 +6970,6 @@ function renderTemplatesView(state, ui) {
 }
 
 
-/* === advanced.js === */
 /* ==========================================================================
    ASANA ADVANCED (Édition Ultime 2026) — Full Suite & Game-Changers
    1. 10-Type "+ Nouveau champ" Popover (Choix unique, Choix multiple, Date,
@@ -8851,7 +9096,6 @@ function renderWeeklyReviewModal(state) {
 }
 
 
-/* === enterprise_ai.js === */
 /* ==========================================================================
    ASANA ADVANCED & ENTERPRISE — 2026 TECH-FUTURE SUITE
    1. Asana Dash (Slide-Over AI Chief of Staff • ⌘J)
@@ -10395,7 +10639,6 @@ function renderAdminConsoleView(state, ui) {
 }
 
 
-/* === drawer_modals.js === */
 /* ==========================================================================
    ASANA — 2026 High-Craft Task Detail Slide-Over Pane + Modals
    Crisp SVG icons, French natural Date Popover triggers, quick emoji reactions
@@ -11619,7 +11862,6 @@ function renderAccountMenuPopover(state, ui) {
 }
 
 
-/* === app.js === */
 /* ==========================================================================
    ASANA — 2026 Core Controller
    Dark Charcoal Shell, Live Daily Momentum Ring, Sound Toggle, French Date
@@ -11632,7 +11874,7 @@ function renderAccountMenuPopover(state, ui) {
   const now = new Date();
 
   const ui = {
-    view: 'home',
+    view: 'my_tasks',
     activeProjectId: 'proj_next_1',
     projectTab: 'list',
     myTasksTab: 'list',
@@ -11651,6 +11893,9 @@ function renderAccountMenuPopover(state, ui) {
     emojiPopover: null,
     fieldPopover: null,
     colMenu: null,
+    ctxMenu: null,
+    scratchpadOpen: false,
+    inlineRenameTaskId: null,
     multiTagPopover: null,
     cfPicker: null,
     cfNewColor: 'blue',
@@ -11714,6 +11959,8 @@ function renderAccountMenuPopover(state, ui) {
     ui.emojiPopover = null;
     ui.fieldPopover = null;
     ui.colMenu = null;
+    ui.ctxMenu = null;
+    ui.scratchpadOpen = false;
     ui.multiTagPopover = null;
     ui.cfPicker = null;
     ui.accountMenuOpen = false;
@@ -11872,6 +12119,8 @@ function renderAccountMenuPopover(state, ui) {
     if (ui.projPopover) return `proj:${ui.projPopover.projectId}`;
     if (ui.fieldPopover) return `field:${ui.fieldPopover.scope}:${ui.fieldPopover.projectId || ''}`;
     if (ui.colMenu) return `colmenu:${ui.colMenu.scope}:${ui.colMenu.projectId || ''}:${ui.colMenu.key}`;
+    if (ui.ctxMenu) return `ctx:${ui.ctxMenu.taskId}`;
+    if (ui.scratchpadOpen) return 'scratchpad';
     if (ui.cfPicker) return `cf:${ui.cfPicker.taskId}:${ui.cfPicker.cfId}`;
     return '';
   }
@@ -11901,6 +12150,8 @@ function renderAccountMenuPopover(state, ui) {
       ${renderProjectPopover()}
       ${renderAddFieldPopover(state, ui)}
       ${typeof renderColumnMenuPopover === 'function' ? renderColumnMenuPopover(state, ui) : ''}
+      ${renderTaskContextMenu()}
+      ${renderScratchpadPopover()}
       ${renderCustomFieldPickerPopover(state, ui)}
       ${typeof renderAccountMenuPopover === 'function' ? renderAccountMenuPopover(state, ui) : ''}
     `;
@@ -11922,6 +12173,12 @@ function renderAccountMenuPopover(state, ui) {
     _prevModalKey = nextModalKey;
     _prevDashOpen = nextDashOpen;
     _prevBulkCount = nextBulkCount;
+
+    const topSpBtn = rootEl.querySelector('.as-topbar [data-toggle-scratchpad]');
+    if (topSpBtn) {
+      topSpBtn.classList.toggle('!bg-white/20', !!ui.scratchpadOpen);
+      topSpBtn.classList.toggle('!text-white', !!ui.scratchpadOpen);
+    }
 
     if (ui.modal?.type === 'cmdk') {
       const inp = document.getElementById('cmdk-input');
@@ -11976,16 +12233,19 @@ function renderAccountMenuPopover(state, ui) {
     ui._drawerJustOpened = !prevTaskKey && !!nextTaskKey;
     rootEl.classList.toggle('anim-view', !!prevViewKey && prevViewKey !== nextViewKey);
 
-    if (!state.sidebarSections) state.sidebarSections = { favoritesOpen: true, projectsOpen: false, searchesOpen: false };
+    if (!state.sidebarSections) state.sidebarSections = { strategyOpen: false, favoritesOpen: true, projectsOpen: false };
     if (!state.celebrations) state.celebrations = { effects: true, sound: true };
 
     const unreadInbox = state.inbox.filter(i => i.unread && !i.archived).length;
     const favProjects = state.projects.filter(p => p.favorite && !p.archived);
     const activeProjects = state.projects.filter(p => !p.archived);
-    const savedSearches = state.savedSearches || [];
+    const myDueCount = state.tasks.filter(t => !t.completed && (t.myTaskSectionId || t.assigneeId === state.currentUserId) && (isOverdue(t.dueDate, false) || isDueToday(t.dueDate, false))).length;
+    const isStrategyActive = ['goals', 'reports', 'workload', 'meetings', 'ai_studio', 'timesheets'].includes(ui.view);
     const me = getUser(state, state.currentUserId) || state.users[0];
     const wsName = state.branding?.workspaceName || 'DEBPRO';
     const dashOrb = typeof ASANA_ART !== 'undefined' && ASANA_ART.DASH_ORB_3D ? ASANA_ART.DASH_ORB_3D : '';
+    const liveTimerTask = ui.activeTimerTaskId ? state.tasks.find(x => x.id === ui.activeTimerTaskId) : null;
+    const liveFocusRunning = !!(ui.focusSession && ui.focusSession.running && ui.focusSession.taskId);
 
     const todayIso = todayIsoStr();
     const dailyDone = state.dailyWins?.date === todayIso ? (state.dailyWins.count || 0) : 0;
@@ -12014,14 +12274,14 @@ function renderAccountMenuPopover(state, ui) {
     }
 
     _shellLayer.innerHTML = `
-      <!-- EXACT ASANA 48px DARK TOPBAR + ASANA DASH ORB, VOICE CAPTURE & MOMENTUM RING -->
+      <!-- EXACT ASANA 48px DARK TOPBAR + ASANA DASH ORB, VOICE CAPTURE, LIVE TIMER & QUICK SCRATCHPAD -->
       <header class="as-topbar">
         <div class="flex items-center gap-2.5">
-          <button class="w-8 h-8 rounded-md hover:bg-white/10 flex items-center justify-center text-[#d6d5d6] cursor-pointer transition" data-action="toggle-sidebar" title="Afficher/Masquer le menu">
+          <button class="w-8 h-8 rounded-md hover:bg-white/10 flex items-center justify-center text-[#d6d5d6] cursor-pointer transition" data-action="toggle-sidebar" data-tip="Afficher / Masquer le menu">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
           </button>
 
-          <div class="flex items-center gap-1.5 cursor-pointer pr-1" data-nav="home" title="Asana — Accueil">
+          <div class="flex items-center gap-1.5 cursor-pointer pr-1" data-nav="my_tasks" data-tip="Asana — Mes tâches">
             ${asanaMarkSvg(19)}
             <span class="font-semibold tracking-tight text-[15px] text-white hidden sm:inline">asana</span>
           </div>
@@ -12051,19 +12311,33 @@ function renderAccountMenuPopover(state, ui) {
             <span class="flex items-center gap-2 truncate">${uiIcon('search', 14)}<span>Rechercher</span></span>
             <span class="hidden sm:inline text-[11px] opacity-65 font-mono">⌘K</span>
           </button>
-          <button type="button" class="as-voice-btn ${ui.voiceListening ? 'listening' : ''}" data-action="voice-capture" title="Dicter une tâche à la voix (Français — Exclusif 2026)">
+          <button type="button" class="as-voice-btn ${ui.voiceListening ? 'listening' : ''}" data-action="voice-capture" data-tip="Dicter une tâche à la voix">
             ${uiIcon('mic', 14)}
           </button>
-          <button type="button" class="as-dash-btn" data-open-dash="1" title="Ouvrir Asana Dash — Copilote Chief of Staff (⌘J)">
+          <button type="button" class="as-dash-btn" data-open-dash="1" data-tip="Asana Dash — Copilote IA (⌘J)">
             ${dashOrb ? `<img src="${dashOrb}" alt="" width="20" height="20" class="w-5 h-5 rounded-full object-cover shrink-0" />` : uiIcon('sparkles', 13)}
             <span class="hidden sm:inline">Dash</span>
             <span class="hidden lg:inline text-[10px] opacity-60 font-mono">⌘J</span>
           </button>
         </div>
 
-        <!-- Right Controls: Daily Momentum Ring + Sound Mute + Shortcuts + Admin + Profile Avatar Menu -->
+        <!-- Right Controls: Live Chrono Pill + Quick Scratchpad + Daily Momentum Ring + Sound + Console + Profile -->
         <div class="flex items-center gap-1.5">
-          <button class="as-momentum-pill ${ui.momentumPulse ? 'pulse' : ''} hidden md:inline-flex" data-nav="home" title="Élan du jour : ${dailyDone}/${dailyGoal} tâches validées">
+          ${liveFocusRunning ? `
+            <button type="button" class="as-live-timer-pill" data-open-focus="${esc(ui.focusSession.taskId)}" data-tip="Revenir au Mode Focus en cours">
+              <span class="as-live-timer-dot"></span>
+              <span id="as-topbar-live-timer-txt">${formatDurationSeconds(ui.focusSession.remainingSec)}</span>
+            </button>
+          ` : liveTimerTask ? `
+            <button type="button" class="as-live-timer-pill" data-open-task="${esc(liveTimerTask.id)}" data-tip="Chrono actif : ${esc(getTaskFirstLine(liveTimerTask.title))}">
+              <span class="as-live-timer-dot"></span>
+              <span id="as-topbar-live-timer-txt">${formatDurationSeconds(liveTimerTask.trackedSeconds || 0)}</span>
+            </button>
+          ` : ''}
+          <button type="button" class="as-top-icon-btn ${ui.scratchpadOpen ? '!bg-white/20 !text-white' : ''}" data-toggle-scratchpad="1" data-tip="Bloc-notes rapide (Capture éclair)">
+            ${uiIcon('fileText', 14)}
+          </button>
+          <button class="as-momentum-pill ${ui.momentumPulse ? 'pulse' : ''} hidden md:inline-flex" data-nav="my_tasks" data-tip="Élan du jour : ${dailyDone}/${dailyGoal} tâches validées">
             <svg width="20" height="20" viewBox="0 0 20 20" class="-rotate-90 shrink-0">
               <circle cx="10" cy="10" r="${mR}" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2.4"/>
               <circle id="as-topbar-momentum-ring" cx="10" cy="10" r="${mR}" fill="none" stroke="#62d2a2" stroke-width="2.4" stroke-linecap="round"
@@ -12071,16 +12345,16 @@ function renderAccountMenuPopover(state, ui) {
             </svg>
             <span id="as-topbar-momentum-txt" class="tabular-nums">${dailyDone}/${dailyGoal}</span>
           </button>
-          <button id="as-sound-toggle-btn" class="as-top-icon-btn" data-action="toggle-sound-quick" title="${soundOn ? 'Sons de victoire activés (cliquer pour couper)' : 'Sons coupés (cliquer pour activer)'}">
+          <button id="as-sound-toggle-btn" class="as-top-icon-btn" data-action="toggle-sound-quick" data-tip="${soundOn ? 'Sons de victoire activés' : 'Sons coupés'}">
             ${soundOn ? uiIcon('volume', 14) : uiIcon('volumeOff', 14)}
           </button>
-          <button class="as-top-icon-btn hidden sm:inline-flex" data-action="open-shortcuts" title="Raccourcis clavier (?)">
+          <button class="as-top-icon-btn hidden sm:inline-flex" data-action="open-shortcuts" data-tip="Raccourcis clavier (?)">
             ${uiIcon('help', 14)}
           </button>
-          <button class="h-7 px-2.5 rounded-full bg-white/8 hover:bg-white/15 border border-white/10 text-[12px] text-[#e5e4e2] cursor-pointer hidden xl:inline-flex items-center gap-1.5 transition" data-open-admin-tab="overview" title="Console administrateur">
+          <button class="h-7 px-2.5 rounded-full bg-white/8 hover:bg-white/15 border border-white/10 text-[12px] text-[#e5e4e2] cursor-pointer hidden xl:inline-flex items-center gap-1.5 transition" data-open-admin-tab="overview" data-tip="Console administrateur">
             ${uiIcon('shieldCheck', 13)}<span>Console</span>
           </button>
-          <button type="button" class="cursor-pointer rounded-full p-0.5 hover:ring-2 hover:ring-white/40 transition" data-open-account-menu="topbar" title="${esc(me?.name || 'Valentin Deblaize')} — Menu du compte">${avatarHtml(me, 28)}</button>
+          <button type="button" class="cursor-pointer rounded-full p-0.5 hover:ring-2 hover:ring-white/40 transition" data-open-account-menu="topbar" data-tip="${esc(me?.name || 'Valentin Deblaize')} — Compte">${avatarHtml(me, 28)}</button>
         </div>
       </header>
 
@@ -12088,11 +12362,11 @@ function renderAccountMenuPopover(state, ui) {
       <div class="as-body">
         <!-- OFFICIAL REAL ASANA LEFT DARK RAIL (Top Navigation + Exact Bottom 3 Bubbles: Inviter, Aide ?, Profil VD) -->
         <nav class="as-rail" aria-label="Navigation principale">
-          <button class="as-rail-btn ${['home', 'inbox', 'my_tasks', 'projects', 'project'].includes(ui.view) ? 'active' : ''}" data-nav="home">
+          <button class="as-rail-btn ${['home', 'inbox', 'my_tasks', 'projects', 'project'].includes(ui.view) ? 'active' : ''}" data-nav="my_tasks">
             <span class="as-rail-icon-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
             <span>Travail</span>
           </button>
-          <button class="as-rail-btn ${['goals', 'reports', 'workload', 'meetings', 'ai_studio', 'timesheets'].includes(ui.view) ? 'active' : ''}" data-nav="goals">
+          <button class="as-rail-btn ${isStrategyActive ? 'active' : ''}" data-nav="goals">
             <span class="as-rail-icon-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span>
             <span>Stratégie</span>
           </button>
@@ -12109,23 +12383,28 @@ function renderAccountMenuPopover(state, ui) {
 
           <!-- EXACT REAL ASANA BOTTOM-LEFT BUBBLES: Inviter • Aide (?) • Profil Avatar Valentin Deblaize -->
           <div class="flex flex-col items-center gap-2 pb-1">
-            <button type="button" class="as-rail-bubble" data-action="open-invite-modal" title="Inviter des utilisateurs">
+            <button type="button" class="as-rail-bubble" data-action="open-invite-modal" data-tip="Inviter des utilisateurs">
               ${uiIcon('userPlus', 15)}
             </button>
-            <button type="button" class="as-rail-bubble" data-action="open-shortcuts" title="Aide & Raccourcis clavier (?)">
+            <button type="button" class="as-rail-bubble" data-action="open-shortcuts" data-tip="Aide & Raccourcis (?)">
               ${uiIcon('help', 15)}
             </button>
-            <button type="button" class="as-rail-avatar-btn ${ui.accountMenuOpen || ui.view === 'admin_console' ? 'active' : ''}" data-open-account-menu="rail" title="${esc(me?.name || 'Valentin Deblaize')} — Compte, Console administrateur & Paramètres">
+            <button type="button" class="as-rail-avatar-btn ${ui.accountMenuOpen || ui.view === 'admin_console' ? 'active' : ''}" data-open-account-menu="rail" data-tip="${esc(me?.name || 'Valentin Deblaize')} — Compte & Console">
               ${avatarHtml(me, 28)}
             </button>
           </div>
         </nav>
 
-        <!-- DARK CHARCOAL SIDEBAR WITH STRATÉGIE + STUDIO IA + TIMESHEETS + COLLAPSIBLE FAVORIS, PROJETS & RECHERCHES -->
+        <!-- DARK CHARCOAL SIDEBAR WITH COLLAPSIBLE STRATÉGIE & IA, FAVORIS & MES PROJETS -->
         <aside class="as-sidebar ${ui.sidebarOpen ? '' : 'collapsed'}">
           <div class="flex-1 overflow-y-auto py-2.5 space-y-2.5">
             <div>
               <div class="px-4 py-1 text-[11.5px] font-medium text-[#a2a0a2]">Travail</div>
+              <div class="as-nav-item ${ui.view === 'my_tasks' ? 'active' : ''}" data-nav="my_tasks">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                <span class="flex-1">Mes tâches</span>
+                ${myDueCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/12 text-[#f5f4f3] tabular-nums" data-tip="${myDueCount} tâche(s) pour aujourd'hui ou en retard">${myDueCount}</span>` : ''}
+              </div>
               <div class="as-nav-item ${ui.view === 'home' ? 'active' : ''}" data-nav="home">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
                 <span>Accueil</span>
@@ -12134,10 +12413,6 @@ function renderAccountMenuPopover(state, ui) {
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                 <span class="flex-1">Boîte de réception</span>
                 ${unreadInbox > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#f06a6a] text-white tabular-nums">${unreadInbox}</span>` : ''}
-              </div>
-              <div class="as-nav-item ${ui.view === 'my_tasks' ? 'active' : ''}" data-nav="my_tasks">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
-                <span>Mes tâches</span>
               </div>
               <div class="as-nav-item ${ui.view === 'projects' ? 'active' : ''}" data-nav="projects">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
@@ -12153,38 +12428,49 @@ function renderAccountMenuPopover(state, ui) {
               </div>
             </div>
 
-            <!-- STRATÉGIE ADVANCED & ENTERPRISE -->
+            <!-- COLLAPSIBLE STRATÉGIE & IA SECTION (Pliable en 1 clic !) -->
             <div class="border-t border-[#343538] pt-2">
-              <div class="px-4 py-1 text-[11.5px] font-medium text-[#a2a0a2]">Stratégie &amp; IA</div>
-              <div class="as-nav-item ${ui.view === 'ai_studio' ? 'active' : ''}" data-nav="ai_studio">
-                ${uiIcon('sparkles', 15)}
-                <span class="flex-1">Studio IA &amp; Agents</span>
-                <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-[#fbbf24]/20 text-[#fbbf24]">NEW</span>
+              <div class="px-3 py-1 flex items-center justify-between">
+                <button type="button" data-toggle-sb-section="strategyOpen" class="flex items-center gap-1.5 text-[12px] font-medium text-[#a2a0a2] hover:text-white cursor-pointer flex-1 text-left">
+                  <span class="w-3 text-center text-[10px]">${state.sidebarSections.strategyOpen ? '▾' : '▸'}</span>
+                  <span>Stratégie &amp; IA</span>
+                  ${!state.sidebarSections.strategyOpen && isStrategyActive ? `<span class="w-1.5 h-1.5 rounded-full bg-[var(--asana-blue)] shrink-0"></span>` : ''}
+                  ${!state.sidebarSections.strategyOpen ? `<span class="ml-auto text-[10.5px] text-[#7a797c] tabular-nums pr-1">7</span>` : ''}
+                </button>
               </div>
-              <div class="as-nav-item ${ui.view === 'goals' ? 'active' : ''}" data-nav="goals">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-                <span>Objectifs</span>
-              </div>
-              <div class="as-nav-item ${ui.view === 'reports' ? 'active' : ''}" data-nav="reports">
-                ${fieldTypeIconSvg('barChart', 15)}
-                <span>Rapports &amp; P&amp;L</span>
-              </div>
-              <div class="as-nav-item ${ui.view === 'workload' ? 'active' : ''}" data-nav="workload">
-                ${fieldTypeIconSvg('layers', 15)}
-                <span>Ressources</span>
-              </div>
-              <div class="as-nav-item ${ui.view === 'timesheets' ? 'active' : ''}" data-nav="timesheets">
-                ${uiIcon('clock', 15)}
-                <span>Feuilles de temps</span>
-              </div>
-              <div class="as-nav-item ${ui.view === 'meetings' ? 'active' : ''}" data-nav="meetings">
-                ${fieldTypeIconSvg('video', 15)}
-                <span>Réunions IA</span>
-              </div>
-              <div class="as-nav-item" data-action="open-weekly-review">
-                ${uiIcon('star', 15)}
-                <span>Revue hebdo</span>
-              </div>
+              ${state.sidebarSections.strategyOpen ? `
+                <div class="mt-0.5">
+                  <div class="as-nav-item ${ui.view === 'ai_studio' ? 'active' : ''}" data-nav="ai_studio">
+                    ${uiIcon('sparkles', 15)}
+                    <span class="flex-1">Studio IA &amp; Agents</span>
+                    <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-[#fbbf24]/20 text-[#fbbf24]">NEW</span>
+                  </div>
+                  <div class="as-nav-item ${ui.view === 'goals' ? 'active' : ''}" data-nav="goals">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+                    <span>Objectifs</span>
+                  </div>
+                  <div class="as-nav-item ${ui.view === 'reports' ? 'active' : ''}" data-nav="reports">
+                    ${fieldTypeIconSvg('barChart', 15)}
+                    <span>Rapports &amp; P&amp;L</span>
+                  </div>
+                  <div class="as-nav-item ${ui.view === 'workload' ? 'active' : ''}" data-nav="workload">
+                    ${fieldTypeIconSvg('layers', 15)}
+                    <span>Ressources</span>
+                  </div>
+                  <div class="as-nav-item ${ui.view === 'timesheets' ? 'active' : ''}" data-nav="timesheets">
+                    ${uiIcon('clock', 15)}
+                    <span>Feuilles de temps</span>
+                  </div>
+                  <div class="as-nav-item ${ui.view === 'meetings' ? 'active' : ''}" data-nav="meetings">
+                    ${fieldTypeIconSvg('video', 15)}
+                    <span>Réunions IA</span>
+                  </div>
+                  <div class="as-nav-item" data-action="open-weekly-review">
+                    ${uiIcon('star', 15)}
+                    <span>Revue hebdo</span>
+                  </div>
+                </div>
+              ` : ''}
             </div>
 
             <!-- COLLAPSIBLE FAVORIS SECTION -->
@@ -12201,10 +12487,10 @@ function renderAccountMenuPopover(state, ui) {
                     const isSbMenuOpen = ui.projPopover?.projectId === p.id && ui.projPopover?.source === 'sidebar_fav';
                     return `
                     <div class="as-nav-item ${ui.view === 'project' && ui.activeProjectId === p.id ? 'active' : ''} ${isSbMenuOpen ? 'menu-open' : ''}" draggable="true" data-drag-project="${esc(p.id)}" data-open-project="${esc(p.id)}">
-                      <span class="as-sb-grip" data-stop-open="1" title="Maintenir et glisser pour réordonner">${uiIcon('grip', 12)}</span>
+                      <span class="as-sb-grip" data-stop-open="1" data-tip="Glisser pour réordonner">${uiIcon('grip', 12)}</span>
                       ${projBadgeHtml(p, 18)}
                       <span class="flex items-center gap-1.5 truncate flex-1 min-w-0">${p.emoji ? renderEmoji(p.emoji, 15) : ''}<span class="truncate">${esc(p.name)}</span></span>
-                      <button type="button" class="as-sb-proj-more" data-stop-open="1" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="sidebar_fav" title="Actions du projet">
+                      <button type="button" class="as-sb-proj-more" data-stop-open="1" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="sidebar_fav" data-tip="Actions du projet">
                         ${uiIcon('chevronDown', 13)}
                       </button>
                     </div>`;
@@ -12213,14 +12499,14 @@ function renderAccountMenuPopover(state, ui) {
               ` : ''}
             </div>
 
-            <!-- COLLAPSIBLE TRAVAIL / MES PROJETS SECTION -->
+            <!-- COLLAPSIBLE MES PROJETS SECTION -->
             <div class="pt-1">
               <div class="px-3 py-1 flex items-center justify-between">
                 <button data-toggle-sb-section="projectsOpen" class="flex items-center gap-1.5 text-[12px] font-medium text-[#a2a0a2] hover:text-white cursor-pointer flex-1 text-left">
                   <span class="w-3 text-center text-[10px]">${state.sidebarSections.projectsOpen ? '▾' : '▸'}</span>
                   <span>Mes projets (${activeProjects.length})</span>
                 </button>
-                <button class="w-5 h-5 rounded hover:bg-white/10 text-[#a2a0a2] hover:text-white flex items-center justify-center cursor-pointer" data-action="open-new-project" title="Créer un projet">${uiIcon('plus', 13)}</button>
+                <button class="w-5 h-5 rounded hover:bg-white/10 text-[#a2a0a2] hover:text-white flex items-center justify-center cursor-pointer" data-action="open-new-project" data-tip="Créer un projet">${uiIcon('plus', 13)}</button>
               </div>
               ${state.sidebarSections.projectsOpen ? `
                 <div class="mt-0.5">
@@ -12228,35 +12514,14 @@ function renderAccountMenuPopover(state, ui) {
                     const isSbMenuOpen = ui.projPopover?.projectId === p.id && ui.projPopover?.source === 'sidebar_all';
                     return `
                     <div class="as-nav-item ${ui.view === 'project' && ui.activeProjectId === p.id ? 'active' : ''} ${isSbMenuOpen ? 'menu-open' : ''}" draggable="true" data-drag-project="${esc(p.id)}" data-open-project="${esc(p.id)}">
-                      <span class="as-sb-grip" data-stop-open="1" title="Maintenir et glisser pour réordonner">${uiIcon('grip', 12)}</span>
+                      <span class="as-sb-grip" data-stop-open="1" data-tip="Glisser pour réordonner">${uiIcon('grip', 12)}</span>
                       ${projBadgeHtml(p, 18)}
                       <span class="flex items-center gap-1.5 truncate flex-1 min-w-0">${p.emoji ? renderEmoji(p.emoji, 15) : ''}<span class="truncate">${esc(p.name)}</span></span>
-                      <button type="button" class="as-sb-proj-more" data-stop-open="1" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="sidebar_all" title="Actions du projet">
+                      <button type="button" class="as-sb-proj-more" data-stop-open="1" data-open-proj-menu="${esc(p.id)}" data-proj-menu-source="sidebar_all" data-tip="Actions du projet">
                         ${uiIcon('chevronDown', 13)}
                       </button>
                     </div>`;
                   }).join('')}
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- COLLAPSIBLE SAVED SEARCHES (RECHERCHES ENREGISTRÉES) -->
-            <div class="pt-1">
-              <div class="px-3 py-1 flex items-center justify-between">
-                <button data-toggle-sb-section="searchesOpen" class="flex items-center gap-1.5 text-[12px] font-medium text-[#a2a0a2] hover:text-white cursor-pointer flex-1 text-left">
-                  <span class="w-3 text-center text-[10px]">${state.sidebarSections.searchesOpen ? '▾' : '▸'}</span>
-                  <span>Recherches (${savedSearches.length})</span>
-                </button>
-                <button class="w-5 h-5 rounded hover:bg-white/10 text-[#a2a0a2] hover:text-white flex items-center justify-center cursor-pointer" data-action="open-cmdk" title="Nouvelle recherche avancée">${uiIcon('search', 11)}</button>
-              </div>
-              ${state.sidebarSections.searchesOpen ? `
-                <div class="mt-0.5">
-                  ${savedSearches.length ? savedSearches.map(ss => `
-                    <div class="as-nav-item group" data-run-saved-search="${esc(ss.id)}">
-                      <span class="opacity-70 shrink-0">${uiIcon('search', 13)}</span>
-                      <span class="truncate flex-1 text-[12.5px]">${esc(ss.name)}</span>
-                      <button type="button" class="opacity-0 group-hover:opacity-100 text-[#a2a0a2] hover:text-[#f06a6a] cursor-pointer shrink-0" data-del-saved-search="${esc(ss.id)}" data-stop-open="1" title="Supprimer">${uiIcon('close', 11)}</button>
-                    </div>`).join('') : `<div class="px-6 py-1 text-[11.5px] text-[#7a797c]">Aucune recherche</div>`}
                 </div>
               ` : ''}
             </div>
@@ -12326,6 +12591,11 @@ function renderAccountMenuPopover(state, ui) {
       ui._focusProjectRename = null;
       const projInp = rootEl.querySelector(`input[data-rename-project="${pid}"]`);
       if (projInp) { projInp.focus(); projInp.select(); }
+    } else if (ui._focusInlineRename) {
+      const rid = ui._focusInlineRename;
+      ui._focusInlineRename = null;
+      const renInp = rootEl.querySelector(`input[data-inline-rename-input="${rid}"]`);
+      if (renInp) { renInp.focus(); renInp.select(); }
     }
   }
 
@@ -12511,7 +12781,7 @@ function renderAccountMenuPopover(state, ui) {
           <div class="grid grid-cols-8 gap-1">
             ${PROJECT_ICONS.map(ic => `
               <button type="button" data-proj-set-icon="${esc(ic)}" title="Icône ${esc(ic)}"
-                      class="h-7 rounded-md flex items-center justify-center cursor-pointer transition ${proj.icon === ic ? 'bg-[#eef4fc] text-[var(--asana-blue)] ring-1 ring-[var(--asana-blue)]' : 'bg-[var(--stage-subtle)] text-[var(--stage-ink)] hover:bg-[var(--stage-hover)]'}">
+                      class="h-7 rounded-md flex items-center justify-center cursor-pointer transition ${proj.icon === ic ? 'bg-[var(--stage-selected)] text-[var(--asana-blue)] ring-1 ring-[var(--asana-blue)]' : 'bg-[var(--stage-subtle)] text-[var(--stage-ink)] hover:bg-[var(--stage-hover)]'}">
                 ${projectGlyphSvg(ic, 14)}
               </button>
             `).join('')}
@@ -12530,6 +12800,99 @@ function renderAccountMenuPopover(state, ui) {
         <button type="button" class="as-menu-item danger" data-proj-menu-act="delete">${uiIcon('trash', 14)}<span>Supprimer le projet</span></button>
       </div>
     `;
+  }
+
+  function renderTaskContextMenu() {
+    if (!ui.ctxMenu) return '';
+    const cm = ui.ctxMenu;
+    const tk = state.tasks.find(x => x.id === cm.taskId);
+    if (!tk) return '';
+    const style = `top:${cm.top}px;left:${cm.left}px;`;
+    return `
+      <div id="as-ctx-menu" role="menu" class="as-ctx-menu" style="${style}">
+        <div class="px-2.5 pt-1 pb-1.5 text-[11px] font-semibold text-[var(--stage-muted)] truncate border-b border-[var(--stage-grid)] mb-1">${esc(getTaskFirstLine(tk.title))}</div>
+        <button type="button" class="as-col-menu-item" data-ctx-act="toggle" data-ctx-id="${esc(tk.id)}">
+          <span class="flex items-center gap-2"><span class="text-[#16a34a]">${uiIcon('check', 14)}</span><span>${tk.completed ? 'Rouvrir la tâche' : 'Marquer comme terminée'}</span></span>
+        </button>
+        <button type="button" class="as-col-menu-item ${tk.isMit ? 'active' : ''}" data-ctx-act="mit" data-ctx-id="${esc(tk.id)}">
+          <span class="flex items-center gap-2"><span class="text-[#f59e0b]">${tk.isMit ? uiIcon('starFilled', 14) : uiIcon('star', 14)}</span><span>${tk.isMit ? 'Retirer du Top 3' : 'Épingler dans mon Top 3'}</span></span>
+        </button>
+        <button type="button" class="as-col-menu-item" data-ctx-act="rename" data-ctx-id="${esc(tk.id)}">
+          <span class="flex items-center gap-2"><span class="text-[var(--stage-muted)]">${uiIcon('edit', 14)}</span><span>Renommer ici</span></span>
+        </button>
+        <div class="as-col-menu-div"></div>
+        <div class="px-2 py-1 space-y-1.5">
+          <div class="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Planifier rapidement</div>
+          <div class="flex items-center gap-1">
+            <button type="button" class="as-cell-quick flex-1 justify-center !h-6" data-ctx-act="due-today" data-ctx-id="${esc(tk.id)}">Auj.</button>
+            <button type="button" class="as-cell-quick flex-1 justify-center !h-6" data-ctx-act="due-tomorrow" data-ctx-id="${esc(tk.id)}">Demain</button>
+            <button type="button" class="as-cell-quick flex-1 justify-center !h-6" data-ctx-act="due-week" data-ctx-id="${esc(tk.id)}">+7j</button>
+            ${tk.dueDate ? `<button type="button" class="as-cell-quick !h-6 !px-1.5 hover:!text-[#dc2626] hover:!border-[#dc2626]" data-ctx-act="due-clear" data-ctx-id="${esc(tk.id)}" data-tip="Retirer l'échéance">${uiIcon('close', 10)}</button>` : ''}
+          </div>
+          <div class="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--stage-muted)] pt-0.5">Priorité</div>
+          <div class="flex items-center gap-1.5">
+            ${PRIORITIES.map(p => `
+              <button type="button" data-ctx-act="prio" data-ctx-val="${esc(p.id)}" data-ctx-id="${esc(tk.id)}" data-tip="${esc(p.label)}"
+                      class="w-6 h-6 rounded-full border flex items-center justify-center cursor-pointer transition hover:scale-110 ${tk.priority === p.id ? 'ring-2 ring-[var(--asana-blue)] ring-offset-1' : 'border-black/15'}"
+                      style="background:${p.color};">
+                ${tk.priority === p.id ? `<span class="text-white">${uiIcon('check', 10)}</span>` : ''}
+              </button>`).join('')}
+          </div>
+        </div>
+        <div class="as-col-menu-div"></div>
+        <button type="button" class="as-col-menu-item" data-ctx-act="focus" data-ctx-id="${esc(tk.id)}">
+          <span class="flex items-center gap-2"><span class="text-[var(--asana-blue)]">${uiIcon('focus', 14)}</span><span>Lancer Mode Focus</span></span>
+        </button>
+        <button type="button" class="as-col-menu-item" data-ctx-act="subtask" data-ctx-id="${esc(tk.id)}">
+          <span class="flex items-center gap-2"><span class="text-[var(--stage-muted)]">${uiIcon('subtask', 14)}</span><span>Ajouter une sous-tâche</span></span>
+        </button>
+        <button type="button" class="as-col-menu-item" data-ctx-act="duplicate" data-ctx-id="${esc(tk.id)}">
+          <span class="flex items-center gap-2"><span class="text-[var(--stage-muted)]">${uiIcon('copy', 14)}</span><span>Dupliquer</span></span>
+        </button>
+        <button type="button" class="as-col-menu-item danger" data-ctx-act="delete" data-ctx-id="${esc(tk.id)}">
+          <span class="flex items-center gap-2"><span>${uiIcon('trash', 14)}</span><span>Supprimer la tâche</span></span>
+        </button>
+      </div>`;
+  }
+
+  function renderScratchpadLinesHtml(raw) {
+    const lines = String(raw || '').split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return '';
+    return `
+      <div class="space-y-1 max-h-[148px] overflow-y-auto">
+        <div class="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--stage-muted)]">Envoyer une ligne vers Mes tâches</div>
+        ${lines.slice(0, 6).map((ln, idx) => {
+          const cleanLn = ln.replace(/^[•\-*]\s*/, '');
+          return `
+            <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-[var(--stage-subtle)] border border-[var(--stage-grid)] text-[12px]">
+              <span class="truncate flex-1 text-[var(--stage-ink)]">${esc(cleanLn)}</span>
+              <button type="button" class="as-cell-quick shrink-0" data-scratchpad-to-task="${idx}" data-tip="Créer une tâche dans Mes tâches et retirer cette ligne">→ Tâche</button>
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function renderScratchpadPopover() {
+    if (!ui.scratchpadOpen) return '';
+    const raw = String(state.privateNotepad || '');
+    return `
+      <div id="as-scratchpad-pop" role="dialog" class="as-scratchpad-pop">
+        <div class="px-4 py-3 border-b border-[var(--stage-grid)] flex items-center justify-between bg-[var(--stage-subtle)]">
+          <div class="flex items-center gap-2">
+            <span class="text-[var(--asana-blue)]">${uiIcon('fileText', 15)}</span>
+            <div>
+              <div class="text-[13px] font-semibold text-[var(--stage-ink)] leading-tight">Bloc-notes éclair</div>
+              <div class="text-[10.5px] text-[var(--stage-muted)]">Capturez une idée, transformez-la en tâche en 1 clic</div>
+            </div>
+          </div>
+          <button type="button" class="as-btn-ghost !h-6 !px-1.5" data-toggle-scratchpad="1" data-tip="Fermer">${uiIcon('close', 13)}</button>
+        </div>
+        <div class="p-3.5 space-y-3">
+          <textarea rows="5" data-private-notepad="1" placeholder="Notez ici vos idées rapides, appels, numéros, angles pub..."
+                    class="as-input w-full text-[12.5px] leading-relaxed resize-y !p-2.5">${esc(raw)}</textarea>
+          <div id="as-scratchpad-lines">${renderScratchpadLinesHtml(raw)}</div>
+        </div>
+      </div>`;
   }
 
   function mountActive3DCanvases() {
@@ -12819,6 +13182,48 @@ function renderAccountMenuPopover(state, ui) {
     render();
   }
 
+  let titleClickTimer = null;
+
+  function toggleTaskMit(tid) {
+    const tk = state.tasks.find(x => x.id === tid);
+    if (!tk) return;
+    if (!tk.isMit) {
+      const activeMitCount = state.tasks.filter(x => !x.completed && x.isMit && x.id !== tid).length;
+      if (activeMitCount >= 3) {
+        showToast('Maximum 3 priorités dans le Top 3 — retirez-en une d\'abord');
+        return;
+      }
+      tk.isMit = true;
+      showToast('Épinglée dans votre Top 3 du jour ★');
+    } else {
+      tk.isMit = false;
+      showToast('Retirée du Top 3 du jour');
+    }
+    persist();
+    render();
+  }
+
+  function commitInlineRename(inputEl, cancel = false) {
+    if (!ui.inlineRenameTaskId) return;
+    const tid = ui.inlineRenameTaskId;
+    ui.inlineRenameTaskId = null;
+    if (!cancel && inputEl) {
+      const tk = state.tasks.find(x => x.id === tid);
+      const nextFirst = String(inputEl.value || '').trim();
+      if (tk && nextFirst) {
+        const lines = String(tk.title || '').split('\n');
+        if (lines[0] !== nextFirst) {
+          lines[0] = nextFirst;
+          tk.title = lines.join('\n');
+          addTaskActivity(tk, 'Titre renommé');
+          persist();
+          showToast('Tâche renommée');
+        }
+      }
+    }
+    render();
+  }
+
   /* Delegated Click Events */
   rootEl.addEventListener('click', async (e) => {
     const t = e.target;
@@ -12858,7 +13263,194 @@ function renderAccountMenuPopover(state, ui) {
     if (ui.multiTagPopover && !t.closest('[data-open-multitag]') && !t.closest('#as-multitag-popover')) {
       ui.multiTagPopover = null; dismissedPopup = true; dismissedOverlay = true;
     }
+    if (ui.ctxMenu && !t.closest('#as-ctx-menu')) {
+      ui.ctxMenu = null; dismissedPopup = true; dismissedOverlay = true;
+    }
+    if (ui.scratchpadOpen && !t.closest('[data-toggle-scratchpad]') && !t.closest('#as-scratchpad-pop')) {
+      ui.scratchpadOpen = false; dismissedPopup = true; dismissedOverlay = true;
+    }
     if (dismissedOverlay) renderOverlays();
+
+    /* ---------- MORNING BRIEFING HUD, TOP 3 MIT, SCRATCHPAD & CONTEXT MENU ---------- */
+    if (t.closest('[data-toggle-briefing]')) {
+      e.stopPropagation();
+      state.myBriefingOpen = state.myBriefingOpen === false ? true : false;
+      persist();
+      render();
+      return;
+    }
+
+    const mitBtn = t.closest('[data-toggle-mit]');
+    if (mitBtn) {
+      e.stopPropagation();
+      toggleTaskMit(mitBtn.getAttribute('data-toggle-mit'));
+      return;
+    }
+
+    if (t.closest('[data-reschedule-overdue]')) {
+      e.stopPropagation();
+      const todayIso = todayIsoStr();
+      const overdueTasks = state.tasks.filter(tk => (tk.myTaskSectionId || tk.assigneeId === state.currentUserId) && isOverdue(tk.dueDate, tk.completed));
+      if (!overdueTasks.length) { showToast('Aucune tâche en retard'); return; }
+      const snapshot = overdueTasks.map(tk => ({ tk, prev: tk.dueDate }));
+      overdueTasks.forEach(tk => { tk.dueDate = todayIso; });
+      if (ui.filter === 'overdue') ui.filter = 'all';
+      persist();
+      showToast(`${overdueTasks.length} tâche${overdueTasks.length > 1 ? 's' : ''} reportée${overdueTasks.length > 1 ? 's' : ''} à aujourd'hui`, {
+        onUndo: () => {
+          snapshot.forEach(item => { item.tk.dueDate = item.prev; });
+          persist();
+          render();
+        }
+      });
+      render();
+      return;
+    }
+
+    if (t.closest('[data-toggle-scratchpad]')) {
+      e.stopPropagation();
+      const next = !ui.scratchpadOpen;
+      closeAllPopovers();
+      ui.scratchpadOpen = next;
+      renderOverlays();
+      const topBtn = rootEl.querySelector('.as-topbar [data-toggle-scratchpad]');
+      if (topBtn) {
+        topBtn.classList.toggle('!bg-white/20', next);
+        topBtn.classList.toggle('!text-white', next);
+      }
+      if (next) {
+        requestAnimationFrame(() => {
+          const ta = document.querySelector('#as-scratchpad-pop [data-private-notepad]');
+          if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+        });
+      }
+      return;
+    }
+
+    const spToTaskBtn = t.closest('[data-scratchpad-to-task]');
+    if (spToTaskBtn) {
+      e.stopPropagation();
+      const idx = Number(spToTaskBtn.getAttribute('data-scratchpad-to-task'));
+      const raw = String(state.privateNotepad || '');
+      const rawLines = raw.split('\n');
+      let nonEmptyCount = 0;
+      let targetRawIdx = -1;
+      for (let i = 0; i < rawLines.length; i++) {
+        if (rawLines[i].trim()) {
+          if (nonEmptyCount === idx) { targetRawIdx = i; break; }
+          nonEmptyCount++;
+        }
+      }
+      if (targetRawIdx < 0) return;
+      const picked = rawLines[targetRawIdx].trim().replace(/^[•\-*]\s*/, '');
+      if (!picked) return;
+      const prevNotepad = state.privateNotepad;
+      const parsed = typeof parseSmartTaskInput === 'function' ? parseSmartTaskInput(picked, state) : { title: picked, dueDate: '', priority: null, duration: '', assigneeId: null };
+      const nt = {
+        id: uid('task'),
+        title: parsed.title || picked,
+        completed: false,
+        assigneeId: parsed.assigneeId || state.currentUserId,
+        myTaskSectionId: state.myTaskSections[0]?.id || null,
+        projectLinks: [],
+        startDate: todayIsoStr(),
+        dueDate: parsed.dueDate || todayIsoStr(),
+        recurrence: 'none',
+        priority: parsed.priority || 'important',
+        duration: parsed.duration || '',
+        trackedSeconds: 0,
+        isMilestone: false,
+        isPrivate: true,
+        likes: 0,
+        reactions: {},
+        dependencies: [],
+        customValues: {},
+        description: 'Créée depuis le Bloc-notes éclair',
+        subtasks: [],
+        attachments: [],
+        comments: [],
+        activity: [{ id: uid('act'), text: 'Créée depuis le Bloc-notes éclair', createdAt: 'À l\'instant' }],
+        createdAt: new Date().toISOString()
+      };
+      state.tasks.unshift(nt);
+      rawLines.splice(targetRawIdx, 1);
+      state.privateNotepad = rawLines.join('\n').replace(/^\n+/, '');
+      persist();
+      showToast(`Tâche ajoutée à Mes tâches : « ${getTaskFirstLine(nt.title).slice(0, 32)} »`, {
+        onUndo: () => {
+          state.tasks = state.tasks.filter(x => x.id !== nt.id);
+          state.privateNotepad = prevNotepad;
+          persist();
+          render();
+        }
+      });
+      render();
+      return;
+    }
+
+    const ctxBtn = t.closest('[data-ctx-act]');
+    if (ctxBtn) {
+      e.stopPropagation();
+      const act = ctxBtn.getAttribute('data-ctx-act');
+      const tid = ctxBtn.getAttribute('data-ctx-id');
+      const val = ctxBtn.getAttribute('data-ctx-val') || '';
+      const tk = state.tasks.find(x => x.id === tid);
+      ui.ctxMenu = null;
+      if (!tk) { renderOverlays(); return; }
+      if (act === 'toggle') {
+        tk.completed = !tk.completed;
+        if (tk.isApproval) tk.approvalStatus = tk.completed ? 'approved' : 'pending';
+        addTaskActivity(tk, tk.completed ? (tk.isApproval ? 'Demande approuvée' : 'Tâche marquée comme terminée') : 'Tâche rouverte');
+        if (tk.completed) {
+          (tk.projectLinks || []).forEach(l => runAutomationRules(l.projectId, 'task_completed', tk));
+          const anchor = rootEl.querySelector(`[data-ctx-task="${tk.id}"] .as-check`) || ctxBtn;
+          fireCelebration(anchor, getTaskFirstLine(tk.title), {
+            kind: tk.isMilestone || tk.isApproval ? 'milestone' : 'task',
+            taskId: tk.id,
+            onUndo: () => { tk.completed = false; if (tk.isApproval) tk.approvalStatus = 'pending'; if (state.dailyWins && state.dailyWins.count > 0) state.dailyWins.count -= 1; ui.winStreak = Math.max(0, (ui.winStreak || 1) - 1); addTaskActivity(tk, 'Validation annulée'); persist(); render(); }
+          });
+        }
+        persist(); render(); return;
+      }
+      if (act === 'mit') { toggleTaskMit(tk.id); return; }
+      if (act === 'rename') {
+        ui.inlineRenameTaskId = tk.id;
+        ui._focusInlineRename = tk.id;
+        render(); return;
+      }
+      if (act === 'due-today' || act === 'due-tomorrow' || act === 'due-week' || act === 'due-clear') {
+        const prev = tk.dueDate;
+        tk.dueDate = act === 'due-today' ? todayIsoStr() : act === 'due-tomorrow' ? offsetIsoStr(1) : act === 'due-week' ? offsetIsoStr(7) : '';
+        const lbl = act === 'due-today' ? 'Échéance : Aujourd\'hui' : act === 'due-tomorrow' ? 'Échéance : Demain' : act === 'due-week' ? 'Échéance : +7 jours' : 'Échéance retirée';
+        persist();
+        showToast(lbl, { onUndo: () => { tk.dueDate = prev; persist(); render(); } });
+        render(); return;
+      }
+      if (act === 'prio') {
+        const prev = tk.priority;
+        tk.priority = val || 'none';
+        persist();
+        showToast(`Priorité : ${getPrio(tk.priority).label}`, { onUndo: () => { tk.priority = prev; persist(); render(); } });
+        render(); return;
+      }
+      if (act === 'focus') {
+        if (ui.focusSession.taskId !== tk.id) {
+          ui.focusSession = { taskId: tk.id, totalSec: 1500, remainingSec: 1500, running: false };
+        }
+        closeAllPopovers();
+        ui.modal = { type: 'focus_mode' };
+        render(); return;
+      }
+      if (act === 'subtask') {
+        ui.selectedTaskId = tk.id;
+        ui.subtaskPath = [];
+        ui._refocusSubInput = true;
+        render(); return;
+      }
+      if (act === 'duplicate') { duplicateTaskById(tk.id, false); return; }
+      if (act === 'delete') { deleteTaskWithUndo(tk.id); return; }
+      renderOverlays(); return;
+    }
 
     /* ---------- OFFICIAL ASANA ACCOUNT MENU, CONSOLE ADMIN & MEMBER MANAGEMENT ---------- */
     if (t.closest('[data-unlock-session]')) {
@@ -14874,7 +15466,35 @@ function renderAccountMenuPopover(state, ui) {
     if (openSubRow) { ui.selectedTaskId = openSubRow.getAttribute('data-open-subtask-parent'); ui.subtaskPath = [openSubRow.getAttribute('data-open-subtask-id')]; render(); return; }
 
     const openTaskEl = t.closest('[data-open-task]');
-    if (openTaskEl && !t.closest('[data-stop-open]')) { ui.selectedTaskId = openTaskEl.getAttribute('data-open-task'); ui.subtaskPath = []; closeAllPopovers(); render(); return; }
+    if (openTaskEl && !t.closest('[data-stop-open]')) {
+      const tid = openTaskEl.getAttribute('data-open-task');
+      const titleSpan = t.closest('[data-dbl-rename-task]');
+      if (titleSpan && tid) {
+        if (titleClickTimer) { clearTimeout(titleClickTimer); titleClickTimer = null; }
+        if (e.detail >= 2) {
+          ui.inlineRenameTaskId = tid;
+          ui._focusInlineRename = tid;
+          closeAllPopovers();
+          render();
+          return;
+        }
+        titleClickTimer = setTimeout(() => {
+          titleClickTimer = null;
+          if (ui.inlineRenameTaskId === tid) return;
+          ui.selectedTaskId = tid;
+          ui.subtaskPath = [];
+          closeAllPopovers();
+          render();
+        }, 185);
+        return;
+      }
+      if (titleClickTimer) { clearTimeout(titleClickTimer); titleClickTimer = null; }
+      ui.selectedTaskId = tid;
+      ui.subtaskPath = [];
+      closeAllPopovers();
+      render();
+      return;
+    }
 
     if (t.closest('[data-close-drawer]')) { ui.selectedTaskId = null; ui.subtaskPath = []; closeAllPopovers(); render(); return; }
 
@@ -15159,7 +15779,7 @@ function renderAccountMenuPopover(state, ui) {
         AsanaCelebrate.trigger({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, title: 'Démonstration — Mode Victoire 2026 !', kind: 'milestone', streak: 3, dailyCount: Math.max(1, state.dailyWins?.count || 3), dailyGoal: state.dailyGoal || 5, visuals: prefs.effects !== false, sound: prefs.sound !== false });
       } else if (act === 'export-csv') exportCSV(actEl.getAttribute('data-csv-scope'));
       else if (act === 'export-json') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = `asana_backup_${todayIsoStr()}.json`; a.click(); showToast('Sauvegarde exportée'); }
-      else if (act === 'reset-workspace') { state = createDefaultWorkspace(); ui.modal = null; ui.selectedTaskId = null; ui.bulkSelected.clear(); ui.view = 'home'; persist(); showToast('Espace réinitialisé'); render(); }
+      else if (act === 'reset-workspace') { state = createDefaultWorkspace(); ui.modal = null; ui.selectedTaskId = null; ui.bulkSelected.clear(); ui.view = 'my_tasks'; persist(); showToast('Espace réinitialisé'); render(); }
       return;
     }
     // Note: Left dark sidebar stays permanently pinned on desktop (only toggled via ☰ menu icon).
@@ -15231,6 +15851,20 @@ function renderAccountMenuPopover(state, ui) {
   });
 
   rootEl.addEventListener('dblclick', (e) => {
+    const dblTask = e.target.closest('[data-dbl-rename-task]');
+    if (dblTask) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (titleClickTimer) { clearTimeout(titleClickTimer); titleClickTimer = null; }
+      const tid = dblTask.getAttribute('data-dbl-rename-task');
+      if (tid) {
+        ui.inlineRenameTaskId = tid;
+        ui._focusInlineRename = tid;
+        closeAllPopovers();
+        render();
+      }
+      return;
+    }
     const handle = e.target.closest('[data-col-resize]');
     if (!handle) return;
     e.preventDefault();
@@ -15246,6 +15880,22 @@ function renderAccountMenuPopover(state, ui) {
     showToast('Largeur de colonne réinitialisée');
   });
 
+  /* Authentic Right-Click Context Menu on any Task Row or Kanban Card */
+  rootEl.addEventListener('contextmenu', (e) => {
+    if (e.target.closest('input, textarea, select')) return;
+    const ctxRow = e.target.closest('[data-ctx-task]');
+    if (!ctxRow) return;
+    const tid = ctxRow.getAttribute('data-ctx-task');
+    if (!tid || !state.tasks.some(x => x.id === tid)) return;
+    e.preventDefault();
+    closeAllPopovers();
+    const menuW = 256, menuH = 408;
+    const left = Math.max(8, Math.min(e.clientX, window.innerWidth - menuW - 8));
+    const top = Math.max(8, Math.min(e.clientY, window.innerHeight - menuH - 8));
+    ui.ctxMenu = { taskId: tid, top, left };
+    renderOverlays();
+  });
+
   /* Prevent text selection in inline inputs/textareas from conflicting with parent draggable rows/headers */
   rootEl.addEventListener('focusin', (e) => {
     if (e.target.matches('input[type="text"], input[type="number"], textarea')) {
@@ -15257,6 +15907,9 @@ function renderAccountMenuPopover(state, ui) {
     if (e.target.matches('input[type="text"], input[type="number"], textarea')) {
       const dr = e.target.closest('[data-was-draggable="1"]');
       if (dr) { delete dr.dataset.wasDraggable; dr.setAttribute('draggable', 'true'); }
+    }
+    if (e.target.hasAttribute && e.target.hasAttribute('data-inline-rename-input')) {
+      commitInlineRename(e.target, false);
     }
   });
 
@@ -15764,7 +16417,13 @@ function renderAccountMenuPopover(state, ui) {
     if (t.hasAttribute('data-rename-section')) { t.style.width = `${Math.min(84, Math.max(12, t.value.length + 2))}ch`; return; }
     if (t.hasAttribute('data-rename-project')) { t.style.width = `${Math.min(24, Math.max(6, t.value.length + 2))}ch`; return; }
     if (t.hasAttribute('data-edit-project-brief')) { const p = state.projects.find(x => x.id === t.getAttribute('data-edit-project-brief')); if (p) { p.brief = t.value; persist(); } return; }
-    if (t.hasAttribute('data-private-notepad')) { state.privateNotepad = t.value; persist(); return; }
+    if (t.hasAttribute('data-private-notepad')) {
+      state.privateNotepad = t.value;
+      persist();
+      const linesBox = document.getElementById('as-scratchpad-lines');
+      if (linesBox) linesBox.innerHTML = renderScratchpadLinesHtml(state.privateNotepad);
+      return;
+    }
 
     // 60FPS ZERO-FLICKER DAILY GOAL SLIDER (Updates live in DOM without re-rendering!)
     if (t.hasAttribute('data-set-daily-goal')) {
@@ -16382,11 +17041,23 @@ function renderAccountMenuPopover(state, ui) {
       const nt = { id: uid('task'), title: 'Nouvelle tâche', completed: false, assigneeId: state.currentUserId, myTaskSectionId: ui.view === 'project' ? null : (state.myTaskSections[0]?.id || null), projectLinks: ui.view === 'project' ? [{ projectId: ui.activeProjectId, sectionId: state.projects.find(p => p.id === ui.activeProjectId)?.sections[0]?.id }] : [], startDate: todayIsoStr(), dueDate: '', recurrence: 'none', priority: 'important', duration: '', trackedSeconds: 0, isMilestone: false, isPrivate: false, likes: 0, reactions: {}, dependencies: [], customValues: {}, description: '', subtasks: [], attachments: [], comments: [], activity: [{ id: uid('act'), text: 'Créée via raccourci Q', createdAt: 'À l\'instant' }], createdAt: new Date().toISOString() };
       state.tasks.unshift(nt); ui.selectedTaskId = nt.id; ui.subtaskPath = []; persist(); render();
     }
+    else if (e.key === 'Enter' && e.target?.hasAttribute?.('data-inline-rename-input')) {
+      e.preventDefault(); commitInlineRename(e.target, false);
+    }
+    else if (e.key === 'Escape' && e.target?.hasAttribute?.('data-inline-rename-input')) {
+      e.preventDefault(); commitInlineRename(e.target, true);
+    }
     else if (e.key === 'Enter' && (e.target?.hasAttribute?.('data-rename-section') || e.target?.hasAttribute?.('data-rename-project'))) {
       e.preventDefault(); e.target.blur();
     }
     else if (e.key === 'Escape') {
-      if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover) { closeAllPopovers(); renderOverlays(); }
+      if (ui.inlineRenameTaskId) { ui.inlineRenameTaskId = null; render(); }
+      else if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover || ui.ctxMenu || ui.scratchpadOpen) {
+        closeAllPopovers();
+        renderOverlays();
+        const topBtn = rootEl.querySelector('.as-topbar [data-toggle-scratchpad]');
+        if (topBtn) { topBtn.classList.remove('!bg-white/20', '!text-white'); }
+      }
       else if (ui.dashOpen) { ui.dashOpen = false; renderOverlays(); }
       else if (ui.topQuickAddSectionId) { ui.topQuickAddSectionId = null; render(); }
       else if (ui.modal) { if (ui.modal.type === 'focus_mode') stopFocusAudio(); ui.modal = null; renderOverlays(); }
@@ -16398,11 +17069,17 @@ function renderAccountMenuPopover(state, ui) {
 
   rootEl.addEventListener('scroll', (e) => {
     if (ui._restoringScroll) return;
-    if (e.target && e.target.closest && e.target.closest('#as-field-popover, #as-col-menu, #as-cf-picker, #as-account-menu, #as-multitag-popover, .as-field-popover, .as-col-menu, .as-menu-popover, .as-modal-box')) return;
-    if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover) { closeAllPopovers(); renderOverlays(); }
+    if (e.target && e.target.closest && e.target.closest('#as-field-popover, #as-col-menu, #as-cf-picker, #as-account-menu, #as-multitag-popover, #as-ctx-menu, #as-scratchpad-pop, .as-field-popover, .as-col-menu, .as-menu-popover, .as-modal-box')) return;
+    if (ui.accountMenuOpen || ui.prioPopover || ui.secPopover || ui.projPopover || ui.datePopover || ui.emojiPopover || ui.fieldPopover || ui.colMenu || ui.cfPicker || ui.multiTagPopover || ui.ctxMenu) {
+      const keepScratchpad = ui.scratchpadOpen;
+      closeAllPopovers();
+      ui.scratchpadOpen = keepScratchpad;
+      renderOverlays();
+    }
   }, true);
 
   setInterval(() => {
+    const topLiveEl = document.getElementById('as-topbar-live-timer-txt');
     if (ui.activeTimerTaskId) {
       const tk = state.tasks.find(x => x.id === ui.activeTimerTaskId);
       if (!tk) { ui.activeTimerTaskId = null; }
@@ -16411,6 +17088,9 @@ function renderAccountMenuPopover(state, ui) {
         rootEl.querySelectorAll(`[data-timer-task="${tk.id}"] span`).forEach(sp => {
           sp.textContent = `${formatDurationSeconds(tk.trackedSeconds)} ●`;
         });
+        if (topLiveEl && !(ui.focusSession && ui.focusSession.running)) {
+          topLiveEl.textContent = formatDurationSeconds(tk.trackedSeconds);
+        }
         if (tk.trackedSeconds % 10 === 0) persist();
       }
     }
@@ -16428,6 +17108,7 @@ function renderAccountMenuPopover(state, ui) {
       const timeEl = document.getElementById('as-focus-time');
       const ringEl = document.getElementById('as-focus-ring-prog');
       if (timeEl) timeEl.textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+      if (topLiveEl) topLiveEl.textContent = formatDurationSeconds(rem);
       if (ringEl) {
         const circ = 2 * Math.PI * 68;
         const frac = ui.focusSession.totalSec > 0 ? Math.max(0, Math.min(1, rem / ui.focusSession.totalSec)) : 0;
@@ -16468,7 +17149,11 @@ function renderAccountMenuPopover(state, ui) {
       state.workspaces = [{ id: 'ws_debpro', name: state.branding.workspaceName || 'DEBPRO', color: '#4573d2', createdAt: todayIsoStr() }];
     }
     if (!state.activeWorkspaceId) state.activeWorkspaceId = state.workspaces[0].id;
-    state.sidebarSections = Object.assign({ favoritesOpen: true, projectsOpen: false, searchesOpen: false }, state.sidebarSections || {});
+    state.sidebarSections = Object.assign({ strategyOpen: false, favoritesOpen: true, projectsOpen: false }, state.sidebarSections || {});
+    delete state.sidebarSections.searchesOpen;
+    if (typeof state.myBriefingOpen !== 'boolean') state.myBriefingOpen = true;
+    if (state.columnWidths?.my_tasks?.due === 128) state.columnWidths.my_tasks.due = 146;
+    if (state.columnWidths?.project?.due === 126) state.columnWidths.project.due = 146;
 
     // One-time clean migration: fix owner spelling ("Valentin Deblaize"), remove legacy demo teammates (Alex/Sarah) so solo workspace is clean
     let migrated = false;
@@ -16583,8 +17268,9 @@ function renderAccountMenuPopover(state, ui) {
       if (!r.width && !r.height) return hideTip();
       const below = r.top < 38;
       node.classList.toggle('below', below);
+      const halfW = Math.max(46, Math.ceil((node.offsetWidth || 120) / 2) + 10);
       const rawLeft = r.left + r.width / 2;
-      const clampedLeft = Math.max(46, Math.min(window.innerWidth - 46, rawLeft));
+      const clampedLeft = Math.max(halfW, Math.min(window.innerWidth - halfW, rawLeft));
       node.style.left = `${clampedLeft}px`;
       node.style.top = below ? `${r.bottom}px` : `${r.top}px`;
       node.classList.add('visible');
